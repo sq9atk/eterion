@@ -50,10 +50,58 @@ window.Wymiary = (function () {
     set('--ms', Math.min(m, Math.max(1, innerWidth * 0.55 / 375)));
     root.classList.toggle('ostre-ikony', real.u > 1 || real.a > 1);  // powiększone ikony biorą dokładniejszy arkusz
   }
-  apply();
 
   // ten sam warunek, co Pomoc.phone(), którego tu jeszcze nie ma
   var phone = root.classList.contains('z-telefonu') && (navigator.maxTouchPoints > 1 || /Mobi|Android/.test(navigator.userAgent));
+
+  // Dwa palce w telefonie zmieniają wielkość całej strony tak, jak Ctrl i plus albo minus w oknie (next_zoom w okno.py):
+  // co 10%, od 50 do 200%. Układ przelicza się raz, po puszczeniu, a w trakcie widać same procenty. Na mapie palce przybliżają mapę.
+  var pageZoom = 1;
+  function setPageZoom(zoom) {  // bez „width” strona ma szerokość ekranu podzieloną przez skalę, także po obróceniu telefonu
+    pageZoom = zoom;
+    document.querySelector('meta[name=viewport]').content = zoom === 1 ? 'width=device-width, initial-scale=1' :
+      'initial-scale=' + zoom + ', minimum-scale=' + zoom + ', maximum-scale=' + zoom;
+  }
+  function watchPinch() {
+    var from = 0, next = 1, label = null;  // from: odstęp palców na początku, 0 to brak gestu
+    function gap(e) {
+      var a = e.touches[0], b = e.touches[1];
+      return Math.sqrt(Math.pow(a.clientX - b.clientX, 2) + Math.pow(a.clientY - b.clientY, 2));
+    }
+    function onMap(touch) { return touch.target.closest && touch.target.closest('.leaflet-container'); }
+    function finish(e) {
+      if (!from) return;
+      from = 0;
+      if (label) document.body.removeChild(label);
+      label = null;
+      if (e.type === 'touchcancel' || next === pageZoom) return;
+      setPageZoom(next);
+      try { localStorage.setItem('wielkosc-strony', next); } catch (error) { /* bez zapisu zostaje do przeładowania */ }
+    }
+    document.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 2) { finish(e); return; }
+      from = onMap(e.touches[0]) || onMap(e.touches[1]) ? 0 : gap(e);
+      next = pageZoom;
+    }, { capture: true, passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (!from || e.touches.length !== 2) return;
+      if (e.cancelable) e.preventDefault();  // bez powiększania i przewijania przez przeglądarkę
+      next = Math.min(2, Math.max(0.5, Math.round(pageZoom * gap(e) / from * 10) / 10));
+      if (!label) {
+        if (next === pageZoom) return;
+        label = document.body.appendChild(document.createElement('div'));
+        label.id = 'page-zoom';
+      }
+      label.textContent = Math.round(next * 100) + '%';
+    }, { capture: true, passive: false });
+    ['touchend', 'touchcancel'].forEach(function (type) { document.addEventListener(type, finish, true); });
+  }
+  if (phone) {
+    var savedZoom = parseFloat(read('wielkosc-strony'));
+    if (savedZoom >= 0.5 && savedZoom <= 2) setPageZoom(savedZoom);
+    watchPinch();
+  }
+  apply();
 
   // Podział okna to udział w oknie, a domyślnie panel ma 375 px przy oknie na cały ekran. Zmienia go i pilnuje app.js
   set('--side-base', Math.min(50, 37500 / screen.width) + '%');

@@ -193,6 +193,7 @@ textarea { resize: none; background-image: linear-gradient(135deg, transparent 5
 /* strona otwarta z telefonu (dostep.py): bez tego, co dotyczy samego komputera */
 .z-telefonu #quit, .z-telefonu #set-tryb, .z-telefonu #set-serwer, .z-telefonu #nowa-wersja { display: none; }
 .z-telefonu .sounds th:nth-child(2), .z-telefonu .sounds th:nth-child(3), .z-telefonu .sounds td:nth-child(3), .z-telefonu #set-dzwieki .tlo { display: none; }
+.z-telefonu { touch-action: pan-x pan-y; }  /* dwa palce obsługuje wymiary.js, nie przeglądarka */
 .z-telefonu #p-mode { pointer-events: none; }
 #nowa-stan.bad, #telefon-stan.bad { color: var(--bad); }
 #image-info { flex: 1; align-self: center; min-width: 0; margin: 0 0 0 calc(12px * var(--s)); }  /* na lewo od „Opcji” */
@@ -224,8 +225,8 @@ header .link:hover { background: #ffffff1c; }
 :root #beacon.nadaje svg, :root #beacons li .send.nadaje .ico, :root #composed li .send.nadaje .ico { fill: #ff3b30; }
 :root header .link.nadaje i, :root #link-mail.nadaje i { background: #ff3b30; box-shadow: 0 0 8px 2px #ff3b30; }  /* w każdym motywie: tędy właśnie wychodzi ramka */
 /* napis na środku ekranu, nad okienkami; nie zasłania strony i nie łapie kliknięć */
-#lost, #tab-name { position: fixed; z-index: 2100; top: 50%; left: 50%; display: flex; align-items: center; width: -webkit-max-content; width: -moz-max-content; width: max-content; max-width: 90%; padding: calc(12px * var(--s)) calc(18px * var(--s)); border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink); box-shadow: 0 2px 14px #0008; font-size: calc(16px * var(--t)); font-weight: 600; pointer-events: none; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); }
-#tab-name { padding: calc(13px * var(--s)) calc(22px * var(--s)); border-color: var(--bg); background: var(--ink); color: var(--bg); font-size: calc(19px * var(--t)); -webkit-transform: translate(-50%, -100%); transform: translate(-50%, -100%); }  /* nad klikniętą zakładką, miejsce wpisuje showTabName */
+#lost, #tab-name, #page-zoom { position: fixed; z-index: 2100; top: 50%; left: 50%; display: flex; align-items: center; width: -webkit-max-content; width: -moz-max-content; width: max-content; max-width: 90%; padding: calc(12px * var(--s)) calc(18px * var(--s)); border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink); box-shadow: 0 2px 14px #0008; font-size: calc(16px * var(--t)); font-weight: 600; pointer-events: none; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); }
+#tab-name, #page-zoom { padding: calc(13px * var(--s)) calc(22px * var(--s)); border-color: var(--bg); background: var(--ink); color: var(--bg); font-size: calc(19px * var(--t)); -webkit-transform: translate(-50%, -100%); transform: translate(-50%, -100%); }  /* nazwa stoi nad klikniętą zakładką, miejsce wpisuje showTabName; procenty z wymiary.js na środku */
 #lost .spin { margin-right: calc(10px * var(--s)); }
 #nowy-serwer { flex: none; display: flex; align-items: center; justify-content: space-between; padding: calc(8px * var(--s)) calc(12px * var(--s)); border-bottom: 1px solid var(--line); background: var(--soft); }
 #nowy-serwer p { margin: 0 calc(14px * var(--s)) 0 0; }
