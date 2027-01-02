@@ -132,11 +132,12 @@ window.Beacony = function (app) {
     var icon = small.G.divIcon({ className: 'beacon-mark', iconSize: [24, 24], html: symbol(fields.symbol.value) });
     marker = small.G.marker([lat, lon], { icon: icon, keyboard: false, interactive: false }).addTo(small.map);
   }
+  function centre() { small.map.setView([at.lat, at.lon], small.map.getZoom()); }
   // mapka powstaje przy otwarciu okienka, gdy ma już wymiary, i znika razem z nim
-  function showMap(lat, lon) {
+  function showMap(lat, lon, zoom) {
     dropMap();
-    small = app.miniMap('beacon-map', lat, lon, 12);
-    app.miniTools(small, gps.phone ? locate : toStation);
+    small = app.miniMap('beacon-map', lat, lon, zoom);
+    app.miniTools(small, gps.phone ? locate : toStation, centre);
     var mine = small;
     app.spot(small, function (p) { if (small === mine && byHand()) place(p.lat, p.lng); });
     place(lat, lon);
@@ -285,7 +286,7 @@ window.Beacony = function (app) {
     status.textContent = '';
     dialog.hidden = false;
     form.scrollTop = 0;
-    showMap(b.lat === null ? 52.1 : b.lat, b.lon === null ? 19.4 : b.lon);
+    showMap(b.lat === null ? 52.1 : b.lat, b.lon === null ? 19.4 : b.lon, b.lat === null ? 12 : 16);
     if (fields.gps.checked && window.isSecureContext && navigator.geolocation) startPreview(false);
     form.focus();  // samo okienko, żadne pole; bez tego Enter klikałby dalej wiersz listy pod spodem
   }

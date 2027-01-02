@@ -742,10 +742,11 @@ window.Mapa = function (app) {
     openMinis().push({ map: made.map, lay: lay });
     return made;
   }
-  // Przyciski mapki okienka: pełny ekran (rozciąga ją na całą stronę, bo prawdziwego iPhone nie ma) i „Moja lokalizacja”
+  // Przyciski mapki okienka: pełny ekran (rozciąga ją na całą stronę, bo prawdziwego iPhone nie ma) i „Moja lokalizacja”.
+  // Po zmniejszeniu `centre` ustawia wybrane miejsce na środku.
   var stretched = null;  // kliknięcie, które zmniejsza rozciągniętą mapkę
   Pomoc.onEscape(6, function () { return !!stretched; }, function () { stretched(); });
-  function miniTools(made, locate) {
+  function miniTools(made, locate, centre) {
     var box = made.map.getContainer(), bar = el('div', 'leaflet-control leaflet-bar');
     var button = bar.appendChild(mapButton(Jezyk.t('Pełny ekran'), 'M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4', toggle));
     function toggle() {
@@ -753,6 +754,7 @@ window.Mapa = function (app) {
       stretched = on ? toggle : null;
       button.setAttribute('aria-pressed', on);
       made.map.invalidateSize();
+      if (!on) centre();
     }
     bar.appendChild(locationButton(locate));
     box.querySelector('.leaflet-top.leaflet-right').appendChild(bar);

@@ -88,7 +88,8 @@ header .rog + .rog, header .rog + #window-buttons { margin-left: 0; }  /* na bel
 .dialog.sized #packets, .dialog.sized #query-answers { flex: 1 1 auto; max-height: none; }
 .dialog.sized .cols { flex: 1 0 auto; }
 .dialog.sized .cols > div:last-child { display: flex; flex-direction: column; }
-.dialog.sized #beacon-map, .dialog.sized #paths-map { flex: 1 0 190px; }
+.dialog.sized #beacon-map { flex: 1 0 247px; }
+.dialog.sized #paths-map { flex: 1 0 190px; }
 .dialog h2 { margin: -1px 0 calc(10px * var(--s)); padding: 0 calc(68px * var(--u)) 1px 0; font-size: calc(18px * var(--t)); }
 .dialog .grip { cursor: move; touch-action: none; }
 [data-corner=nw], [data-corner=nw] * { cursor: nw-resize !important; }
@@ -600,6 +601,7 @@ header button { flex: none; }
 .beacon-mark { line-height: 0; }
 #beacon-map.na-ekran, #compose-map.na-ekran { position: fixed !important; z-index: 1200; top: 0 !important; right: 0; bottom: 0; left: 0 !important; height: auto; margin: 0; border: 0; border-radius: 0; }  /* !important: wektor.js wpisuje mapie „relative”, a align w mapa.js przesunięcie */
 #paths-map { height: 50vh; min-height: 240px; }
+#beacon-map { height: 247px; min-height: 247px; }
 #compose-map { height: 240px; }
 .path-mark span { position: absolute; transform: translate(-50%, -50%); padding: 0 calc(4px * var(--s)); border: 2px solid #e8590c; border-radius: 3px; background: #fff; color: #000; font: 600 calc(12px * var(--t)) 'IBM Plex Mono', monospace; white-space: nowrap; }
 #beacon-dialog input[name=call], #beacon-dialog input[name=path] { text-transform: uppercase; }

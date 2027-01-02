@@ -84,7 +84,7 @@ window.Kreator = function (app) {
     if (small || $('tab-compose').hidden) return point();
     var at = place() || [52.1, 19.4];
     small = app.miniMap('compose-map', at[0], at[1], place() ? app.mapZoom() : 5);
-    app.miniTools(small, toStation);
+    app.miniTools(small, toStation, centre);
     var mine = small;
     app.spot(small, function (p) {
       if (small !== mine) return;
