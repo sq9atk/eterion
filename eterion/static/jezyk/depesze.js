@@ -108,7 +108,6 @@ Jezyk.add({
   "Wysłano": "Sent",
   "Na pewno zapytać wszystkich?": "Really ask everyone?",
   "Zapytaj {0}": "Ask {0}",
-  "Przeliczam obrazek": "Recalculating image",
   "Za dużo, najwięcej {0}: zmniejsz rozmiar albo liczbę stopni.": "Too much, at most {0}: reduce the size or the number of steps.",
   "Nadawanie jest wyłączone w Ustawieniach, obrazek nie pójdzie.": "Sending is turned off in Settings, the image will not be sent.",
   "Nie umiem otworzyć tego pliku. Wybierz obrazek PNG albo JPG.": "Cannot open this file. Choose a PNG or JPG image.",

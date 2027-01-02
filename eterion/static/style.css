@@ -143,12 +143,12 @@ textarea { resize: none; background-image: linear-gradient(135deg, transparent 5
 .picks img, #image-none::after { display: block; width: 100%; height: 100%; background: #fff; }
 #image-none::after { content: ''; }
 #image-pick { font-size: calc(44px * var(--t)); }
-/* „+” i „−” w okienku obrazka: znak 1 px wyżej, wysokość guzików bez zmian */
-#image-work .tune button, #image-work .zoom button { padding-top: 0; padding-bottom: 2px; }
+/* „+” i „−” w okienku obrazka: znak podniesiony do osi guzika, wysokość bez zmian (liczona razem z line-height niżej) */
+#image-work .tune button, #image-work .zoom button { padding-top: 0; padding-bottom: 4px; }
 #image-pick { padding-top: 1px; padding-bottom: 3px; }
 #image-library { padding-top: 6px; }
 /* ikonka otwierająca wybór obrazka */
-#image-choose { margin-left: auto; border: 0; background: none; }
+#image-choose { margin-left: auto; }
 /* obrazek na całe okno (podglad.js): kratki zostają ostre */
 .caly-obrazek { position: fixed; z-index: 3000; top: 0; right: 0; bottom: 0; left: 0; background: #000; cursor: zoom-out; }
 .caly-obrazek canvas { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: -moz-crisp-edges; image-rendering: pixelated; }
@@ -177,9 +177,9 @@ textarea { resize: none; background-image: linear-gradient(135deg, transparent 5
 #image-shades button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
 #image-size { align-self: center; margin-right: auto; padding: 0 calc(5px * var(--s)); border-radius: 3px; background: var(--bg); font-size: calc(13px * var(--t)); white-space: nowrap; }
 #image-size:empty { display: none; }
-#image-work .picture button { width: calc(26px * var(--m)); margin: 0 0 0 4px; padding: 0; line-height: calc(24px * var(--m)); opacity: .85; background: var(--bg); }
-#image-view { max-width: 100%; max-height: 100%; box-shadow: 0 0 0 1px var(--dim); }  /* ramka z cienia: nie zabiera obrazkowi miejsca, więc punkty zostają ostre; obrazki do 600 punktów w polu 256 */
-#image-view[width="0"] { box-shadow: none; }
+#image-work .picture button { width: calc(26px * var(--m)); margin: 0 0 0 4px; padding: 0; line-height: calc(24px * var(--m) - 2px); opacity: .85; background: var(--bg); }
+#image-view { position: relative; max-width: 100%; max-height: 100%; image-rendering: -moz-crisp-edges; image-rendering: pixelated; }  /* obrazki do 600 punktów w polu 256; w rozciągniętym okienku powiększane */
+#image-work .picture .pod { position: absolute; max-width: none; background: #fff; pointer-events: none; }  /* całe zdjęcie pod przeciąganym podglądem */
 #image-view.movable { cursor: move; touch-action: none; }
 #image-work .picture.liczy::after { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -16px 0 0 -16px; border: 4px solid var(--accent); border-right-color: transparent; border-radius: 50%; animation: spin 1s steps(10) infinite; }
 #image-work .controls { flex: 1 1 calc(260px * var(--u)); min-width: 0; margin-right: calc(12px * var(--s)); }
@@ -195,7 +195,8 @@ textarea { resize: none; background-image: linear-gradient(135deg, transparent 5
 .z-telefonu .sounds th:nth-child(2), .z-telefonu .sounds th:nth-child(3), .z-telefonu .sounds td:nth-child(3), .z-telefonu #set-dzwieki .tlo { display: none; }
 .z-telefonu #p-mode { pointer-events: none; }
 #nowa-stan.bad, #telefon-stan.bad { color: var(--bad); }
-#image-info { flex: 1; align-self: center; min-width: 0; margin: 0 0 0 calc(12px * var(--s)); }  /* między „Opcjami” a „Wyślij” */
+#image-info { flex: 1; align-self: center; min-width: 0; margin: 0 0 0 calc(12px * var(--s)); }  /* na lewo od „Opcji” */
+#image-busy { align-self: center; }
 #image-info.bad { color: var(--bad); }
 #image-dialog .dialog:not(.opcje) .levels, #image-dialog .dialog:not(.opcje) .parami { display: none; }
 /* bez opcji okienko ma tylko tyle szerokości, ile potrzebuje to, co w nim zostało */
@@ -205,6 +206,9 @@ textarea { resize: none; background-image: linear-gradient(135deg, transparent 5
 #image-dialog .dialog:not(.opcje):not(.z-tekstem) .row:last-child { flex-wrap: wrap; }
 #image-dialog .dialog:not(.opcje):not(.z-tekstem) #image-info { order: -1; flex-basis: 100%; margin: 0 0 calc(6px * var(--s)); }
 #image-dialog .dialog:not(.opcje):not(.z-tekstem) #image-more { margin: 0 0 0 auto; }
+#image-dialog .dialog:not(.opcje):not(.z-tekstem) #image-info:empty::after { content: "\00a0"; }  /* pusty wiersz nie znika, więc okienko nie skacze */
+#image-dialog .dialog:not(.opcje):not(.z-tekstem) #image-busy:not([hidden]) { margin-left: auto; }
+#image-dialog .dialog:not(.opcje):not(.z-tekstem) #image-busy:not([hidden]) + #image-more { margin-left: calc(8px * var(--s)); }
 .krok { opacity: .5; }
 .krok.jest { opacity: 1; }
 .krok.teraz { opacity: 1; font-weight: 700; color: var(--accent); }
