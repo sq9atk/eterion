@@ -6,8 +6,10 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -21,6 +23,9 @@ MOST = 200 * 1024 * 1024
 FRESH = 60  # tyle sekund nie pytamy GitHuba ponownie; dłużej „Sprawdź wersję” nie widziałoby nowego wydania
 HERE = os.path.dirname(os.path.abspath(__file__))
 INSIDE = '/usr/share/eterion/eterion'  # miejsce programu w paczce
+# gdy pkexec nie ma jak zapytać o hasło, pyta o nie sudo w pierwszym z tych terminali
+TERMINALS = ('mate-terminal', 'xfce4-terminal', 'x-terminal-emulator', 'xterm')
+TERMINAL_OPENS, TERMINAL_WAIT = 20, 600  # sekund na otwarcie okna i na wpisanie hasła z instalacją
 
 
 class UpdateError(Exception):
@@ -89,16 +94,67 @@ def _run(command):
     return p.returncode, lines[-1] if lines else ''
 
 
-def install(path):
+def _ended(pid):
+    try:
+        os.kill(pid, 0)
+    except OSError:
+        return True
+    return False
+
+
+def in_terminal(command, directory):
+    """Polecenie przez sudo w oknie terminala, w którym wpisuje się hasło. Zwraca kod wyjścia, None, gdy okno zamknięto."""
+    terminal = next((t for t in TERMINALS if shutil.which(t)), None)
+    if not terminal:
+        return None
+    pid, code = os.path.join(directory, 'pid'), os.path.join(directory, 'kod')
+    # okno zostaje po instalacji, żeby było widać, co się stało
+    script = ('echo $$ > "$1"; out=$2; shift 2; echo "Aktualizacja Eteriona. Wpisz hasło do sudo:"; sudo "$@"; '
+              'echo $? > "$out"; echo; echo "Enter zamyka okno"; read x')
+    env = dict(os.environ)
+    env.setdefault('DISPLAY', ':0')  # program uruchomiony np. przez SSH nie wie, gdzie jest pulpit
+    window = subprocess.Popen([terminal, '-e', "sh -c {} sh {}".format(
+        shlex.quote(script), ' '.join(shlex.quote(a) for a in [pid, code] + command))], env=env, start_new_session=True)
+    threading.Thread(target=window.wait, daemon=True).start()
+    start = time.time()
+    while time.time() - start < TERMINAL_WAIT:
+        # terminal potrafi oddać sterowanie od razu, więc o końcu mówią pliki i proces powłoki w oknie
+        shell = _read_number(pid)
+        gone = shell is not None and _ended(shell)
+        result = _read_number(code)
+        if result is not None:
+            return result
+        if gone or shell is None and time.time() - start > TERMINAL_OPENS:
+            break
+        time.sleep(0.5)
+    return None
+
+
+def _read_number(path):
+    try:
+        with open(path) as f:
+            return int(f.read())
+    except (OSError, ValueError):
+        return None
+
+
+def install(path, say=lambda text: None):
     how, root = place()
     if how == 'system':
         if not shutil.which('pkexec'):
             raise UpdateError('Brakuje programu pkexec, który pyta o hasło. Zainstaluj paczkę ręcznie')
         # apt sprzed Ubuntu 16.04 nie przyjmuje pliku paczki
         old = number(_run(['dpkg-query', '-W', '-f', '${Version}', 'apt'])[1])[:2] < (1, 1)
-        code, text = _run(['pkexec'] + (['/usr/bin/dpkg', '-i', path] if old else ['/usr/bin/apt-get', 'install', '-y', path]))
+        command = ['/usr/bin/dpkg', '-i', path] if old else ['/usr/bin/apt-get', 'install', '-y', path]
+        code, text = _run(['pkexec'] + command)
         if code in (126, 127):
-            raise UpdateError('Bez hasła administratora nie da się zainstalować paczki')
+            # okienko zamknięto albo w ogóle się nie pokazało (brak agenta, start spoza pulpitu)
+            print('pkexec: kod {}, {}'.format(code, text), file=sys.stderr)
+            say('Okienko hasła nie zadziałało. Wpisz hasło w oknie terminala na komputerze z Eterionem')
+            code, text = in_terminal(command, os.path.dirname(path)), 'szczegóły były w oknie terminala'
+            if code is None:
+                raise UpdateError('Bez hasła administratora nie da się zainstalować paczki. Na komputerze z Eterionem '
+                                  'zainstaluj ją ręcznie: sudo dpkg -i')
         if code:
             raise UpdateError('Instalacja się nie udała: ' + text)
     elif how == 'katalog':
@@ -153,6 +209,9 @@ class Updater(object):
             self.busy, self.failed, self.text = True, False, 'Pobieram paczkę'
         threading.Thread(target=self._work, name='aktualizacja', daemon=True).start()
 
+    def _say(self, text):
+        self.text = text
+
     def _progress(self, done):
         self.text = 'Pobieram paczkę: {} z {} MB'.format(done >> 20, self.release['size'] >> 20)
 
@@ -164,7 +223,7 @@ class Updater(object):
             download(self.release, path, self._progress)
             os.chmod(path, 0o644)
             self.text = 'Instaluję. Jeśli pojawi się okienko, wpisz w nim hasło' if place()[0] == 'system' else 'Instaluję'
-            install(path)
+            install(path, self._say)
         except (UpdateError, OSError) as e:
             self.text, self.failed, self.busy = str(e), True, False
             return

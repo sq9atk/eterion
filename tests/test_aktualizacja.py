@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import time
@@ -98,10 +99,36 @@ class Aktualizacja(unittest.TestCase):
         self.patch('shutil', mock.Mock(wraps=a.shutil, which=lambda name: '/usr/bin/' + name))
         calls = []
         self.patch('_run', lambda command: calls.append(command) or ((0, '2.7.14') if command[0] == 'dpkg-query' else (126, '')))
+        self.patch('in_terminal', lambda command, directory: None)
         u = self.run_update()
         self.assertEqual(calls[1][:4], ['pkexec', '/usr/bin/apt-get', 'install', '-y'])
         self.assertEqual((u.failed, self.restarts), (True, []))
         self.assertIn('hasła', u.text)
+
+    def test_bez_okienka_instaluje_przez_terminal(self):
+        self.patch('HERE', a.INSIDE)
+        self.patch('shutil', mock.Mock(wraps=a.shutil, which=lambda name: '/usr/bin/' + name))
+        self.patch('_run', lambda command: (0, '2.7.14') if command[0] == 'dpkg-query' else (127, ''))
+        commands = []
+        self.patch('in_terminal', lambda command, directory: commands.append(command) or 0)
+        u = self.run_update()
+        self.assertEqual(commands[0][:3], ['/usr/bin/apt-get', 'install', '-y'])
+        self.assertEqual((u.failed, self.restarts), (False, [True]))
+
+    def test_terminal_zwraca_kod_albo_nic_po_zamknieciu(self):
+        directory = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, directory)
+        for name, text in (('sudo', '#!/bin/sh\nexit 3\n'), ('atrapa', '#!/bin/sh\necho | sh -c "$2"\n'),
+                           ('zamkniety', '#!/bin/sh\nsh -c \'echo $$ > "$0"\' ' + directory + '/drugi/pid\n')):
+            with open(os.path.join(directory, name), 'w') as f:
+                f.write(text)
+            os.chmod(os.path.join(directory, name), 0o755)
+        os.mkdir(os.path.join(directory, 'drugi'))
+        with mock.patch.dict(os.environ, PATH=directory + os.pathsep + os.environ['PATH']):
+            self.patch('TERMINALS', ('atrapa',))
+            self.assertEqual(a.in_terminal(['cokolwiek'], directory), 3)
+            self.patch('TERMINALS', ('zamkniety',))
+            self.assertIsNone(a.in_terminal(['cokolwiek'], os.path.join(directory, 'drugi')))
 
     def test_ze_zrodel(self):
         self.patch('HERE', '/gdzies/eterion')
