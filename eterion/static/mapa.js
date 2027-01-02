@@ -817,11 +817,17 @@ window.Mapa = function (app) {
 
   // --- stacje ---
 
+  // nagłówek chmurki: ikona APRS i znak; stacji punktu śladu może już nie być w programie
+  function tipCall(s, name) {
+    var call = el('b', s && !isRadio(s) ? 'aprsis' : 'radio', name);
+    if (s) call.insertBefore(symbol(s.symbol), call.firstChild);
+    return call;
+  }
   function tip(s) {
     var box = el('div');
-    var eterion = s.own || s.app === Pomoc.ETERION, call = el('b', isRadio(s) ? 'radio' : 'aprsis', s.name);
+    var eterion = s.own || s.app === Pomoc.ETERION, call = tipCall(s, s.name);
     if (eterion) {  // ikonka programu przed znakiem zamiast wiersza „Program”
-      var logo = call.insertBefore(el('img', 'logo'), call.firstChild);
+      var logo = call.insertBefore(el('img', 'logo'), call.lastChild);
       logo.src = 'icon.svg';
       logo.alt = Pomoc.ETERION;
     }
@@ -1267,7 +1273,7 @@ window.Mapa = function (app) {
   function pointTip(name, i) {
     var t = tracks[name], p = t.points[i], before = t.points[i - 1], box = el('div');
     var s = app.stations()[name];
-    box.appendChild(el('b', s && !isRadio(s) ? 'aprsis' : 'radio', name));
+    box.appendChild(tipCall(s, name));
     var lines = [p[2] ? stamp(p[2]) + ', ' + ago(p[2]) : ''];
     if (before) {
       var km = between(before, p), sec = p[2] - before[2];

@@ -526,6 +526,7 @@ option { background-color: var(--bg); color: var(--ink); }
 .leaflet-tooltip[data-side=right]::after { top: calc(var(--tail) - var(--half)); right: calc(-1 * var(--len) + 1px); border-width: var(--half) 0 var(--half) var(--len); border-left-color: var(--bg); }
 .leaflet-tooltip .raw { margin-top: calc(5px * var(--s)); }
 .leaflet-tooltip b { font-size: calc(15px * var(--t)); }
+.leaflet-tooltip .sym { display: inline-block; margin-right: .4em; vertical-align: middle; }
 .leaflet-tooltip .logo { width: 1.6em; height: 1.6em; margin-right: .4em; vertical-align: middle; }
 .leaflet-bar a { background: var(--bg); color: var(--ink); border-color: var(--line); }
 :root .leaflet-bar a:hover, :root .leaflet-bar a:focus { background: var(--soft); }  /* Leaflet ma tu swoje prawie białe tło */
