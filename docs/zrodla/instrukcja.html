@@ -52,7 +52,7 @@
 <li><b>Meteo</b>: historia pogody każdej stacji z ostatniej doby.</li>
 <li><b>Wygląd</b>: motyw „APRSdroid jasny”, stałe kolory ikonek eteru i netu, prostsze ustawienia wielkości.</li>
 <li><b>Dostęp zdalny</b>: https, a przy dwóch portach każdy wpuszcza tylko ze swojej strony.</li>
-<li><b>Rozmowy</b>: kopiowanie do schowka i zapis w ZIP-ie, całej rozmowy albo jednej wypowiedzi, powiększanie obrazka i pytanie, gdzie zapisać plik.</li>
+<li><b>Rozmowy</b>: zapis w ZIP-ie, całej rozmowy albo jednej wypowiedzi, powiększanie obrazka i pytanie, gdzie zapisać plik.</li>
 <li><b>Wykresy</b> pogody i telemetrii, <b>pinezka</b> beacona na mapie i <b>Anuluj</b> w Ustawieniach.</li>
 </ul>
 
@@ -236,9 +236,9 @@ KISSPORT 8001</pre>
 <p>Pod ikonką <b>Opcje</b> przy polu depeszy zaznaczasz, którędy idzie ta rozmowa: <b>eter</b>, <b>net</b> albo obie drogi; wybór działa od razu i zostaje zapamiętany. Ścieżkę zmienisz ikonką obok przycisku <b>Wyślij</b> albo po rozwinięciu wiersza „Ścieżka” nad rozmową. Gdy którejś drogi teraz nie ma, jej ikonka jest szara, ale można ją zaznaczyć. Wybór dróg obejmuje depesze, potwierdzenia i obrazki.</p>
 <p class="uwaga">W zwykłych depeszach, biuletynach i opisie beacona program zawsze zamienia polskie litery (ż na z). Tekst wysłany z <b>Kompresją</b> zachowuje je.</p>
 <h2>Chmurka i stan depeszy</h2>
-<p>Twoje depesze stoją po prawej, rozmówcy po lewej. U góry chmurki widać, kto napisał, a przy znaku ikonki eteru i netu (droga w dymku po najechaniu). Z prawej są ikonki: <b>Kopiuj wypowiedź</b>, <b>Pobierz wypowiedź (ZIP)</b>, <b>Pakiety</b> z ramkami tej depeszy i <b>✕</b>, który po drugim kliknięciu usuwa tę jedną depeszę. Przy obrazku i depeszy wysłanej w częściach jest jeszcze <b>i</b>: pokazuje liczbę ramek, a przy obrazku także rozmiar, liczbę odcieni i kompresję. Godzina stoi na dole chmurki, datę widać po najechaniu na nią. Kliknięcie w znak rozmówcy otwiera szczegóły jego stacji.</p>
+<p>Twoje depesze stoją po prawej, rozmówcy po lewej. U góry chmurki widać, kto napisał, a przy znaku ikonki eteru i netu (droga w dymku po najechaniu). Z prawej są ikonki: <b>Pobierz wypowiedź (ZIP)</b>, <b>Pakiety</b> z ramkami tej depeszy i <b>✕</b>, który po drugim kliknięciu usuwa tę jedną depeszę. Przy obrazku i depeszy wysłanej w częściach jest jeszcze <b>i</b>: pokazuje liczbę ramek, a przy obrazku także rozmiar, liczbę odcieni i kompresję. Godzina stoi na dole chmurki, datę widać po najechaniu na nią. Kliknięcie w znak rozmówcy otwiera szczegóły jego stacji.</p>
 <p>Pod treścią widać stan: „wysłane, czeka na potwierdzenie”, a potem „potwierdził” (przy obrazku i długiej wiadomości „odebrał”). Pierwszy ptaszek to wysłanie, drugi potwierdzenie. Program sam potwierdza depesze przychodzące i ponawia własne, a ponawianie można przerwać.</p>
-<p>Depesza, która przez ponad godzinę nie mogła wyjść (wyłączony komputer, nadawanie albo Direwolf), nie idzie już sama. Czeka z przyciskiem <b>Wyślij ponownie</b>. <b>Wyczyść</b> w rozmowie i ✕ na liście rozmów usuwają całą rozmowę, a <b>Usuń wszystkie depesze</b> nad listą wszystkie naraz; dziennik na dysku zostaje. Obok miotły nad rozmową są dwie ikonki: <b>Kopiuj rozmowę</b> wkłada ją do schowka jako tekst, a <b>Pobierz rozmowę (ZIP)</b> zapisuje plik ZIP z zapisem rozmowy i jej obrazkami w PNG. Program pyta, gdzie zapisać plik (w przeglądarce bez takiego okienka decydują jej ustawienia pobierania).</p>
+<p>Depesza, która przez ponad godzinę nie mogła wyjść (wyłączony komputer, nadawanie albo Direwolf), nie idzie już sama. Czeka z przyciskiem <b>Wyślij ponownie</b>. <b>Wyczyść</b> w rozmowie i ✕ na liście rozmów usuwają całą rozmowę, a <b>Usuń wszystkie depesze</b> nad listą wszystkie naraz; dziennik na dysku zostaje. Obok miotły nad rozmową jest ikonka <b>Pobierz rozmowę (ZIP)</b>, która zapisuje plik ZIP z zapisem rozmowy i jej obrazkami w PNG. Program pyta, gdzie zapisać plik (w przeglądarce bez takiego okienka decydują jej ustawienia pobierania).</p>
 <p class="uwaga"><b>Wskazówka:</b> stan „wysłane” wymaga Direwolfa 1.6 lub nowszego przez AGWPE. W innych przypadkach zobaczysz „w Direwolfie”.</p>
 <h2>Depesza do siebie</h2>
 <figure class="prawo"><img src="{{ZRZUTY}}/rozmowa.jpg"><figcaption>Rozmowa z potwierdzeniem.</figcaption></figure>
@@ -323,7 +323,7 @@ KISSPORT 8001</pre>
 <div class="blok">
 <figure class="prawo"><img src="{{ZRZUTY}}/obrazek-u-odbiorcy.jpg"><figcaption>Tak obrazek widzi odbiorca.</figcaption></figure>
 <p>Obrazek wysłany na własny znak tylko pojawia się w rozmowie, bez nadawania. Tak najłatwiej zobaczyć, co dostanie rozmówca.</p>
-<p>Każdy odebrany obrazek zapisuje się jako PNG w <code>~/.eterion/obrazki</code>, z datą, godziną i znakiem nadawcy w nazwie. Usunięcie rozmowy nie kasuje plików. Ikonka ze strzałką w rogu obrazka pobiera go jako PNG, punkt w punkt. Kliknięcie w obrazek (w telefonie na miniaturze jest lupka) otwiera powiększenie z przyciskami <b>PNG</b> i <b>ZIP</b>.</p>
+<p>Każdy odebrany obrazek zapisuje się jako PNG w <code>~/.eterion/obrazki</code>, z datą, godziną i znakiem nadawcy w nazwie. Usunięcie rozmowy nie kasuje plików. Kliknięcie w obrazek (w telefonie na miniaturze jest lupka) otwiera powiększenie z przyciskiem <b>ZIP</b>.</p>
 <p class="uwaga"><b>Obrazki na maila:</b> gdy włączone są maile z depesz, każdy odebrany obrazek przychodzi też osobnym mailem „APRS: obrazek od ZNAK” z plikiem PNG w załączniku. Obrazek wysłany na własny znak również, więc tak sprawdzisz to bez radia. W trybie interfejsu pliki i maile powstają na serwerze.</p>
 </div>
 <p class="drobne">Zdjęcia przykładowe: zbiór scikit-image (licencja CC0).</p>

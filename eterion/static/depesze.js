@@ -38,7 +38,7 @@ window.Depesze = function (app) {
   // rozmówca, a za nim drobniej znak, którym w tej rozmowie piszę (beacona na czerwono)
   function title(box, chat, peer) {
     box.appendChild(sign(peerOf(chat), peer));
-    var as = box.appendChild(el('small', 'jako', Jezyk.t('ty:') + ' '));
+    var as = box.appendChild(el('small', 'jako', Jezyk.t('ty:')));
     as.appendChild(sign(mineOf(chat) || app.config().call));
     return box;
   }
@@ -220,16 +220,10 @@ window.Depesze = function (app) {
       canvas.setAttribute('role', 'img');
       canvas.setAttribute('aria-label', m.text);
     }
-    var box = el('div', 'obrazek'), b = el('button', 'pobierz');
+    var box = el('div', 'obrazek');
     box.appendChild(pictures[m.id]);
-    b.type = 'button';
-    b.title = Jezyk.t('Pobierz obrazek');
-    b.setAttribute('aria-label', b.title);
-    b.innerHTML = '<svg class="ico" aria-hidden="true"><use xlink:href="#i-pobierz"/></svg>';
-    b.onclick = function (e) { e.stopPropagation(); download(m); };  // sam zapis, bez powiększania
-    box.appendChild(b);
     box.appendChild(el('span', 'lupa')).innerHTML = '<svg class="ico" aria-hidden="true"><use xlink:href="#i-lupa"/></svg>';  // w telefonie: obrazek da się powiększyć
-    // powiększenie w okienku; w telefonie na liście jest tylko miniatura (rozmiar daje CSS) i zapis też jest w okienku
+    // powiększenie w okienku; w telefonie na liście jest tylko miniatura (rozmiar daje CSS), a zapis w okienku
     box.onclick = function () { showPhoto(m); };
     return box;
   }
@@ -241,7 +235,6 @@ window.Depesze = function (app) {
     $('photo-close').focus();
   }
   function closePhoto() { photo = null; $('photo-dialog').hidden = true; }
-  $('photo-png').onclick = function () { download(photo); };
   $('photo-zip').onclick = function () { packTalk([photo], fileName(photo.ts, sender(photo), '.zip'), this); };
   $('photo-close').onclick = closePhoto;
   Pomoc.onEscape(4, function () { return photo !== null; }, closePhoto);
@@ -286,9 +279,6 @@ window.Depesze = function (app) {
     var raw = atob(canvas.toDataURL('image/png').split(',')[1]), bytes = new Uint8Array(raw.length);
     for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
     return bytes;
-  }
-  function download(m) {
-    deliver(new Blob([pngBytes(m.image)], { type: 'image/png' }), fileName(m.ts, sender(m), '.png'));
   }
   // ZIP z wypowiedziami (całą rozmową albo jedną): tekst ze znaczkami, HTML i wszystkie obrazki jako PNG
   function pack(list, name, done) {
@@ -553,7 +543,6 @@ window.Depesze = function (app) {
         }));
         info.setAttribute('aria-expanded', !details.hidden);
       }
-      who.appendChild(iconButton('kopiuj', 'i-kopiuj', 'Kopiuj wypowiedź', function (b) { copyTalk([m], b); }));
       who.appendChild(iconButton('zip', 'i-pobierz', 'Pobierz wypowiedź (ZIP)', function (b) { packTalk([m], fileName(m.ts, sender(m), '.zip'), b); }));
       who.appendChild(packetsButton(m.rows.map(function (r) { return r.id; }).join(','), m.dir === 'in'));
       who.appendChild(remove);
@@ -583,7 +572,7 @@ window.Depesze = function (app) {
     });
     if (bottom) box.scrollTop = box.scrollHeight;
   }
-  // --- rozmowa do schowka i do ZIP-a: dzień, a pod nim godzina, znak i treść każdej wypowiedzi ---
+  // --- rozmowa do ZIP-a: dzień, a pod nim godzina, znak i treść każdej wypowiedzi ---
 
   function headOf(m, dated) {
     return (dated ? new Date(m.ts * 1000).toLocaleDateString('pl-PL') + ' ' : '') + clock(m.ts).slice(0, 5) + '  ' + sender(m);
@@ -630,17 +619,10 @@ window.Depesze = function (app) {
     });
     htmlPage(parts, done);
   }
-  function copyTalk(list, button) {
-    if (!Pomoc.copy(asText(list))) return chatError(Jezyk.t('Nie udało się'));
-    chatError();
-    button.classList.add('skopiowane');  // na chwilę świeci na znak, że się udało
-    setTimeout(function () { button.classList.remove('skopiowane'); }, 2000);
-  }
   function packTalk(list, name, button) {
     button.disabled = true;
     pack(list, name, function () { button.disabled = false; });
   }
-  $('chat-text').onclick = function () { copyTalk(bubbles(), this); };
   $('chat-zip').onclick = function () { packTalk(bubbles(), fileName(Date.now() / 1000, peerOf(chatPeer), '.zip'), this); };
 
   // komunikat rozmowy: przy polu depeszy, a gdy go nie widać, przy przyciskach pod rozmową

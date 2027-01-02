@@ -627,11 +627,13 @@ header button { flex: none; }
 #packets .nadany small { color: var(--radio); }
 #tab-beacons { padding: calc(4px * var(--s)) calc(14px * var(--s)) calc(14px * var(--s)); }
 #beacons-state.uwaga { color: var(--uwaga); font-weight: 600; }
-#beacons li { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+#beacons li { display: flex; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--line); }
+#beacons li .guziki { display: flex; align-items: center; margin-left: auto; }
 #beacons li .on { flex: none; width: calc(18px * var(--u, 1)); margin: 0 calc(10px * var(--s)) 0 0; }
 #beacons li .domyslny { flex: none; margin: 0 calc(22px * var(--s)) 0 calc(8px * var(--s)); font-size: calc(18px * var(--t)); font-weight: 700; color: var(--accent); }
 #beacons li button { flex: 1; display: flex; align-items: center; min-width: 0; padding: var(--wy) calc(4px * var(--s)); border: 0; border-radius: 0; background: none; color: inherit; text-align: left; }
 #beacons li button:hover { background: var(--sel, var(--soft)); }
+#beacons li > button { flex-basis: calc(170px * var(--t)); }  /* tyle potrzebuje znak z opisem */
 #beacons .text { flex: 1; min-width: 0; margin: 0 calc(10px * var(--s)); }
 #beacons .text b { display: block; }
 #beacons .text em { margin-left: calc(10px * var(--s)); font-family: "Barlow", "DejaVu Sans", sans-serif; font-style: normal; }
@@ -718,7 +720,6 @@ header button { flex: none; }
 .chat-head { display: flex; flex-wrap: wrap; align-items: center; padding: calc(10px * var(--s)) calc(12px * var(--s)); }
 .chat-head > * + * { margin-left: calc(12px * var(--s)); }
 .chat-head strong { font-size: calc(17px * var(--t)); }
-.chat-head button.skopiowane, #messages .kto button.skopiowane { color: var(--accent); }
 #chat-options { padding: 0 calc(12px * var(--s)) calc(8px * var(--s)); border-bottom: 1px solid var(--line); color: var(--dim); }
 summary { cursor: pointer; }
 #chat-path-form { display: grid; grid-gap: calc(8px * var(--s)); padding-top: calc(8px * var(--s)); }
@@ -732,12 +733,9 @@ summary { cursor: pointer; }
 #messages .kto { display: flex; align-items: center; margin: 0 0 calc(3px * var(--s)); font: 700 calc(12.5px * var(--t)) "IBM Plex Mono", "DejaVu Sans Mono", monospace; opacity: .9; white-space: nowrap; }
 #messages .obrazek { position: relative; display: table; max-width: 100%; margin: calc(7px * var(--s)) 0 calc(6px * var(--s)); cursor: default; }
 #messages canvas { display: block; max-width: 100%; height: auto; }
-.obrazek .pobierz, .obrazek .lupa { position: absolute; right: 4px; top: 4px; padding: 3px; border: 1px solid #0005; border-radius: 4px; background: #ffffffd9; color: #14262d; }
-.obrazek .pobierz:hover { background: #fff; }
-.obrazek .pobierz .ico, .obrazek .lupa .ico { display: block; }
-.obrazek .lupa { display: none; }
+.obrazek .lupa { position: absolute; right: 4px; top: 4px; padding: 3px; border: 1px solid #0005; border-radius: 4px; background: #ffffffd9; color: #14262d; display: none; }
+.obrazek .lupa .ico { display: block; }
 .z-telefonu.ciasne #messages canvas { max-width: 96px; max-height: 96px; width: auto; }
-.z-telefonu.ciasne #messages .pobierz { display: none; }  /* zapis jest przy powiększonym obrazku */
 .z-telefonu.ciasne #messages .lupa { display: block; }
 #messages small[hidden] { display: none; }
 #messages small { display: block; clear: both; margin-top: calc(3px * var(--s)); font-size: calc(12.5px * var(--t)); opacity: .75; }
@@ -758,7 +756,7 @@ summary { cursor: pointer; }
 html:not(.z-telefonu) #messages .kto .usun { position: relative; top: -1px; font-size: calc(18px * var(--t)); line-height: 1; }  /* znak ✕ siedzi w czcionce niżej niż ikonki */
 #messages .droga { cursor: default; }  /* w wierszu ze znakiem kursor jest tekstowy */
 #messages .droga.net { color: var(--net); }  /* globus w kolorze netu, jak w „Ramkach” */
-#messages .droga svg, #messages .pakiety .ico, #messages .kopiuj .ico, #messages .zip .ico, #messages .info .ico { display: block; width: var(--i2); height: var(--i2); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#messages .droga svg, #messages .pakiety .ico, #messages .zip .ico, #messages .info .ico { display: block; width: var(--i2); height: var(--i2); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 #messages .kompresja { font-weight: 700; white-space: nowrap; }
 #messages .stan { opacity: 1; text-align: right; }  /* pełne kolory ptaszków */
 #messages .ptaszki { white-space: nowrap; }
