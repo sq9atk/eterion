@@ -88,10 +88,16 @@ window.Pomoc = (function () {
   // Przycisk kasujący działa dopiero po drugim kliknięciu
   function twice(b, question, action) {
     var label, timer = 0;
-    function reset() { clearTimeout(timer); timer = 0; b.textContent = label; b.classList.remove('armed'); }
+    function reset() {
+      clearTimeout(timer);
+      timer = 0;
+      b.textContent = '';
+      label.forEach(function (node) { b.appendChild(node); });
+      b.classList.remove('armed');
+    }
     b.onclick = function () {
       if (timer) { reset(); action(b); return; }
-      label = b.textContent;  // napis mógł się zmienić od ostatniego razu
+      label = Array.prototype.slice.call(b.childNodes);  // napis albo ikonka; mogły się zmienić od ostatniego razu
       b.textContent = question;
       b.classList.add('armed');
       timer = setTimeout(reset, 4000);

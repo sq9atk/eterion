@@ -959,7 +959,7 @@ button.paths:disabled { pointer-events: none; }  /* bez radia nie reaguje też n
 #spammers .who { flex: 1; min-width: 0; margin-right: calc(8px * var(--s)); padding: var(--wy) var(--wx); border: 0; border-radius: 0; background: none; color: inherit; text-align: left; }
 #spammers .who:disabled { opacity: 1; cursor: default; }
 #tab-station h2 .flag { flex: none; width: auto; margin-right: calc(-6px * var(--s)); border: 0; background: none; }
-#spammers .flag { flex: none; width: auto; margin-right: calc(-12px * var(--s)); border: 0; background: none; }
+#spammers .flag { flex: none; width: auto; border: 0; background: none; }
 #spammers small { display: block; color: var(--dim); }
 #block-form { display: flex; margin-top: calc(6px * var(--s)); }
 #block-form input { flex: 1; min-width: 0; margin-right: calc(8px * var(--s)); padding: calc(6px * var(--s) + 16px * (var(--u, 1) - 1)) calc(8px * var(--s) + 10px * (var(--u, 1) - 1)) calc(6px * var(--s) + 16px * (var(--u, 1) - 1)) calc(8px * var(--s) + 10px * (var(--u, 1) - 1)); border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink); text-transform: uppercase; }
@@ -1134,9 +1134,19 @@ input[type=checkbox], input[type=radio] { width: calc(18px * var(--u, 1)); heigh
 .mini #stations .note, .mini #weather .note, .mini #telemetry .note, .mini #pasek #p-mode { display: none; }
 .mini { --by: 4px; --bx: 6px; }  /* telefon: guziki wyższe, w które łatwiej trafić, i węższe, żeby mieściły się w jednym wierszu */
 .mini header #own { font-size: calc(14px * var(--t)); padding-left: 0; padding-right: 0; }
+.mini #beacon-setup, .mini #beacon { padding-top: calc(3px * var(--s) + 3px); padding-bottom: calc(3px * var(--s) + 3px); }
+/* w telefonie zamiast diod świecą same ikonki: zielone przy łączności, czerwone, gdy coś tędy wychodzi, a zgaszone w kolorze belki */
+.mini .link i { display: none; }
+.mini header .link { justify-content: center; min-width: calc(32px * var(--u)); }
+.mini header .link > span { margin-left: 0; opacity: .45; }
+.mini header .link span use { color: inherit; stroke: currentColor; }
+.mini header .link.polaczono span, .mini header #link-mail.laczenie span { color: #5fd68b; opacity: 1; }
+.jasny.mini header .link.polaczono span, .jasny.mini header #link-mail.laczenie span { color: #1f9d55; }
+:root.mini header .link.nadaje span, :root.mini header #link-mail.nadaje span { color: #ff3b30; opacity: 1; }
 /* okienka w telefonie: tytuł i przyciski nad kolorową linią. Przyciski są większe, pod palec, a ich środek wypada w połowie pierwszego wiersza tytułu (odstęp okienka + pół wiersza) */
 :root.mini .dialog { --rog: calc(34px * var(--u)); }
 :root.mini .belka > .rog { top: calc(16px * var(--s) + 9px * var(--t) * (1.19 + .26 * var(--s)) - var(--rog) / 2); right: calc(20px * var(--s) + 4px); width: var(--rog); height: var(--rog); padding: calc(6px * var(--u)); }
+:root.mini .belka > .zamyka { right: calc(20px * var(--s)); }  /* ciut dalej od czterostrzałki, żeby w nią nie trafić */
 :root.mini .belka > .zamyka + .rog { right: calc(20px * var(--s) + 4px + var(--rog)); }
 :root.mini .belka > .rog .ico { width: var(--i3); height: var(--i3); }
 :root.mini .dialog h2 { margin-top: 0; padding-right: calc(2 * var(--rog) + 4px); padding-bottom: calc(10px * var(--s) + 4px); }
@@ -1245,6 +1255,7 @@ header { --u: var(--gu, 1); --t: calc(var(--gu, 1) * 1.1); --m: calc(var(--gu, 1
 .akcje { display: flex; flex-wrap: wrap; margin: 0 -4px calc(6px * var(--s)) 0; }
 .akcje > button { flex: 1 0 auto; width: auto; margin: 6px 4px 0 0; }
 .akcje > .z-ikona { flex-grow: 0; }  /* sam rysunek: nie ma czego rozciągać */
+.akcje > .na-koncu { margin-left: auto; }  /* blokada osobno, z prawej */
 #query-buttons button { display: block; width: 100%; margin-bottom: calc(5px * var(--s)); text-align: left; }
 #query-buttons small { display: block; color: var(--dim); }
 #query-buttons button.armed b { color: var(--accent); }
@@ -1382,6 +1393,7 @@ nav button[aria-selected=true], .aprsdroid nav button[aria-selected=true], .droi
 /* telefon: pola i listy trochę wyższe, guziki o 6% większe, ikonka pełnego ekranu o 30% (na komputerze bez zmian) */
 .z-telefonu.mini input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), .z-telefonu.mini select { min-height: calc(40px * var(--u)); }
 .z-telefonu.mini button { zoom: 1.06; }
+.z-telefonu.mini .pair button.paths, .z-telefonu.mini #beacon-symbol-now { min-width: calc(40px * var(--u)); min-height: calc(40px * var(--u)); }  /* jak pole obok */
 .z-telefonu.mini header #fullscreen { width: calc(36px * var(--u)); }
 .z-telefonu.mini header #fullscreen .ico { width: calc(var(--i2) * 1.3); height: calc(var(--i2) * 1.3); }
 /* okienko zakładek pod palec: krzyżyk dalej od krawędzi, czterostrzałka dalej od krzyżyka */

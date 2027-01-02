@@ -26,6 +26,8 @@
   <symbol id="i-slad" viewBox="0 0 16 16"><path d="M3.8 11.7L6.2 7.300M8.300 6.900L11.200 9.300M12.500 8.700L13.200 4.800"/><circle cx="3" cy="13" r="1.500"/><circle cx="7" cy="6" r="1.500"/><circle cx="12.300" cy="10.200" r="1.500"/><circle cx="13.500" cy="3.300" r="1.500"/></symbol>
   <symbol id="i-pinezka" viewBox="0 0 16 16"><path d="M8 15C8 15 3 9.500 3 6a5 5 0 0 1 10 0c0 3.500-5 9-5 9z"/><circle cx="8" cy="6" r="1.800"/></symbol>
   <symbol id="i-koperta" viewBox="0 0 16 16"><path d="M1.500 3.500h13v9h-13zM1.500 4l6.500 5 6.500-5"/></symbol>
+  <symbol id="i-miotla" viewBox="0 0 16 16"><path d="M14 2L8.800 7.200M6.800 5.800l3.400 3.400-2.700 5.300-6-6zM4 10.800l1.800-1.800M5.800 12.600l1.800-1.800"/></symbol>
+  <symbol id="i-blokada" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M3.800 3.800l8.400 8.400"/></symbol>
   <symbol id="i-sciezki" viewBox="0 0 16 16"><path d="M4.500 13h6a2.500 2.500 0 0 0 0-5h-5a2.500 2.500 0 0 1 0-5h6"/><circle cx="3" cy="13" r="1.500"/><circle cx="13" cy="3" r="1.500"/></symbol>
   <symbol id="i-radio" viewBox="0 0 16 16"><path d="M8 7v8M5.5 15h5M5.2 8.8a4 4 0 0 1 0-5.6M10.8 3.2a4 4 0 0 1 0 5.6M2.9 11a7 7 0 0 1 0-10M13.1 1a7 7 0 0 1 0 10"/><circle cx="8" cy="6" r="1.3"/></symbol>
   <symbol id="i-aprsis" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c-4 4-4 9 0 13M8 1.5c4 4 4 9 0 13"/></symbol>
@@ -303,19 +305,19 @@
       <div class="przypinane">
         <details class="filtry"><summary>Filtry</summary>
         <div class="tresc"><div class="szukanie"><input type="search" id="search" class="w-tresci" aria-label="Szukaj stacji" placeholder="Szukaj, * wildcard" autocomplete="off" spellcheck="false">
-          <label class="okres">stacje <select data-okres title="Pokazuj z ostatnich" aria-label="Pokazuj z ostatnich"><option value="10">z 10 minut</option><option value="30">z 30 minut</option><option value="60">z 1 godziny</option><option value="120">z 2 godzin</option><option value="1440">z 24 godzin</option><option value="">bez limitu</option></select></label></div></div>
+          <label class="okres">stacje <select data-okres title="Pokazuj z ostatnich" aria-label="Pokazuj z ostatnich"><option value="10">z 10 minut</option><option value="30">z 30 minut</option><option value="60">z 1 godziny</option><option value="120">z 2 godzin</option><option value="360">z 6 godzin</option><option value="720">z 12 godzin</option><option value="1440">z 24 godzin</option><option value="">bez limitu</option></select></label></div></div>
         <div class="filters">
           <label class="radio" title="eter"><input type="checkbox" id="show-radio" aria-label="eter" checked> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg></label>
           <label class="aprsis" title="net"><input type="checkbox" id="show-aprsis" aria-label="net" checked> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg></label>
           <label title="ślady"><input type="checkbox" id="show-tracks" aria-label="ślady" checked> <svg aria-hidden="true"><use xlink:href="#i-slad"/></svg></label>
-          <label class="okres">ślady <select id="slady-wiek" aria-label="Ślady z ostatnich" title="Ślady z ostatnich"><option value="10">z 10 minut</option><option value="30" selected>z 30 minut</option><option value="60">z 1 godziny</option><option value="120">z 2 godzin</option><option value="360">z 6 godzin</option><option value="720">z 12 godzin</option><option value="1440">z 24 godzin</option><option value="0">bez limitu</option></select></label>
+          <label class="okres">ślady <select id="slady-wiek" aria-label="Ślady z ostatnich" title="Ślady z ostatnich"><option value="10">z 10 minut</option><option value="30">z 30 minut</option><option value="60">z 1 godziny</option><option value="120" selected>z 2 godzin</option><option value="360">z 6 godzin</option><option value="720">z 12 godzin</option><option value="1440">z 24 godzin</option><option value="0">bez limitu</option></select></label>
         </div>
         </details>
         <div class="filters" id="sort-stations" role="group" aria-label="Kolejność stacji">
           <button type="button" class="main" id="sort-time" aria-pressed="true" title="Od najnowszej">CZAS</button>
           <button type="button" class="main" id="sort-near" aria-pressed="false" title="Od najbliższej">ODLEGŁOŚĆ</button>
           <button type="button" id="ask-air" title="Zapytania do wszystkich stacji w zasięgu">Odpytaj</button>
-          <button type="button" id="stations-clear" title="Czyści listę stacji i ślady na mapie" hidden>Wyczyść</button>
+          <button type="button" class="z-ikona" id="stations-clear" title="Czyści listę stacji i ślady na mapie" aria-label="Wyczyść listę stacji" hidden><svg class="ico" aria-hidden="true"><use xlink:href="#i-miotla"/></svg></button>
         </div>
       </div>
       <ul id="stations"></ul>
@@ -325,25 +327,25 @@
     <div class="tab" id="tab-station" hidden></div>
     <div class="tab" id="tab-weather" hidden>
       <div class="przypinane"><details class="filtry"><summary>Filtry</summary><div class="tresc"><div class="szukanie"><input type="search" id="weather-text" class="w-tresci" aria-label="Szukaj w raportach pogodowych" placeholder="Szukaj, * wildcard" autocomplete="off" spellcheck="false">
-        <select data-okres title="Pokazuj z ostatnich" aria-label="Pokazuj z ostatnich"><option value="10">z 10 minut</option><option value="30">z 30 minut</option><option value="60">z 1 godziny</option><option value="120">z 2 godzin</option><option value="1440">z 24 godzin</option><option value="">bez limitu</option></select></div></div></details></div>
+        <select data-okres title="Pokazuj z ostatnich" aria-label="Pokazuj z ostatnich"><option value="10">z 10 minut</option><option value="30">z 30 minut</option><option value="60">z 1 godziny</option><option value="120">z 2 godzin</option><option value="360">z 6 godzin</option><option value="720">z 12 godzin</option><option value="1440">z 24 godzin</option><option value="">bez limitu</option></select></div></div></details></div>
       <ul id="weather"></ul>
       <p class="empty" id="weather-empty">Nie odebrano jeszcze żadnego raportu pogodowego.</p>
       <button type="button" class="unfilter" id="weather-unfilter" hidden>Wyczyść filtr</button>
     </div>
     <div class="tab" id="tab-telemetry" hidden>
       <div class="przypinane"><details class="filtry"><summary>Filtry</summary><div class="tresc"><div class="szukanie"><input type="search" id="telemetry-text" class="w-tresci" aria-label="Szukaj w telemetrii" placeholder="Szukaj, * wildcard" autocomplete="off" spellcheck="false">
-        <select data-okres title="Pokazuj z ostatnich" aria-label="Pokazuj z ostatnich"><option value="10">z 10 minut</option><option value="30">z 30 minut</option><option value="60">z 1 godziny</option><option value="120">z 2 godzin</option><option value="1440">z 24 godzin</option><option value="">bez limitu</option></select></div></div></details></div>
+        <select data-okres title="Pokazuj z ostatnich" aria-label="Pokazuj z ostatnich"><option value="10">z 10 minut</option><option value="30">z 30 minut</option><option value="60">z 1 godziny</option><option value="120">z 2 godzin</option><option value="360">z 6 godzin</option><option value="720">z 12 godzin</option><option value="1440">z 24 godzin</option><option value="">bez limitu</option></select></div></div></details></div>
       <ul id="telemetry"></ul>
       <p class="empty" id="telemetry-empty">Nie odebrano jeszcze żadnej telemetrii.</p>
       <button type="button" class="unfilter" id="telemetry-unfilter" hidden>Wyczyść filtr</button>
     </div>
     <div class="tab" id="tab-chats" hidden>
-      <div id="chat-new"><button type="button" class="main">Nowa depesza</button><button type="button" class="main" id="chats-clear" hidden>Usuń wszystkie depesze</button></div>
+      <div id="chat-new"><button type="button" class="main z-ikona" title="Nowa depesza" aria-label="Nowa depesza"><svg class="ico" aria-hidden="true"><use xlink:href="#i-koperta"/></svg></button><button type="button" class="main z-ikona" id="chats-clear" title="Usuń wszystkie depesze" aria-label="Usuń wszystkie depesze" hidden><svg class="ico" aria-hidden="true"><use xlink:href="#i-miotla"/></svg></button></div>
       <ul id="chats"></ul>
-      <p class="empty" id="chats-empty">Nie ma jeszcze rozmów. Naciśnij „Nowa depesza” i napisz pierwszą depeszę.</p>
+      <p class="empty" id="chats-empty">Nie ma jeszcze rozmów. Naciśnij kopertę i napisz pierwszą depeszę.</p>
     </div>
     <div class="tab" id="tab-chat" hidden>
-      <div class="chat-head"><button id="chat-back" type="button">Powrót</button><strong id="chat-peer"></strong> <button type="button" id="chat-clear">Wyczyść</button><button type="button" id="chat-text">Pobierz jako tekst</button></div>
+      <div class="chat-head"><button id="chat-back" type="button">Powrót</button><strong id="chat-peer"></strong> <button type="button" class="z-ikona" id="chat-clear" title="Wyczyść rozmowę" aria-label="Wyczyść rozmowę"><svg class="ico" aria-hidden="true"><use xlink:href="#i-miotla"/></svg></button><button type="button" id="chat-text">Pobierz jako tekst</button></div>
       <details id="chat-options"><summary id="chat-path"></summary>
         <form id="chat-path-form">
           <label class="check"><input type="checkbox" name="own"> Własna ścieżka tej rozmowy</label>
@@ -367,12 +369,12 @@
     <div class="tab" id="tab-frames" hidden>
       <button id="frames-new" class="main" hidden></button>
       <div class="przypinane">
-        <div class="bar"><button type="button" id="frames-clear">Wyczyść</button> <button type="button" id="frames-old">Usuń starsze niż 7 dni</button> <button type="button" id="frames-disk" title="Usuwa wszystkie zapisane ramki z bazy i z dziennika i zmniejsza te pliki. Ustawienia, rozmowy, stacje i ślady zostają.">Usuń z dysku</button></div>
+        <div class="bar"><button type="button" class="z-ikona" id="frames-clear" title="Wyczyść listę ramek" aria-label="Wyczyść listę ramek"><svg class="ico" aria-hidden="true"><use xlink:href="#i-miotla"/></svg></button> <button type="button" id="frames-old">Usuń starsze niż 7 dni</button> <button type="button" id="frames-disk" title="Usuwa wszystkie zapisane ramki z bazy i z dziennika i zmniejsza te pliki. Ustawienia, rozmowy, stacje i ślady zostają.">Usuń z dysku</button></div>
         <details class="filtry"><summary>Filtry</summary>
         <div id="frame-filter">
           <div class="szukanie">
             <input type="search" id="frame-text" class="w-tresci" aria-label="Szukaj w treści ramki" placeholder="Szukaj, * wildcard" autocomplete="off" spellcheck="false">
-            <select data-okres title="Pokazuj z ostatnich" aria-label="Pokazuj z ostatnich"><option value="10">z 10 minut</option><option value="30">z 30 minut</option><option value="60">z 1 godziny</option><option value="120">z 2 godzin</option><option value="1440">z 24 godzin</option><option value="">bez limitu</option></select>
+            <select data-okres title="Pokazuj z ostatnich" aria-label="Pokazuj z ostatnich"><option value="10">z 10 minut</option><option value="30">z 30 minut</option><option value="60">z 1 godziny</option><option value="120">z 2 godzin</option><option value="360">z 6 godzin</option><option value="720">z 12 godzin</option><option value="1440">z 24 godzin</option><option value="">bez limitu</option></select>
           </div>
           <div role="group" aria-label="Źródło ramek">
             <label class="radio"><input type="checkbox" data-hide="radio" checked> <svg><use xlink:href="#i-radio"/></svg> eter</label><label class="aprsis"><input type="checkbox" data-hide="aprsis" checked> <svg><use xlink:href="#i-aprsis"/></svg> net</label><label class="nadane"><input type="checkbox" data-hide="nadane" checked> <svg><use xlink:href="#i-nadane"/></svg> nadane</label>
@@ -601,7 +603,7 @@
         <p class="empty" id="spammers-empty">Nikt nie nadaje za często.</p>
         <h3 id="block-head">Blokady</h3>
         <div id="block-form">
-          <input id="block-call" maxlength="9" autocomplete="off" placeholder="Znak, np. SP3ABC albo SP3*" aria-label="Znak do zablokowania"><button type="button" id="block-add">Zablokuj</button>
+          <input id="block-call" maxlength="9" autocomplete="off" placeholder="Znak, np. SP3ABC albo SP3*" aria-label="Znak do zablokowania"><button type="button" class="z-ikona" id="block-add" title="Zablokuj" aria-label="Zablokuj"><svg class="ico" aria-hidden="true"><use xlink:href="#i-blokada"/></svg></button>
         </div>
         <p id="block-error" role="status"></p>
         <p class="hint">Sam znak (SP3ABC) blokuje wszystkie jego końcówki, znak z końcówką (SP3ABC-7) tylko tę jedną. Gwiazdka zastępuje dowolny ciąg: SP3* blokuje wszystkie znaki od SP3, Twojego własnego nie obejmie. Liczy się tylko nadawca ramki: blokada digi nie ukrywa cudzych ramek, które przez nie przeszły. Panel nie pokazuje wtedy jego stacji, obiektów, ramek i biuletynów, nie przyjmuje od niego depesz i nie odpowiada mu, a jego ramki nie pikają. To nie wycisza go w eterze: inne digi powtarzają go dalej.</p>

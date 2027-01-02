@@ -584,7 +584,7 @@ window.Mapa = function (app) {
   $('dymki').checked = localStorage.getItem('dymki') !== '0';
   $('rozsuwanie').checked = localStorage.getItem('rozsuwanie') !== '0';
   showHover();
-  $('slady-wiek').value = localStorage.getItem('slady-wiek') || '30';
+  $('slady-wiek').value = localStorage.getItem('okres-sladow') || '120';
   $('gestosc').checked = localStorage.getItem('gestosc') !== '0';
   drawScale();
   // Przyciski mapy leżą w rzędzie na górze mapy, gdy mapa jest za niska na słupek
@@ -1071,7 +1071,7 @@ window.Mapa = function (app) {
     return Math.round(w.temperature);
   }
   $('slady-wiek').onchange = function () {
-    localStorage.setItem('slady-wiek', this.value);
+    localStorage.setItem('okres-sladow', this.value);
     app.moved();  // ślady przerysowują się od razu
   };
   $('rozsuwanie').onchange = function () {

@@ -59,7 +59,6 @@ Jezyk.add({
   "Wstrzymaj": "Pause",
   "Wznów": "Resume",
   "Pobierz": "Download",
-  "Liczę ramki": "Counting frames",
   "eter": "radio",
   "net": "net",
   "Pokaż na mapie": "Show on map",
@@ -92,7 +91,6 @@ Jezyk.add({
   "Nowe ramki: {0}, pokaż": "New frames: {0}, show",
   "Starsze ramki ukrywa wybór „z ostatnich”.": "Older frames are hidden by the “latest” choice.",
   "To pierwsza ramka od uruchomienia. Wcześniejsze są w dzienniku w katalogu ~/.eterion/dziennik.": "This is the first frame since startup. Earlier ones are in the log in ~/.eterion/dziennik.",
-  "Wczytuję starsze": "Loading older",
   "Nie udało się wczytać starszych ramek. Przewiń jeszcze raz.": "Could not load older frames. Scroll again.",
   "Powrót": "Back",
   "Tej stacji już nie ma na liście.": "This station is no longer in the list.",
@@ -186,7 +184,6 @@ Jezyk.add({
   "Lokalny": "Local",
   "Serwer": "Server",
   "Interfejs": "Interface",
-  "Wczytuję konsolę": "Loading console",
   "Direwolf, ostatni wpis": "Direwolf, last entry",
   "log bez kolorów": "log without colors",
   "Nie ma Direwolfa.": "No Direwolf."

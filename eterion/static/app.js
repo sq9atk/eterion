@@ -113,7 +113,7 @@
   }
   function isRadio(s) { return !!s.own || !!s.heard.radio; }
   // „z ostatnich”: jeden wybór dla mapy, listy stacji i ramek; pusty pokazuje wszystko, co program pamięta
-  var savedPeriod = localStorage.getItem('okres'), period = savedPeriod === null ? 30 : +savedPeriod || 0;
+  var savedPeriod = localStorage.getItem('okres-list'), period = savedPeriod === null ? 60 : +savedPeriod || 0;
   function recent(ts) { return !period || now() - ts <= period * 60; }
   function heardShown(s) { return isRadio(s) && $('show-radio').checked || !!s.heard.aprsis && $('show-aprsis').checked; }
   function shown(s) { return !!s.own || recent(s.ts) && heardShown(s); }
@@ -1007,7 +1007,7 @@
     else if (!$('frames-more').querySelector('.spin')) {
       $('frames-more').textContent = '';
       $('frames-more').appendChild(el('i', 'spin'));
-      $('frames-more').appendChild(document.createTextNode(' ' + Jezyk.t('Wczytuję starsze')));
+      $('frames-more').appendChild(document.createTextNode(' ' + Jezyk.t('Doładowywanie...')));
     }
   }
   function moreFrames() {
@@ -1185,9 +1185,17 @@
     link('aprs.fi', 'https://aprs.fi/#!call=a%2F' + encodeURIComponent(s.name));
     if (/^(?=.*\d)(?=.*[A-Z])[A-Z0-9]{3,7}$/.test(sign)) link('QRZ.com', 'https://www.qrz.com/db/' + sign);
   }
+  function blockIcon(title) {
+    var b = el('button', 'z-ikona');
+    b.type = 'button';
+    b.innerHTML = '<svg class="ico" aria-hidden="true"><use xlink:href="#i-blokada"/></svg>';  // stały napis
+    b.title = title;
+    b.setAttribute('aria-label', title);
+    return b;
+  }
   function blockButton(box, call) {
-    var hide = box.appendChild(el('button', '', Jezyk.t('Zablokuj')));
-    hide.title = Jezyk.t('Zablokuj {0}').replace('{0}', call);
+    var hide = box.appendChild(blockIcon(Jezyk.t('Zablokuj {0}').replace('{0}', call)));
+    hide.classList.add('na-koncu');
     hide.onclick = function () { openBlocks(); block(call, true); };
   }
   function addFrames(box, rows) {
@@ -1288,8 +1296,11 @@
       var title = old.appendChild(el('div', 'naglowek'));  // „Wyczyść” w jednym wierszu z tytułem, z prawej
       title.appendChild(el('h3', '', Jezyk.t(picked ? 'Ramka z tego punktu' : 'Ostatnie ramki')));
       if (rows.length && !picked) {
-        var clear = title.appendChild(el('button', '', Jezyk.t('Wyczyść'))), of = s.name;
+        var clear = title.appendChild(el('button', 'z-ikona')), of = s.name;
         clear.type = 'button';
+        clear.innerHTML = '<svg class="ico" aria-hidden="true"><use xlink:href="#i-miotla"/></svg>';  // stały napis
+        clear.title = Jezyk.t('Wyczyść listę ramek');
+        clear.setAttribute('aria-label', clear.title);
         twice(clear, Jezyk.t('Na pewno wyczyścić?'), function (b) { api('/api/clear', { what: 'frames', name: of }).catch(failed(b)); });
       }
       addFrames(old, rows);
@@ -1468,7 +1479,7 @@
   // lista jest w sekcji „Flood” ustawień: liczymy ją tylko, gdy widać
   function showSpammers() {
     if (tab !== 'settings' || !$('set-zamulacze').open) return;
-    if (!$('spammers').firstChild) { $('spammers-empty').hidden = true; $('spammers').appendChild(spin(Jezyk.t('Liczę ramki'))); }
+    if (!$('spammers').firstChild) { $('spammers-empty').hidden = true; $('spammers').appendChild(spin(Jezyk.t('Doładowywanie...'))); }
     readSpammers();
   }
   $('set-zamulacze').addEventListener('toggle', showSpammers);
@@ -1486,8 +1497,8 @@
   function drawSpammers(data) {
     var box = document.createDocumentFragment();
     data.list.forEach(function (s) {
-      var li = el('li'), who = el('button', 'who'), hide = el('button', '', Jezyk.t('Zablokuj'));
-      who.type = hide.type = 'button';
+      var li = el('li'), who = el('button', 'who'), hide = blockIcon(Jezyk.t('Zablokuj {0}').replace('{0}', s.name));
+      who.type = 'button';
       who.appendChild(el('span', 'name', s.name));
       who.appendChild(el('small', '', Jezyk.t('ramek') + ': ' + s.count + ', ' + Jezyk.t('średnio co {0}').replace('{0}', s.every < 120 ? Math.round(s.every) + ' s' : Math.round(s.every / 60) + ' min') + ', ' + Jezyk.t('ostatnia {0}').replace('{0}', ago(s.last))));
       if (stations[s.name]) who.onclick = function () { select(s.name, true); };
@@ -1500,11 +1511,11 @@
         });
       };
       li.appendChild(who);
-      li.appendChild(hide);
       if (stations[s.name] && stations[s.name].lat !== undefined) {
         var pin = li.appendChild(flag(stations[s.name]));
         pin.onclick = function () { followFlag(this); };
       }
+      li.appendChild(hide);
       box.appendChild(li);
     });
     $('spammers').textContent = '';
@@ -1792,6 +1803,7 @@
     }
     addStop(top, b);
     if (s) top.appendChild(el('button', 'ask-top', Jezyk.t('Szczegóły stacji {0}').replace('{0}', b.sender))).onclick = function () { select(b.sender); };
+    if (!mine) blockButton(top, b.sender);
 
     var dl = box.appendChild(el('dl'));
     function row(label, value) { detailRow(dl, label, value); }
@@ -1805,7 +1817,6 @@
     row(Jezyk.t('Pozycja'), s && s.lat !== undefined && s.lat.toFixed(5) + ', ' + s.lon.toFixed(5));
     addLinks(box, s || { name: b.sender });
 
-    if (!mine) blockButton(box, b.sender);
     var remove = box.appendChild(el('button', '', Jezyk.t('Usuń biuletyn')));
     remove.style.margin = '12px 8px 0 0';
     twice(remove, Jezyk.t('Na pewno?'), function (x) {
@@ -2107,7 +2118,7 @@
     var view = $('tab-console'), box = $('console');
     // przewinięte w górę zostaje na miejscu, na dole idzie za nowymi liniami
     var follow = opened === true || view.scrollHeight - view.scrollTop - view.clientHeight < 30;
-    if (opened === true && !box.firstChild) box.appendChild(spin(Jezyk.t('Wczytuję konsolę')));
+    if (opened === true && !box.firstChild) box.appendChild(spin(Jezyk.t('Doładowywanie...')));
     var query = consolePos === null ? '' : '?od=' + consolePos + '&plik=' + consoleId;
     api('/api/console' + query).then(function (data) {
       consoleBusy = false;
@@ -2420,7 +2431,7 @@
     select.value = period || '';
     select.onchange = function () {
       period = +this.value;
-      localStorage.setItem('okres', this.value);
+      localStorage.setItem('okres-list', this.value);
       all.forEach(function (other) { other.value = select.value; });
       reloadFrames();
       dirty.list = true;

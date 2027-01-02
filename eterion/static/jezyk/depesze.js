@@ -34,7 +34,6 @@ Jezyk.add({
   "bez digi": "no digipeater",
   "(domyślna)": "(default)",
   "(własna)": "(custom)",
-  "Wczytuję rozmowę": "Loading conversation",
   "ramki:": "frames:",
   "ramek:": "frames:",
   "Rozmówca używa: {0}. Tego nie odczyta, bo nie ma Eteriona.": "The other station uses: {0}. It cannot read this without Eterion.",

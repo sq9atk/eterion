@@ -185,7 +185,7 @@ window.Depesze = function (app) {
     app.openTab('chat');
     chatError();
     count();
-    $('messages').appendChild(spin(Jezyk.t('Wczytuję rozmowę')));
+    $('messages').appendChild(spin(Jezyk.t('Doładowywanie...')));
     loadChat();
   }
   function fillPath() {
@@ -315,7 +315,7 @@ window.Depesze = function (app) {
     shown = url;
     came = received;
     $('packets').textContent = '';
-    $('packets').appendChild(spin(Jezyk.t('Wczytuję')));
+    $('packets').appendChild(spin(Jezyk.t('Doładowywanie...')));
     $('packets-dialog').hidden = false;
     $('packets-close').focus();
     loadPackets();
