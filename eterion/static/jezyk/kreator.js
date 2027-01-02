@@ -16,7 +16,6 @@ Jezyk.add({
   "Stan": "State",
   "pokaż na mapach": "show on maps",
   "usuń z map": "remove from maps",
-  "Ikona": "Icon",
   "Szerokość": "Latitude",
   "Długość": "Longitude",
   "Kliknij na mapce, żeby wskazać miejsce.": "Click the map to choose the place.",

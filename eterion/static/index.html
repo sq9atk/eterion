@@ -39,6 +39,7 @@
   <symbol id="i-z-console" viewBox="0 0 16 16"><path d="M1.5 2.5h13v11h-13zM4 6l2.5 2L4 10M8 10.5h4"/></symbol>
   <symbol id="i-z-weather" viewBox="0 0 16 16"><path d="M3 8.200a2.600 2.600 0 1 1 4.700-2.100M5 .800v1.300M.800 5h1.300M2 2l.9.900M8.200 2l-.9.900M6 14.800a2.700 2.700 0 0 1-.2-5.400a3.600 3.600 0 0 1 6.900.400a2.500 2.500 0 0 1-.3 5z"/></symbol>
   <symbol id="i-z-telemetry" viewBox="0 0 16 16"><path d="M2 12a6 6 0 1 1 12 0M8 12l3.500-4.500M2 14h12"/></symbol>
+  <symbol id="i-kompresja" viewBox="0 0 16 16"><path d="M2 8h12M8 1v4.500M5.500 3.500L8 6l2.500-2.500M8 15v-4.500M5.500 12.500L8 10l2.500 2.500"/></symbol>
   <symbol id="i-obrazek" viewBox="0 0 16 16"><path d="M1.5 2.500h13v11h-13zM1.500 11.500l3.700-4.500 3 3.600 2.100-2.300 4.200 4.200"/><circle cx="11" cy="5.500" r="1.200"/></symbol>
   <symbol id="i-gps" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.500"/><circle cx="8" cy="8" r="1.200"/><path d="M8 1v2.500M8 12.500v2.500M1 8h2.500M12.500 8h2.500"/></symbol>
   <symbol id="i-pobierz" viewBox="0 0 16 16"><path d="M8 2v8.500M4.500 7.500L8 11l3.500-3.500M2.500 14h11"/></symbol>
@@ -90,13 +91,12 @@
 <div id="image-dialog" class="veil" hidden>
   <form class="dialog" role="dialog" aria-modal="true" aria-labelledby="image-title">
     <h2 id="image-title">Wyślij obrazek</h2>
-    <div class="row"><button type="button" id="image-choose" title="Wybierz obrazek" aria-label="Wybierz obrazek"><svg class="ico" aria-hidden="true"><use xlink:href="#i-obrazek"/></svg></button></div>
     <input type="file" name="file" accept="image/*" hidden>
-    <div id="image-work" hidden>
+    <div id="image-work">
       <div class="look">
         <div class="picture"><canvas id="image-view" tabindex="0" aria-label="Podgląd obrazka. Po powiększeniu przesuwaj myszą albo strzałkami."></canvas><div class="tune"><span title="Jasność obrazka"><span class="name"><svg class="ico" aria-hidden="true"><use xlink:href="#i-jasnosc"/></svg><b id="image-light-level">0</b></span><button type="button" id="image-light-down" title="Ciemniej" aria-label="Ciemniej">−</button><button type="button" id="image-light-up" title="Jaśniej" aria-label="Jaśniej">+</button></span><span title="Rozjaśnia cienie, przygasza jasne miejsca i wzmacnia drobne szczegóły. Działa też przy rysunku."><span class="name"><svg class="ico" aria-hidden="true"><use xlink:href="#i-hdr"/></svg><b id="image-hdr-level">0</b></span><button type="button" id="image-hdr-down" title="Słabszy HDR" aria-label="Słabszy HDR">−</button><button type="button" id="image-hdr-up" title="Mocniejszy HDR" aria-label="Mocniejszy HDR">+</button></span></div><div class="zoom" title="Powiększanie kadru. Po powiększeniu przeciągnij obrazek myszą w bok, w górę albo w dół. Działa też kółko myszy nad obrazkiem i strzałki."><span id="image-size"></span><span class="name" title="Powiększenie"><svg class="ico" aria-hidden="true"><use xlink:href="#i-lupa"/></svg></span><button type="button" id="image-zoom-out" aria-label="Pomniejsz">−</button><button type="button" id="image-zoom-in" aria-label="Powiększ">+</button></div></div>
         <input type="hidden" name="zoom" value="100"><input type="hidden" name="light" value="0"><input type="hidden" name="hdr" value="50">
-        <div class="row"><button type="button" id="image-turn" title="Obróć" aria-label="Obróć"><svg class="ico" aria-hidden="true"><use xlink:href="#i-obrot"/></svg></button><button type="button" id="image-invert" aria-pressed="false" title="Negatyw" aria-label="Negatyw"><svg class="ico" aria-hidden="true"><use xlink:href="#i-negatyw"/></svg></button><button type="button" id="image-words" aria-expanded="false" aria-controls="image-text" title="Tekst na obrazku" aria-label="Tekst na obrazku"><svg class="ico" aria-hidden="true"><use xlink:href="#i-tekst"/></svg></button></div>
+        <div class="row"><button type="button" id="image-turn" title="Obróć" aria-label="Obróć"><svg class="ico" aria-hidden="true"><use xlink:href="#i-obrot"/></svg></button><button type="button" id="image-invert" aria-pressed="false" title="Negatyw" aria-label="Negatyw"><svg class="ico" aria-hidden="true"><use xlink:href="#i-negatyw"/></svg></button><button type="button" id="image-words" aria-expanded="false" aria-controls="image-text" title="Tekst na obrazku" aria-label="Tekst na obrazku"><svg class="ico" aria-hidden="true"><use xlink:href="#i-tekst"/></svg></button><button type="button" id="image-choose" title="Wybierz obrazek" aria-label="Wybierz obrazek"><svg class="ico" aria-hidden="true"><use xlink:href="#i-obrazek"/></svg></button></div>
       </div>
       <div class="controls" id="image-text" hidden>
         <span class="clearable"><textarea name="caption" aria-label="Tekst na obrazku" rows="2" maxlength="200" autocomplete="off" placeholder=" "></textarea><button type="button" id="caption-clear" title="Wyczyść" aria-label="Wyczyść">✕</button></span>
@@ -115,8 +115,8 @@
         <label title="Mocna daje zwykle krótszy obrazek: czarno-biały o 4–7%, w szarościach o około 10%, ale liczy się trochę dłużej. Odbiorca potrzebuje tej samej wersji i rozpoznaje ją sam.">Kompresja <select name="packing"><option value="zwykla">Słaba</option><option value="mocna" selected>Mocna</option></select></label>
       </div>
     </div>
-    <div class="radios levels" role="group" aria-label="Którędy"><span>Którędy</span><label class="droga-radio" title="Nadawaj tę rozmowę przez radio: depesze, potwierdzenia i obrazki"><input type="checkbox" name="radio"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg> eter</label><label class="droga-aprsis" title="Nadawaj tę rozmowę przez internet: depesze, potwierdzenia i obrazki"><input type="checkbox" name="aprsis"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg> net</label></div>
-    <div class="row"><button class="main" id="image-ok" disabled>Wyślij</button><button type="button" id="image-close">Zamknij</button><p id="image-info" role="status"></p></div>
+    <div class="radios levels" role="group" aria-label="Którędy"><span>Którędy</span><label class="droga-radio" title="Wyślij eterem"><input type="checkbox" name="radio"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg> eter</label><label class="droga-aprsis" title="Wyślij internetem"><input type="checkbox" name="aprsis"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg> net</label></div>
+    <div class="row"><button type="button" id="image-more" aria-expanded="false">Opcje</button><p id="image-info" role="status"></p><button class="main" id="image-ok" disabled>Wyślij</button><button type="button" id="image-close">Zamknij</button></div>
   </form>
 </div>
 <div id="picks-dialog" class="veil" hidden>
@@ -125,7 +125,6 @@
     <div id="image-library" class="picks">
       <span><button type="button" id="image-pick" title="Wybierz obrazek z dysku (można też przeciągnąć go na to okno)" aria-label="Wybierz obrazek">+</button></span>
       <span><button type="button" id="image-none" data-name="" title="Bez zdjęcia: sam napis na tle" aria-label="Bez zdjęcia"></button></span>
-      <span><button type="button" id="image-default" data-name="" title="Domyślny obrazek" aria-label="Domyślny obrazek"><img src="obrazek.svg" alt=""></button></span>
     </div>
     <div class="row"><button type="button" id="picks-close">Zamknij</button></div>
   </div>
@@ -143,11 +142,11 @@
   <form class="dialog" role="dialog" aria-modal="true" aria-labelledby="chat-dialog-title" tabindex="-1">
     <h2 id="chat-dialog-title">Nowa depesza</h2>
     <label title="Znak, którym piszesz w tej rozmowie: stacji albo beacona">Pisz jako <select name="from"></select></label>
-    <label>Znak rozmówcy <input name="to" maxlength="9" autocomplete="off" spellcheck="false" placeholder="Znak, np. SP3ABC-7"></label>
-    <label>Ścieżka <input name="path" autocomplete="off" spellcheck="false"></label>
-    <div class="ways"><label class="droga-radio check"><input type="checkbox" name="radio"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg> eter</label><label class="droga-aprsis check"><input type="checkbox" name="aprsis"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg> net</label></div>
+    <label>Znak rozmówcy <input name="to" maxlength="9" autocomplete="off" spellcheck="false"></label>
+    <div class="pair pod-opcjami"><label>Ścieżka <input name="path" autocomplete="off" spellcheck="false"></label></div>
+    <div class="ways pod-opcjami"><label class="droga-radio check"><input type="checkbox" name="radio"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg> eter</label><label class="droga-aprsis check"><input type="checkbox" name="aprsis"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg> net</label></div>
     <p class="caption bad" role="status"></p>
-    <div class="row"><button class="main">Rozpocznij</button><button type="button" id="chat-dialog-close">Anuluj</button></div>
+    <div class="row"><button type="button" id="chat-dialog-more" aria-expanded="false">Opcje</button><button class="main">Rozpocznij</button><button type="button" id="chat-dialog-close">Anuluj</button></div>
   </form>
 </div>
 <div id="bulletin-dialog" class="veil" hidden>
@@ -159,10 +158,10 @@
       <label class="slot">Numer <input name="slot" maxlength="6" value="1" autocomplete="off"></label>
       <label>Powtarzanie <select name="repeat"><option value="0x1" selected>nadaj raz</option><option value="30x4">4 razy co 30 minut</option><option value="60x12">12 razy co godzinę</option></select></label>
     </div>
-    <div class="ways"><label class="droga-radio check"><input type="checkbox" checked name="radio"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg> eter</label><label class="droga-aprsis check"><input type="checkbox" checked name="aprsis"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg> net</label></div>
-    <label>Ścieżka <input name="path" autocomplete="off"></label>
+    <div class="ways pod-opcjami"><label class="droga-radio check"><input type="checkbox" checked name="radio"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg> eter</label><label class="droga-aprsis check"><input type="checkbox" checked name="aprsis"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg> net</label></div>
+    <div class="pair pod-opcjami"><label>Ścieżka <input name="path" autocomplete="off"></label></div>
     <p class="caption" id="bulletin-state" role="status"></p>
-    <div class="row"><button class="main">Wyślij biuletyn</button><button type="button" id="bulletin-close">Anuluj</button></div>
+    <div class="row"><button type="button" id="bulletin-more" aria-expanded="false">Opcje</button><button class="main">Wyślij biuletyn</button><button type="button" id="bulletin-close">Anuluj</button></div>
   </form>
 </div>
 <div id="write-dialog" class="veil" hidden>
@@ -170,7 +169,7 @@
     <input type="hidden" name="path">
     <h2 id="write-title">Depesza</h2>
     <textarea name="text" rows="5" maxlength="5000" aria-label="Treść depeszy" placeholder="Treść depeszy"></textarea>
-    <div class="pack"><label class="droga-radio check" title="Nadawaj tę rozmowę przez radio: depesze, potwierdzenia i obrazki"><input type="checkbox" name="radio"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg> eter</label><label class="droga-aprsis check" title="Nadawaj tę rozmowę przez internet: depesze, potwierdzenia i obrazki"><input type="checkbox" name="aprsis"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg> net</label><label class="check" title="Długi tekst idzie w dużo mniejszej liczbie ramek, ale odczyta go tylko Eterion APRS od wersji 1.5.0. Sposób zapisu jest jawny."><input type="checkbox" id="chat-pack"> Kompresja</label><label title="Działa z kompresją tekstu. Im dłuższa ramka, tym mniej części, ale tym łatwiej którąś zgubić w szumie.">Ramka <select name="long" id="chat-long"><option value="32">32 bajty</option><option value="64">64 bajty</option><option value="128">128 bajtów</option><option value="256" selected>256 bajtów</option></select></label></div>
+    <div class="pack"><label class="droga-radio check" title="Wyślij eterem"><input type="checkbox" name="radio" aria-label="eter"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg></label><label class="droga-aprsis check" title="Wyślij internetem"><input type="checkbox" name="aprsis" aria-label="net"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg></label><label class="check" title="Kompresja"><input type="checkbox" id="chat-pack" aria-label="Kompresja"> <svg aria-hidden="true"><use xlink:href="#i-kompresja"/></svg></label><label title="Długość ramki">Ramka <select name="long" id="chat-long"><option value="32">32 bajty</option><option value="64">64 bajty</option><option value="128">128 bajtów</option><option value="256" selected>256 bajtów</option></select></label></div>
     <p class="licznik-znakow"><small id="chat-count" role="status"></small><small id="chat-left"></small></p>
     <div class="row"><button class="main">Wyślij</button><button type="button" id="write-close">Zamknij</button><small id="write-path"></small></div>
   </form>
@@ -205,15 +204,14 @@
     <h2 id="beacon-dialog-title">Beacon</h2>
     <div class="cols">
     <div>
-    <div class="pair"><label>Znak <input name="call" autocomplete="off" maxlength="9" spellcheck="false" placeholder="SP3ABC"></label><label class="ssid">SSID <select name="ssid"></select></label></div>
+    <div class="pair"><label class="znak">Znak <input name="call" autocomplete="off" maxlength="9" spellcheck="false" placeholder="SP3ABC"></label><button type="button" id="beacon-symbol-now" title="Wybór ikony APRS" aria-label="Wybór ikony APRS"></button><label class="ssid">SSID <select name="ssid"></select></label></div>
     <label>Opis <input name="comment" maxlength="43" autocomplete="off"></label>
-    <div class="pair"><label class="minutes">Interwał [min] <input name="minutes" inputmode="numeric" autocomplete="off"></label><label>Ścieżka <input name="path" autocomplete="off" spellcheck="false"></label></div>
-    <div class="ways"><label class="droga-radio check"><input type="checkbox" name="radio"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg> eter</label><label class="droga-aprsis check"><input type="checkbox" name="net"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg> net</label></div>
+    <div class="pair pod-opcjami"><label class="minutes">Interwał [min] <input name="minutes" inputmode="numeric" autocomplete="off"></label><label>Ścieżka <input name="path" autocomplete="off" spellcheck="false"></label></div>
+    <div class="ways pod-opcjami"><label class="droga-radio check"><input type="checkbox" name="radio"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg> eter</label><label class="droga-aprsis check"><input type="checkbox" name="net"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg> net</label></div>
     <label id="beacon-passcode" title="Potrzebny, gdy beacon ma inny znak niż Twoja stacja i idzie przez internet. Każdy znak ma własny passcode">Passcode APRS-IS tego znaku <input name="passcode" inputmode="numeric" autocomplete="off"></label>
     </div>
     <div>
     <input type="hidden" name="symbol">
-    <details id="beacon-symbols"><summary>Ikona <span id="beacon-symbol-now"></span></summary><div id="beacon-symbol-list" class="symbols"></div></details>
     <div>
     <div id="beacon-map"></div>
     <label class="check" title="Beacon jedzie razem z tym urządzeniem i rysuje ślad na mapie. W ruchu nadaje częściej, zwłaszcza po skręcie, a na postoju w zwykłym odstępie. Strona musi być otwarta na ekranie"><input type="checkbox" name="gps"> Czytaj lokalizację z tej przeglądarki</label>
@@ -223,11 +221,18 @@
     </div>
     <label class="check"><input type="checkbox" name="enabled"> Włączony</label>
     <label class="check" title="Ten beacon nadaje przycisk na górnej belce"><input type="checkbox" name="default"> Domyślny</label>
-    <label class="check" id="beacon-messages" title="Depesze wysłane na znak tego beacona pojawią się w Twoich rozmowach, a program potwierdzi je i odpowie z tego znaku, także gdy beacon jest wyłączony"><input type="checkbox" name="messages"> Odbieraj depesze</label>
-    <label class="check" id="beacon-answer" title="Program sam odpowie na zapytania APRS do tego znaku. Działa, gdy beacon jest włączony"><input type="checkbox" name="answer"> Odpowiadaj na zapytania</label>
+    <label class="check pod-opcjami" id="beacon-messages" title="Depesze wysłane na znak tego beacona pojawią się w Twoich rozmowach, a program potwierdzi je i odpowie z tego znaku, także gdy beacon jest wyłączony"><input type="checkbox" name="messages"> Odbieraj depesze</label>
+    <label class="check pod-opcjami" id="beacon-answer" title="Program sam odpowie na zapytania APRS do tego znaku. Działa, gdy beacon jest włączony"><input type="checkbox" name="answer"> Odpowiadaj na zapytania</label>
     <p class="caption bad" role="status"></p>
-    <div class="row"><button class="main">Zapisz</button><button type="button" id="beacon-close">Anuluj</button><button type="button" id="beacon-delete">Usuń</button></div>
+    <div class="row"><button type="button" id="beacon-more" aria-expanded="false">Opcje</button><button class="main">Zapisz</button><button type="button" id="beacon-close">Anuluj</button><button type="button" id="beacon-delete">Usuń</button></div>
   </form>
+</div>
+<div id="symbols-dialog" class="veil" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="symbols-title">
+    <h2 id="symbols-title">Ikona</h2>
+    <div id="beacon-symbol-list" class="symbols"></div>
+    <div class="row"><button type="button" id="symbols-close">Zamknij</button></div>
+  </div>
 </div>
 <div id="paths-dialog" class="veil" hidden>
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="paths-title">
@@ -338,12 +343,12 @@
       <details id="chat-options"><summary id="chat-path"></summary>
         <form id="chat-path-form">
           <label class="check"><input type="checkbox" name="own"> Własna ścieżka tej rozmowy</label>
-          <input name="path" autocomplete="off" aria-label="Ścieżka rozmowy">
+          <div class="pair"><input name="path" autocomplete="off" aria-label="Ścieżka rozmowy"></div>
           <div class="row"><button class="main">Zapisz</button><button type="button" id="chat-delete">Usuń rozmowę</button></div>
         </form>
       </details>
       <ol id="messages" aria-live="polite"></ol>
-      <div id="chat-tools"><small id="chat-info" role="status"></small><button type="button" id="chat-write" title="Napisz depeszę" aria-label="Napisz depeszę"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-compose"/></svg></button><button type="button" id="chat-image" title="Obrazek" aria-label="Obrazek"><svg class="ico" aria-hidden="true"><use xlink:href="#i-obrazek"/></svg></button></div>
+      <div id="chat-tools"><button type="button" id="chat-more" aria-expanded="false" hidden>Opcje</button><small id="chat-info" role="status"></small><button type="button" id="chat-write"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-compose"/></svg>Wyślij</button><button type="button" id="chat-image" title="Wyślij obrazek" aria-label="Wyślij obrazek"><svg class="ico" aria-hidden="true"><use xlink:href="#i-obrazek"/></svg></button></div>
     </div>
     <div class="tab" id="tab-beacons" hidden>
       <ul id="beacons"></ul>
@@ -382,7 +387,7 @@
         <div class="pair rowno">
           <label>Typ ramki <select name="kind"></select></label>
           <label>Nadaj jako <select name="src"></select></label>
-          <button type="button" id="compose-symbols" data-for="position object item" aria-expanded="false" aria-controls="compose-symbol-list">Ikona <span id="compose-symbol-now"></span></button>
+          <button type="button" id="compose-symbols" data-for="position object item" aria-expanded="false" aria-controls="compose-symbol-list" title="Wybór ikony APRS" aria-label="Wybór ikony APRS"><span id="compose-symbol-now"></span></button>
         </div>
         <div data-for="position object item"><div id="compose-symbol-list" class="symbols" hidden></div></div>
         <p class="hint" id="compose-about"></p>
@@ -411,12 +416,12 @@
         <label data-for="status definition capabilities"><span id="compose-text-label">Treść</span> <input name="text" autocomplete="off"></label>
         <label data-for="position object item weather telemetry">Komentarz <input name="comment" maxlength="43" autocomplete="off"></label>
         <label class="check" data-for="position status"><input type="checkbox" name="stamp"> Dołącz czas (UTC)</label>
-        <label class="check" data-for="position" title="Znacznik dla innych programów, że można do Ciebie pisać depesze"><input type="checkbox" name="messaging"> Przyjmuję depesze</label>
-        <label>Ścieżka <input name="path" autocomplete="off" spellcheck="false"></label>
-        <div class="ways"><label class="droga-radio check"><input type="checkbox" name="radio"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg> eter</label><label class="droga-aprsis check"><input type="checkbox" name="net"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg> net</label></div>
+        <label class="check" data-for="position" title="Znacznik dla innych programów, że można do Ciebie pisać depesze"><input type="checkbox" name="messaging" checked> Przyjmuję depesze</label>
+        <div class="pair pod-opcjami"><label>Ścieżka <input name="path" autocomplete="off" spellcheck="false"></label></div>
+        <div class="ways pod-opcjami"><label class="droga-radio check"><input type="checkbox" name="radio"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg> eter</label><label class="droga-aprsis check"><input type="checkbox" name="net"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg> net</label></div>
         <p class="hint">Podgląd ramki</p>
         <div id="compose-preview" aria-live="polite"></div>
-        <div class="row"><button class="main">Wyślij</button><button type="button" id="compose-save">Zapisz</button><button type="button" id="compose-new">Nowa</button><button type="button" id="compose-example" title="Wypełnia pola przykładem do poprawienia">Wstaw wzór</button></div>
+        <div class="row"><button type="button" id="compose-more" aria-expanded="false">Opcje</button><button class="main">Wyślij</button><button type="button" id="compose-save">Zapisz</button><button type="button" id="compose-new">Nowa</button><button type="button" id="compose-example" title="Wypełnia pola przykładem do poprawienia">Wstaw wzór</button></div>
         <p class="hint" id="compose-state" role="status"></p>
       </form>
       <details id="composed-box" open hidden><summary>Wysłane ramki</summary><ul id="composed"></ul></details>

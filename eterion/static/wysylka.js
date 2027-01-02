@@ -363,7 +363,6 @@ window.Wysylka = function (ways) {  // `ways`: którędy idzie rozmowa, którą 
     photo = value;
     turned = 0;
     resetZoom();
-    $('image-work').hidden = false;
     drawImage();
   }
   function loadPhoto(url, current, done) {
@@ -376,7 +375,7 @@ window.Wysylka = function (ways) {  // `ways`: którędy idzie rozmowa, którą 
     img.onerror = function () {
       done();
       if (!current()) return;
-      $('image-work').hidden = true;
+      $('image-view').width = $('image-view').height = 0;
       imageInfo(Jezyk.t('Nie umiem otworzyć tego pliku. Wybierz obrazek PNG albo JPG.'), true);
     };
     img.src = url;
@@ -397,7 +396,7 @@ window.Wysylka = function (ways) {  // `ways`: którędy idzie rozmowa, którą 
       item.appendChild(b);
       item.appendChild(Pomoc.cross('image ' + p.name, Jezyk.t('Usuń z biblioteki'), function (x) {
         api('/api/library/delete', { name: p.name }).then(function () {
-          if (b.getAttribute('aria-pressed') === 'true') useDefault();  // skasowany był właśnie wybrany
+          if (b.getAttribute('aria-pressed') === 'true') clearPicture();  // skasowany był właśnie wybrany
           loadLibrary();
         }, Pomoc.failed(x));
       }));
@@ -409,7 +408,7 @@ window.Wysylka = function (ways) {  // `ways`: którędy idzie rozmowa, którą 
     var b = e.target.closest('button[data-name]');
     if (!b) return;
     showPicks(false);
-    if (b !== $('image-none')) pick(b, b.dataset.name ? '/api/library/' + encodeURIComponent(b.dataset.name) : 'obrazek.svg');
+    if (b !== $('image-none')) pick(b, '/api/library/' + encodeURIComponent(b.dataset.name));
   };
   function base64Of(file) {
     return new Promise(function (done, fail) {
@@ -444,12 +443,25 @@ window.Wysylka = function (ways) {  // `ways`: którędy idzie rozmowa, którą 
     ways.show(imageForm, peer);
     $('image-title').textContent = Jezyk.t('Wyślij obrazek do {0}').replace('{0}', peer.replace('>', ' ↔ '));
     $('image-ok').title = Jezyk.t('Rozmówca też musi używać aktualnego Eterion APRS.');
-    useDefault();
+    clearPicture();
     $('image-dialog').hidden = false;
     $('image-choose').focus();
   }
-  /* Plansza testowa z programu, gdy nic innego nie wybrano: widać na niej, co robi każdy rodzaj kwantyzacji */
-  function useDefault() { pick($('image-default'), 'obrazek.svg'); }
+  // nic nie wybrane: pusty podgląd, „Wyślij” nieczynne
+  function clearPicture() {
+    clearTimeout(drawTimer);
+    drawTimer = 0;
+    forget();
+    wanted++;
+    markPick(null);
+    photo = ready = original = null;
+    imageForm.file.value = '';
+    $('image-view').width = $('image-view').height = 0;
+    $('image-view').className = '';
+    $('image-size').textContent = '';
+    disable(true);
+    imageInfo('');
+  }
   // podokienko z obrazkami do wyboru; po wyborze zamyka się samo
   function showPicks(on) {
     $('picks-dialog').hidden = !on;
@@ -561,10 +573,13 @@ window.Wysylka = function (ways) {  // `ways`: którędy idzie rozmowa, którą 
   function showWords(on) {
     $('image-text').hidden = !on;
     $('image-words').setAttribute('aria-expanded', on);
+    $('image-words').form.classList.toggle('z-tekstem', on);
   }
   $('image-words').onclick = function () { showWords($('image-text').hidden); };
   $('image-invert').onclick = function () { inverted = !inverted; this.setAttribute('aria-pressed', inverted); drawImage(); };
   $('image-close').onclick = closeImage;
+  // drogi i ustawienia ramek są pod „Opcjami”
+  $('image-more').onclick = function () { this.setAttribute('aria-expanded', this.form.classList.toggle('opcje')); };
   imageForm.radio.onchange = imageForm.aprsis.onchange = function () { ways.save(imageTo, imageForm); };
   Pomoc.onEscape(4, function () { return !$('image-dialog').hidden; }, closeImage);
   /* Kompresja: ile ramek i jak długo zajmie to, co widać. `done` dostaje opis, o ile da się to wysłać. */
@@ -604,7 +619,7 @@ window.Wysylka = function (ways) {  // `ways`: którędy idzie rozmowa, którą 
   };
 
   // własny plik, tekst albo inny obrazek niż domyślny: tego przeładowanie strony by nie odtworzyło
-  function touched() { return !!original || !!imageForm.caption.value.trim() || $('image-default').getAttribute('aria-pressed') !== 'true'; }
+  function touched() { return !!original || !!imageForm.caption.value.trim() || !!$('image-library').querySelector('[aria-pressed=true]'); }
 
   return { open: open, touched: touched, useFile: useFile, dropTarget: dropTarget };
 };

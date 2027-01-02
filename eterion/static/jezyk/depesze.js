@@ -50,7 +50,6 @@ Jezyk.add({
   "długa wiadomość, czeka na odpowiedź": "long message, waiting for reply",
   "długa wiadomość, czeka na potwierdzenie": "long message, waiting for confirmation",
   "długa wiadomość, zostało części: {0} z {1}": "long message, parts left: {0} of {1}",
-  "Długi tekst idzie w dużo mniejszej liczbie ramek, ale odczyta go tylko Eterion APRS od wersji 1.5.0. Sposób zapisu jest jawny.": "Long text goes in far fewer frames, but only Eterion APRS from version 1.5.0 on can read it. The format is public.",
   "Do kogo wysłać kartę stacji?": "Who should get the station card?",
   "Do kogo wysłać obrazek?": "Who should get the image?",
   "Nowy znak": "New callsign",

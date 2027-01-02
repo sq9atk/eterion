@@ -195,7 +195,16 @@ window.Beacony = function (app) {
     fields.symbol.value = code;
     if (small) place(at.lat, at.lon);
   });
-  $('beacon-symbols').ontoggle = icons.build;
+  function showIcons(on) {
+    if (on) icons.build();
+    $('symbols-dialog').hidden = !on;
+  }
+  function hideIcons() { showIcons(false); }
+  $('beacon-symbol-now').onclick = function () { showIcons(true); };
+  $('symbols-close').onclick = hideIcons;
+  Pomoc.onEscape(5, function () { return !$('symbols-dialog').hidden; }, hideIcons);
+  // wybrana ikona zamyka okienko; wpisywanie nakładki go nie zamyka
+  $('beacon-symbol-list').addEventListener('click', function (e) { if (e.target.closest('button')) hideIcons(); });
 
   // własny znak, z dowolnym SSID, korzysta z passcode z sekcji APRS-IS, więc pole jest tylko przy innym znaku
   function foreign() {
@@ -280,7 +289,6 @@ window.Beacony = function (app) {
     showGps();
     showFields();
     icons.show(b.symbol);
-    $('beacon-symbols').open = false;
     $('beacon-delete').hidden = i < 0;
     $('beacon-dialog-title').textContent = Jezyk.t(i < 0 ? 'Utwórz nowy beacon' : 'Beacon');
     status.textContent = '';
@@ -298,7 +306,8 @@ window.Beacony = function (app) {
   app.callFields(fields.call, fields.ssid);
   form.addEventListener('input', showFields);
   form.addEventListener('change', showFields);
-  var paths = app.pathPicker(form.querySelector('.row .main'), fields.path, null, true);
+  var paths = app.pathPicker(fields.path.parentNode, fields.path, null, true);
+  Pomoc.options($('beacon-more'), paths);
   $('beacon-add').onclick = function () { show(-1); };
   $('beacon-close').onclick = close;
   twice($('beacon-delete'), Jezyk.t('Na pewno?'), function () {

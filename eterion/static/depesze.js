@@ -10,6 +10,9 @@ window.Depesze = function (app) {
     saved: function () { return waysSaved; }
   });
   var writing = $('write-dialog');  // okienko pisania depeszy
+  var inline = !writing.contains($('chat-send'));  // na komputerze pole stoi w rozmowie (app.js)
+  function composing() { return inline || !writing.hidden; }
+  var drafts = Object.create(null), draftOf = null;  // niewysłany tekst każdej rozmowy
   var chats = Object.create(null), chatPeer = null, chatRows = [];  // chatPeer to klucz rozmowy, nie sam znak
   // klucz rozmowy, jak w programie: znak rozmówcy, a w rozmowie ze znaku beacona „ROZMÓWCA>BEACON”
   function keyOf(peer, mine) { return mine && mine !== app.config().call ? peer + '>' + mine : peer; }
@@ -173,8 +176,15 @@ window.Depesze = function (app) {
     writePaths.close();
     $('chat-pack').checked = packers().indexOf(peer) >= 0;
     showLength();
+    var field = $('chat-send').elements.text;
+    if (draftOf !== peer) {  // żeby tekst pisany do kogoś innego nie poszedł do tego rozmówcy
+      if (draftOf) drafts[draftOf] = field.value;
+      field.value = drafts[peer] || '';
+      draftOf = peer;
+    }
     app.openTab('chat');
     chatError();
+    count();
     $('messages').appendChild(spin(Jezyk.t('Wczytuję rozmowę')));
     loadChat();
   }
@@ -424,7 +434,7 @@ window.Depesze = function (app) {
   function drawPictureButton() {
     var why = noPicture(chatPeer), button = $('chat-image');
     button.setAttribute('aria-disabled', why ? 'true' : 'false');  // nie `disabled`: klik ma powiedzieć, o co chodzi
-    button.title = why || Jezyk.t('Obrazek');
+    button.title = why || Jezyk.t('Wyślij obrazek');
   }
   // otwiera okienko obrazka; false, gdy zamiast niego pokazało powód
   function openPicture() {
@@ -536,9 +546,9 @@ window.Depesze = function (app) {
   $('text-close').onclick = closeText;
   Pomoc.onEscape(4, function () { return !textDialog.hidden; }, closeText);
 
-  // komunikat rozmowy: w otwartym okienku depeszy, a bez niego nad ikonkami pod rozmową
+  // komunikat rozmowy: przy polu depeszy, a gdy go nie widać, przy przyciskach pod rozmową
   function chatError(text) {
-    var place = $(writing.hidden ? 'chat-info' : 'chat-count');
+    var place = $(composing() ? 'chat-count' : 'chat-info');
     place.className = text ? 'bad' : '';
     place.textContent = text || '';
   }
@@ -641,9 +651,10 @@ window.Depesze = function (app) {
     showLength();
     count();
   };
-  // --- okienko pisania depeszy: zamknięte zachowuje niewysłany tekst ---
+  // --- pisanie depeszy: zamknięte okienko zachowuje niewysłany tekst ---
 
   function openWrite() {
+    if (inline) return text.focus();
     $('chat-info').textContent = '';
     $('write-title').textContent = Jezyk.t('Depesza do {0}').replace('{0}', plainTitle(chatPeer));
     writing.hidden = false;
@@ -657,7 +668,13 @@ window.Depesze = function (app) {
     writePaths.close();
   }
   function write(peer) { openChat(peer); openWrite(); }
-  $('chat-write').onclick = openWrite;
+  if (!inline) $('chat-write').onclick = openWrite;
+  // na komputerze drogi, kompresja i ścieżka są pod „Opcjami”
+  $('chat-more').onclick = function () {
+    var on = $('chat-send').classList.toggle('opcje');
+    this.setAttribute('aria-expanded', on);
+    if (!on) writePaths.close();
+  };
   $('write-close').onclick = closeWrite;
   Pomoc.onEscape(4, function () { return !writing.hidden; }, closeWrite);
   // licznik pod polem: ile ramek pójdzie, bez potwierdzeń rozmówcy; liczy program, bo to on dzieli i kompresuje
@@ -669,7 +686,7 @@ window.Depesze = function (app) {
   function sizeOf(value, options) { return api('/api/message/size', Object.assign({ text: value }, options)); }
   // z kompresją liczba ramek wychodzi dopiero przy wysyłaniu, żeby nie kompresować przy każdej literze
   function count() {
-    if (writing.hidden) return;
+    if (!composing()) return;
     showLeft();
     clearTimeout(counting);
     var mine = ++asked;
@@ -716,14 +733,20 @@ window.Depesze = function (app) {
       ready = sizeOf(value, options).then(function (size) { if (fresh()) Pomoc.steps($('chat-count'), 1, packedSummary(size)); });
     }
     ready.then(function () { return waysSaved; }).then(function () { return api('/api/message', message); }).then(function () {
-      if (text.value === value) { text.value = ''; if (fresh()) closeWrite(); }
+      if (drafts[message.to] === value) delete drafts[message.to];
+      if (message.to === draftOf && text.value === value) {
+        text.value = '';
+        if (fresh()) closeWrite();
+        count();
+      }
     }, function (e) { chatError(e.message); }).then(function () { button.disabled = false; });
   };
   document.addEventListener('visibilitychange', markRead);
   $('chat-image').onclick = openPicture;
   wysylka.dropTarget($('messages').parentNode, openPicture);
-  var newPaths = app.pathPicker(starting.querySelector('.row .main'), fields.path, function () { return typed() || null; });
-  var chatPaths = app.pathPicker($('chat-path-form').querySelector('.row .main'), $('chat-path-form').elements.path, function () { return chatPeer && peerOf(chatPeer); });
+  var newPaths = app.pathPicker(fields.path.parentNode, fields.path, function () { return typed() || null; });
+  Pomoc.options($('chat-dialog-more'), newPaths);
+  var chatPaths = app.pathPicker($('chat-path-form').elements.path, $('chat-path-form').elements.path, function () { return chatPeer && peerOf(chatPeer); });
   var writePaths = app.pathPicker($('chat-send').querySelector('.row .main'), $('chat-send').elements.path, function () { return chatPeer && peerOf(chatPeer); });
   twice($('chats-clear'), Jezyk.t('Usunąć wszystkie depesze?'), function (b) { api('/api/clear', { what: 'chats' }).catch(failed(b)); });
   twice($('chat-clear'), Jezyk.t('Usunąć depesze?'), function () {
@@ -751,8 +774,9 @@ window.Depesze = function (app) {
   // karta trafia do pola depeszy, żeby można było coś dopisać; wysyła ją dopiero „Wyślij”
   function sendCard(card) {
     askWhom(Jezyk.t('Do kogo wysłać kartę stacji?'), function (peer) {
-      text.value = card;
       write(peer);
+      text.value = card;
+      count();
     });
   }
   function askWhom(question, go) {

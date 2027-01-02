@@ -482,6 +482,17 @@
       { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'open', 'height'] });
     return place;
   }
+  // Na komputerze pole depeszy stoi w rozmowie, nad przyciskami, i to one ją wysyłają; w telefonie wyskakuje w okienku.
+  // Musi to być przed `movable`, żeby pole w rozmowie nie dało się przeciągać.
+  if (!Pomoc.phone()) {
+    var send = $('chat-send');
+    $('chat-tools').parentNode.insertBefore(send, $('chat-tools'));
+    send.removeAttribute('role');
+    send.removeAttribute('aria-modal');
+    $('chat-more').hidden = false;
+    $('chat-write').type = 'submit';
+    $('chat-write').setAttribute('form', 'chat-send');
+  }
   document.querySelectorAll('.veil[id$="-dialog"] > .dialog').forEach(function (box) { movable(box); });
   document.querySelectorAll('.veil').forEach(function (veil) {
     var close = veil.querySelector('button[id$="-close"]');  // „Program zamknięty” go nie ma i zostaje
@@ -1656,7 +1667,8 @@
   // --- biuletyny ---
 
   var bulletinForm = $('bulletin-form').elements;
-  var bulletinPaths = pathPicker($('bulletin-form').querySelector('.row .main'), bulletinForm.path);
+  var bulletinPaths = pathPicker(bulletinForm.path.parentNode, bulletinForm.path);
+  Pomoc.options($('bulletin-more'), bulletinPaths);
   function bulletinWays() { return ['radio', 'aprsis'].filter(function (way) { return bulletinForm[way].checked; }); }
   bulletinForm.radio.onchange = function () { bulletinForm.path.disabled = !this.checked; };  // net idzie bez ścieżki
   // mój bez wybranej drogi idzie wszystkimi, które są włączone; `source` to wtedy główna z nich

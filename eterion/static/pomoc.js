@@ -204,6 +204,14 @@ window.Pomoc = (function () {
   function phone() {
     return document.documentElement.classList.contains('z-telefonu') && (navigator.maxTouchPoints > 1 || /Mobi|Android/.test(navigator.userAgent));
   }
-  return { phone: phone, hairline: hairline, crisp: crisp, later: later, task: task, store: store, kept: kept, commit: commit, waits: waits, ETERION: 'Eterion APRS', $: $, el: el, CROSS: CROSS, shutButton: shutButton, frameCode: frameCode, spin: spin, api: api, symbol: symbol, kmText: kmText, choice: choice,
+  // „Opcje” w okienku: pokazują i chowają pola `.pod-opcjami`; schowanie zamyka też listę ścieżek tego pola
+  function options(button, paths) {
+    button.onclick = function () {
+      var on = button.form.classList.toggle('opcje');
+      button.setAttribute('aria-expanded', on);
+      if (!on) paths.close();
+    };
+  }
+  return { options: options, phone: phone, hairline: hairline, crisp: crisp, later: later, task: task, store: store, kept: kept, commit: commit, waits: waits, ETERION: 'Eterion APRS', $: $, el: el, CROSS: CROSS, shutButton: shutButton, frameCode: frameCode, spin: spin, api: api, symbol: symbol, kmText: kmText, choice: choice,
     redBolt: redBolt, twice: twice, cross: cross, failed: failed, paint: paint, onEscape: onEscape, onOutside: onOutside, steps: steps };
 }());
