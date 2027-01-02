@@ -299,6 +299,7 @@
     </nav>
     <div class="tab" id="tab-stations">
       <div class="przypinane">
+        <details class="filtry"><summary>Filtry</summary>
         <div class="tresc"><div class="szukanie"><input type="search" id="search" class="w-tresci" aria-label="Szukaj stacji" placeholder="Szukaj, * wildcard" autocomplete="off" spellcheck="false">
           <label class="okres">stacje <select data-okres title="Pokazuj z ostatnich" aria-label="Pokazuj z ostatnich"><option value="10">z 10 minut</option><option value="30">z 30 minut</option><option value="60">z 1 godziny</option><option value="120">z 2 godzin</option><option value="1440">z 24 godzin</option><option value="">bez limitu</option></select></label></div></div>
         <div class="filters">
@@ -307,6 +308,7 @@
           <label title="ślady"><input type="checkbox" id="show-tracks" aria-label="ślady" checked> <svg aria-hidden="true"><use xlink:href="#i-slad"/></svg></label>
           <label class="okres">ślady <select id="slady-wiek" aria-label="Ślady z ostatnich" title="Ślady z ostatnich"><option value="10">z 10 minut</option><option value="30" selected>z 30 minut</option><option value="60">z 1 godziny</option><option value="120">z 2 godzin</option><option value="360">z 6 godzin</option><option value="720">z 12 godzin</option><option value="1440">z 24 godzin</option><option value="0">bez limitu</option></select></label>
         </div>
+        </details>
         <div class="filters" id="sort-stations" role="group" aria-label="Kolejność stacji">
           <button type="button" class="main" id="sort-time" aria-pressed="true" title="Od najnowszej">CZAS</button>
           <button type="button" class="main" id="sort-near" aria-pressed="false" title="Od najbliższej">ODLEGŁOŚĆ</button>
@@ -320,15 +322,15 @@
     </div>
     <div class="tab" id="tab-station" hidden></div>
     <div class="tab" id="tab-weather" hidden>
-      <div class="przypinane tresc"><div class="szukanie"><input type="search" id="weather-text" class="w-tresci" aria-label="Szukaj w raportach pogodowych" placeholder="Szukaj, * wildcard" autocomplete="off" spellcheck="false">
-        <select data-okres title="Pokazuj z ostatnich" aria-label="Pokazuj z ostatnich"><option value="10">z 10 minut</option><option value="30">z 30 minut</option><option value="60">z 1 godziny</option><option value="120">z 2 godzin</option><option value="1440">z 24 godzin</option><option value="">bez limitu</option></select></div></div>
+      <div class="przypinane"><details class="filtry"><summary>Filtry</summary><div class="tresc"><div class="szukanie"><input type="search" id="weather-text" class="w-tresci" aria-label="Szukaj w raportach pogodowych" placeholder="Szukaj, * wildcard" autocomplete="off" spellcheck="false">
+        <select data-okres title="Pokazuj z ostatnich" aria-label="Pokazuj z ostatnich"><option value="10">z 10 minut</option><option value="30">z 30 minut</option><option value="60">z 1 godziny</option><option value="120">z 2 godzin</option><option value="1440">z 24 godzin</option><option value="">bez limitu</option></select></div></div></details></div>
       <ul id="weather"></ul>
       <p class="empty" id="weather-empty">Nie odebrano jeszcze żadnego raportu pogodowego.</p>
       <button type="button" class="unfilter" id="weather-unfilter" hidden>Wyczyść filtr</button>
     </div>
     <div class="tab" id="tab-telemetry" hidden>
-      <div class="przypinane tresc"><div class="szukanie"><input type="search" id="telemetry-text" class="w-tresci" aria-label="Szukaj w telemetrii" placeholder="Szukaj, * wildcard" autocomplete="off" spellcheck="false">
-        <select data-okres title="Pokazuj z ostatnich" aria-label="Pokazuj z ostatnich"><option value="10">z 10 minut</option><option value="30">z 30 minut</option><option value="60">z 1 godziny</option><option value="120">z 2 godzin</option><option value="1440">z 24 godzin</option><option value="">bez limitu</option></select></div></div>
+      <div class="przypinane"><details class="filtry"><summary>Filtry</summary><div class="tresc"><div class="szukanie"><input type="search" id="telemetry-text" class="w-tresci" aria-label="Szukaj w telemetrii" placeholder="Szukaj, * wildcard" autocomplete="off" spellcheck="false">
+        <select data-okres title="Pokazuj z ostatnich" aria-label="Pokazuj z ostatnich"><option value="10">z 10 minut</option><option value="30">z 30 minut</option><option value="60">z 1 godziny</option><option value="120">z 2 godzin</option><option value="1440">z 24 godzin</option><option value="">bez limitu</option></select></div></div></details></div>
       <ul id="telemetry"></ul>
       <p class="empty" id="telemetry-empty">Nie odebrano jeszcze żadnej telemetrii.</p>
       <button type="button" class="unfilter" id="telemetry-unfilter" hidden>Wyczyść filtr</button>
@@ -364,6 +366,7 @@
       <button id="frames-new" class="main" hidden></button>
       <div class="przypinane">
         <div class="bar"><button type="button" id="frames-clear">Wyczyść</button> <button type="button" id="frames-old">Usuń starsze niż 7 dni</button> <button type="button" id="frames-disk" title="Usuwa wszystkie zapisane ramki z bazy i z dziennika i zmniejsza te pliki. Ustawienia, rozmowy, stacje i ślady zostają.">Usuń z dysku</button></div>
+        <details class="filtry"><summary>Filtry</summary>
         <div id="frame-filter">
           <div class="szukanie">
             <input type="search" id="frame-text" class="w-tresci" aria-label="Szukaj w treści ramki" placeholder="Szukaj, * wildcard" autocomplete="off" spellcheck="false">
@@ -377,6 +380,7 @@
           </div>
           <small id="filter-info"><button type="button" id="filter-all" hidden>Pokaż wszystkie</button></small>
         </div>
+        </details>
       </div>
       <ul id="frames"></ul>
       <p id="frames-more" role="status"></p>

@@ -370,6 +370,8 @@ nav b { font-weight: normal; color: var(--dim); }
 .szukanie input { flex: 1; min-width: 0; margin: 0 calc(6px * var(--s)) 0 0; }  /* bez gap: stary WebKit */
 .w-tresci { padding: calc(6px * var(--s) + 16px * (var(--u, 1) - 1)) calc(8px * var(--s)); border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink); }
 #frame-filter [role=group] { color: var(--ink); }
+/* filtry list: zwinięte pod „Filtry”, program pamięta, gdzie je rozwinięto */
+.filtry > summary { padding: calc(6px * var(--s)) calc(12px * var(--s)); border-bottom: 1px solid var(--line); color: var(--dim); cursor: pointer; }
 .tresc { padding: calc(8px * var(--s)) calc(12px * var(--s)) calc(2px * var(--s)); border-bottom: 1px solid var(--line); }
 #frame-filter [role=group] label { margin: 0 calc(14px * var(--s)) calc(5px * var(--s)) 0; }
 #filter-all { padding: 0; border: 0; background: none; color: var(--ink); text-decoration: underline; font-size: inherit; }
@@ -473,11 +475,11 @@ option { background-color: var(--bg); color: var(--ink); }
 .mini .pair label.ssid, .mini .pair label.minutes { flex: 1; }  /* w telefonie pola w parze po połowie */
 .hint { margin: calc(4px * var(--s)) 0 calc(8px * var(--s)); color: var(--dim); font-size: calc(12.5px * var(--t)); }
 /* „Zapisz” na dole sekcji, z prawej, wyszarzony, gdy nie ma czego zapisać; przy
-   niezapisanych zmianach ma czerwony napis i ramkę na białym tle, w każdym motywie tak samo, a po zapisie jest przy nim przez chwilę „✓ Zapisano” */
+   niezapisanych zmianach jest czerwony z białym napisem, w każdym motywie tak samo, a po zapisie jest przy nim przez chwilę „✓ Zapisano” */
 .zapisywanie { clear: both; padding-top: calc(8px * var(--s)); text-align: right; }
-.section.zmienione:not([open]) > summary { color: #c0392b; }  /* w zwiniętej sekcji „Zapisz” nie widać */
+:root .section.section.zmienione > summary { color: #c0392b; }  /* także po rozwinięciu: widać, czego ktoś nie zapisał */
 .zapisz { margin: 0; }
-:root .zmienione .zapisz:not(:disabled) { border-color: #c0392b; background: #fff; color: #c0392b; }
+:root .zmienione .zapisz:not(:disabled) { border-color: #c0392b; background: #c0392b; color: #fff; }
 /* czerwona rączka z palcem w stronę „Zapisz”, dopóki zmiany nie są zapisane; jasny obrys odcina ją od ciemnych motywów */
 .zmienione .zapisywanie::before { content: ''; display: inline-block; width: calc(26px * var(--t)); height: calc(22px * var(--t)); margin-right: calc(6px * var(--s)); vertical-align: middle; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22'%3E%3Cpath fill='%23c0392b' stroke='%23fff' stroke-width='1.2' stroke-linejoin='round' d='M1 7.500H6L10.500 3a1.600 1.600 0 0 1 2.400 2.200L11 7.500H23a1.800 1.800 0 0 1 0 3.600H16.500a1.500 1.500 0 0 1 0 3H16a1.400 1.400 0 0 1 0 2.800H15.300a1.300 1.300 0 0 1 0 2.600H9L6 17.500H1z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .zapisano { display: none; margin: 0 calc(8px * var(--s)); color: var(--dek-ok); font-weight: 600; }

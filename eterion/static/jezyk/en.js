@@ -19,6 +19,7 @@ window.JEZYK_EN = {
   "Brak łączności z programem, łączę ponownie…": "Connection to the program lost, reconnecting…",
   "Znak": "Callsign",
   "Szukaj stacji": "Search stations",
+  "Filtry": "Filters",
   "✕": "✕",
   "Zamknij program": "Quit program",
   "Przeciągnij, żeby przesunąć okno": "Drag to move the window",

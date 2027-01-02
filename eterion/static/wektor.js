@@ -799,6 +799,7 @@ var wektorSilnik = (function () {
     var tipFor = null;
     map.showTip = function (m) {
       var text = m.tipText(), at = screen(m.point.lat, m.point.lng);
+      if (m.shift) at = [at[0] + m.shift.x, at[1] + m.shift.y];  // stacja rozsunięta z grupy
       tipFor = m;
       tip.textContent = '';
       tip.appendChild(text);

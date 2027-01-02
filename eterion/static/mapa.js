@@ -905,10 +905,11 @@ window.Mapa = function (app) {
     tipped.openTooltip();
     if (vector || !tipped.isTooltipOpen()) return;  // wektor.js ustawia chmurkę sam
     var t = tipped.getTooltip(), node = t.getElement(), size = map.getSize();
-    var at = map.latLngToContainerPoint(tipped.getLatLng()), gap = 18 * scales.a;
+    var point = map.latLngToContainerPoint(tipped.getLatLng()), gap = 18 * scales.a;
+    var at = tipped.shift ? point.add(tipped.shift) : point;  // rozsunięta stacja stoi obok swojego punktu
     var spot = window.ustawChmurke(node, at.x, at.y, gap, size.x, size.y);
     window.ogonekChmurki(node, spot, gap);
-    t.options.offset = L.point(Math.round(spot[0] - at.x + node.offsetWidth / 2), Math.round(spot[1] - at.y + node.offsetHeight));
+    t.options.offset = L.point(Math.round(spot[0] - point.x + node.offsetWidth / 2), Math.round(spot[1] - point.y + node.offsetHeight));
     t.setLatLng(tipped.getLatLng());  // przelicza położenie bez budowania treści od nowa
   }
   function closeTip() {
@@ -981,9 +982,8 @@ window.Mapa = function (app) {
     if (spreadOf(m)) {
       var i = spread.items.map(function (it) { return it.m; }).indexOf(m);
       spread.items.splice(i, 1);
-      spread.offsets.splice(i, 1);
       if (spread.items.length < 2) collapse();
-      else placeSpread();
+      else drawSpokes();
     }
     map.removeLayer(m);
     delete markers[name];
@@ -1002,7 +1002,7 @@ window.Mapa = function (app) {
       dropMarker(name);
       return;
     }
-    if (!area.contains([s.lat, s.lon])) {  // ikony spoza ekranu nie są przetwarzane ani rysowane
+    if (!area.contains([s.lat, s.lon]) && !spreadOf(m)) {  // ikony spoza ekranu nie są przetwarzane ani rysowane
       dropMarker(name);
       return;
     }
@@ -1030,6 +1030,7 @@ window.Mapa = function (app) {
       html.appendChild(el('span', 'call', s.name));
       if (temp !== null) html.appendChild(el('span', 'temp ' + (temp <= 0 ? 'cold' : temp < 10 ? 'cool' : temp < 25 ? 'mild' : 'hot'), temp + '°'));
       m.setIcon(G.divIcon({ className: 'mark' + (isRadio(s) ? '' : ' net'), iconSize: iconSize(), html: html }));
+      if (m.shift) shift(m, m.shift.x, m.shift.y);  // nowy obrazek wraca na środek punktu
     }
     if (!map.hasLayer(m)) m.addTo(map);
     if (tipped === m) showTipped();  // świeże dane w otwartej chmurce
@@ -1351,7 +1352,17 @@ window.Mapa = function (app) {
 
   // --- stacje leżące na sobie: klik rozkłada je w okrąg, z liniami do punktu wyjścia ---
 
-  var spread = null;  // {zoom, center, offsets, items: [{m, at}], lines}: offsety w pikselach od środka, `at` to pozycja sprzed rozłożenia
+  // Cała rozsunięta grupa wisi na jednym punkcie mapy (`center`), a na boki odsuwa ją tylko margines w pikselach,
+  // więc przy zmianie przybliżenia, także w trakcie animacji, jedzie razem i się nie rozjeżdża.
+  var spread = null;  // {center, items: [{m, at}], lines}: `at` to pozycja stacji sprzed rozłożenia
+  // przesuwa znacznik o x, y pikseli od jego punktu na mapie; 0, 0 przywraca
+  function shift(m, x, y) {
+    var node = m.getElement();
+    m.shift = x || y ? { x: x, y: y } : null;
+    if (!node) return;
+    node.style.marginLeft = x - parseFloat(node.style.width) / 2 + 'px';
+    node.style.marginTop = y - parseFloat(node.style.height) / 2 + 'px';
+  }
   function spreadOf(m) {
     return !!spread && spread.items.some(function (it) { return it.m === m; });
   }
@@ -1372,11 +1383,11 @@ window.Mapa = function (app) {
     part.style.cssText = 'width:100%;height:100%;' + css;
     return G.marker(at, { icon: G.divIcon({ className: 'kreska-rozsuniecia', iconSize: [width, height], html: part }), keyboard: false, interactive: false, zIndexOffset: vector ? 2 : over || 4500 }).addTo(map);
   }
-  function spoke(a, b) {
-    var p = map.latLngToContainerPoint(a), q = map.latLngToContainerPoint(b);
-    var mid = map.containerPointToLatLng({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 });
-    return decor(mid, Math.hypot(q.x - p.x, q.y - p.y), 1.5,
-      'background:#8a8f96;transform:rotate(' + Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + 'deg)');
+  // kreska ze środka grupy do punktu odsuniętego o x, y pikseli
+  function spoke(at, x, y) {
+    var line = decor(at, Math.hypot(x, y), 1.5, 'background:#8a8f96;transform:rotate(' + Math.atan2(y, x) * 180 / Math.PI + 'deg)');
+    shift(line, x / 2, y / 2);
+    return line;
   }
   function hub(at) {
     var d = 7;
@@ -1391,45 +1402,70 @@ window.Mapa = function (app) {
   function collapse() {
     if (!spread) return;
     spread.items.forEach(function (it) {
+      shift(it.m, 0, 0);
       it.m.setLatLng(it.at);
       raise(it.m, false);
     });
     spread.lines.forEach(function (line) { map.removeLayer(line); });
     spread = null;
   }
-  // true, gdy klik rozłożył nakładające się stacje; klik w już rozłożoną albo samotną stację idzie do jej wyboru
-  // Punkty na okręgu wokół środka `c` (w pikselach ekranu). Dobiera kąt startu i promień tak, żeby napisy
-  // (nazwy po prawej stronie ikony) nachodziły na siebie jak najmniej. Przy remisie zostaje promień bazowy i kąt od góry.
+  // Miejsca napisu i temperatury znacznika względem środka jego ikony, tak jak je naprawdę rysuje przeglądarka
+  function labels(m) {
+    var node = m.getElement(), half = iconSize()[0] / 2;
+    return ['.call', '.temp'].map(function (sel) { return node.querySelector(sel); }).filter(function (part) { return part && part.offsetWidth; })
+      .map(function (part) {
+        var a = part.getBoundingClientRect(), o = node.getBoundingClientRect();
+        return { l: a.left - o.left - half, r: a.right - o.left - half, t: a.top - o.top - half, b: a.bottom - o.top - half };
+      });
+  }
+  // wspólne pole dwóch prostokątów, z 2 px zapasu, żeby napisy się nie stykały
+  function covered(a, b) {
+    return Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l) + 2) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t) + 2);
+  }
+  // Punkty na okręgu wokół środka `c` (w pikselach ekranu). Obraca całą grupę i w razie potrzeby powiększa okrąg (tym
+  // bardziej, im więcej stacji), tak żeby napisy jak najmniej zasłaniały inne napisy, ikony i kreski. Stacje spoza
+  // grupy też omija, choć z mniejszą wagą niż własne.
   function ringPoints(group, c, step) {
-    var s = scales.a, size = iconSize()[0], n = group.length;
-    var base = Math.max(step, n * step / (2 * Math.PI));
-    var widths = group.map(function (o) {
-      var call = o.getElement().querySelector('.call');
-      return call && call.offsetWidth ? call.offsetWidth : 40 * s;  // ukryty napis (tryb po najechaniu) ma szerokość 0
+    var size = iconSize()[0], n = group.length, base = Math.max(step, n * step / (2 * Math.PI));
+    var parts = group.map(labels);
+    function shift(box, x, y) { return { l: box.l + x, r: box.r + x, t: box.t + y, b: box.b + y }; }
+    var square = { l: -size / 2, r: size / 2, t: -size / 2, b: size / 2 }, near = [];
+    Object.keys(markers).forEach(function (name) {
+      var o = markers[name], p = map.latLngToContainerPoint(o.getLatLng());
+      if (group.indexOf(o) >= 0 || !map.hasLayer(o) || Math.hypot(p.x - c.x, p.y - c.y) > base * 2.1 + 200) return;
+      [square].concat(labels(o)).forEach(function (box) { near.push(shift(box, p.x, p.y)); });
     });
-    function hit(a, b) { return a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b; }
     var best = null, bestScore = Infinity;
-    [1, 1.25, 1.5].forEach(function (k) {
+    [1, 1.2, 1.45, 1.75, 2.1].forEach(function (k) {
       var R = base * k;
-      for (var deg = -90; deg < 270; deg += 5) {
-        var pts = [], boxes = [], icons = [], score = 0;
+      for (var deg = -90; deg < 270; deg += 3) {
+        var pts = [], boxes = [], icons = [], spokes = [], score = (R - base) * n * 3;  // mniejszy okrąg, gdy nic to nie psuje
         for (var i = 0; i < n; i++) {
           var a = deg * Math.PI / 180 + 2 * Math.PI * i / n;
           var x = c.x + R * Math.cos(a), y = c.y + R * Math.sin(a);
           pts.push({ x: x, y: y });
-          boxes.push({ l: x + 10 * s, r: x + 10 * s + widths[i], t: y - 8 * s, b: y + 8 * s });
-          icons.push({ l: x - size / 2, r: x + size / 2, t: y - size / 2, b: y + size / 2 });
+          boxes.push(parts[i].map(function (box) { return shift(box, x, y); }));
+          icons.push(shift(square, x, y));
+          for (var f = 0.2; f < 0.7; f += 0.15) spokes.push({ l: c.x + f * (x - c.x) - 1, r: c.x + f * (x - c.x) + 1, t: c.y + f * (y - c.y) - 1, b: c.y + f * (y - c.y) + 1 });
         }
-        for (var p = 0; p < n; p++) for (var q = 0; q < n; q++) {
-          if (p === q) continue;
-          if (hit(boxes[p], boxes[q])) score += 1;
-          if (hit(boxes[p], icons[q])) score += 1;
-        }
+        boxes.forEach(function (mine, p) {
+          mine.forEach(function (box) {
+            for (var q = 0; q < n; q++) {
+              if (p === q) continue;
+              score += covered(box, icons[q]);
+              if (q > p) boxes[q].forEach(function (other) { score += 2 * covered(box, other); });
+            }
+            spokes.forEach(function (dot) { score += covered(box, dot); });
+            near.forEach(function (other) { score += covered(box, other) / 2; });
+          });
+        });
+        icons.forEach(function (icon) { near.forEach(function (other) { score += covered(icon, other) / 2; }); });
         if (score < bestScore) { bestScore = score; best = pts; }
       }
     });
     return best;
   }
+  // true, gdy klik rozłożył nakładające się stacje; klik w już rozłożoną albo samotną stację idzie do jej wyboru
   function spiderfy(m) {
     if (spreadOf(m)) return false;
     collapse();
@@ -1448,31 +1484,24 @@ window.Mapa = function (app) {
     group.forEach(function (o) { var p = map.latLngToContainerPoint(o.getLatLng()); sum.x += p.x; sum.y += p.y; });
     c = { x: sum.x / group.length, y: sum.y / group.length };
     var center = map.containerPointToLatLng(c), step = size + 8 * scales.a;
+    group.forEach(function (o) { raise(o, true); });  // wychodzą na wierzch i pokazują napisy, zanim je zmierzymy
     var points = ringPoints(group, c, step);
-    spread = { zoom: map.getZoom(), center: center, offsets: [], items: [], lines: [] };
+    spread = { center: center, items: [], lines: [] };
     group.forEach(function (o, i) {
       spread.items.push({ m: o, at: o.getLatLng() });
-      spread.offsets.push({ x: points[i].x - c.x, y: points[i].y - c.y });
-      raise(o, true);  // rozsunięte wychodzą na wierzch
+      o.setLatLng(center);
+      shift(o, points[i].x - c.x, points[i].y - c.y);
     });
-    placeSpread();
+    drawSpokes();
     closeTip();  // chmurka dopiero przy drugim kliknięciu w rozsuniętą stację, nie zasłania rozsuniętych
     return true;
   }
-  // Ikony trzymają rozmiar na ekranie: przy zmianie skali grupa zostaje rozsunięta, tylko się przelicza wokół tego samego środka
-  function placeSpread() {
-    var c = map.latLngToContainerPoint(spread.center);
-    spread.items.forEach(function (it, i) {
-      var o = spread.offsets[i];
-      it.m.setLatLng(map.containerPointToLatLng({ x: c.x + o.x, y: c.y + o.y }));
-    });
+  function drawSpokes() {
     spread.lines.forEach(function (line) { map.removeLayer(line); });
-    spread.lines = spread.items.map(function (it) { return spoke(spread.center, it.m.getLatLng()); }).concat(hub(spread.center));
+    spread.lines = spread.items.map(function (it) { return spoke(spread.center, it.m.shift.x, it.m.shift.y); }).concat(hub(spread.center));
   }
-  front.on('click', collapse);
-  // przy zoomowaniu grupa się zwija, zanim mapa zacznie zmieniać skalę; kliknięcie ją rozsunie ponownie
-  front.on('zoomstart', collapse);
-  front.on('move', function () { if (spread && map.getZoom() !== spread.zoom) collapse(); });  // silnik wektor nie zgłasza zoomstart
+  // klik w mapę zwija grupę; z odczekaniem, bo dwuklik przybliża i grupy ma nie ruszać
+  front.on('click', function () { single(collapse); });
 
   // --- droga ramki przy podpowiadaniu ścieżki ---
 

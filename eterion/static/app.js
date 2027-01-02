@@ -2393,6 +2393,11 @@
       refresh();
     };
   });
+  document.querySelectorAll('details.filtry').forEach(function (box) {
+    var key = 'filtry-' + box.closest('.tab').id.slice(4);
+    box.open = localStorage.getItem(key) === '1';
+    box.addEventListener('toggle', function () { localStorage.setItem(key, box.open ? '1' : '0'); });
+  });
   ['search', 'weather-text', 'telemetry-text'].forEach(function (id) {
     $(id).oninput = function () { dirty.list = true; schedule(); };
   });
