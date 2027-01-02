@@ -66,17 +66,9 @@ window.Odczyt = function (map, locator, fitted) {
       var marked = window.getSelection();
       if (String(marked) && box.contains(marked.anchorNode)) return;  // ktoś zaznacza myszą tekst paska
       var parts = pair === undefined ? [b] : pairs.slice(0, pair + 1);
-      if (copy(parts.map(function (p) { return p.textContent; }).join(''))) flash(parts);
+      if (Pomoc.copy(parts.map(function (p) { return p.textContent; }).join(''))) flash(parts);
     };
     return b;
-  }
-  function copy(text) {  // „clipboard” nie działa w starym WebKicie
-    var field = document.body.appendChild(el('textarea', 'schowek')), done = false;
-    field.value = text;
-    field.select();
-    try { done = document.execCommand('copy'); } catch (e) { /* zostaje zaznaczenie myszą */ }
-    document.body.removeChild(field);
-    return done;
   }
   function flash(parts) {
     parts.forEach(function (p) { p.classList.add('gotowe'); });

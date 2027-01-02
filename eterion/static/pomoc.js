@@ -30,6 +30,15 @@ window.Pomoc = (function () {
     });
     return code;
   }
+  // `execCommand`, bo `navigator.clipboard` nie ma w starym oknie ani przez „Dostęp zdalny”
+  function copy(text) {
+    var field = document.body.appendChild(el('textarea', 'schowek')), done = false;
+    field.value = text;
+    field.select();
+    try { done = document.execCommand('copy'); } catch (e) { /* brak zgody przeglądarki */ }
+    document.body.removeChild(field);
+    return done;
+  }
   function spin(text) {
     var p = el('p', 'empty');
     p.appendChild(el('i', 'spin'));
@@ -239,6 +248,6 @@ window.Pomoc = (function () {
   });
   document.addEventListener('mouseup', function () { pulled = null; });
 
-  return { options: options, phone: phone, hairline: hairline, crisp: crisp, later: later, task: task, store: store, kept: kept, commit: commit, waits: waits, drop: drop, ETERION: 'Eterion APRS', $: $, el: el, CROSS: CROSS, shutButton: shutButton, frameCode: frameCode, spin: spin, api: api, symbol: symbol, kmText: kmText, choice: choice,
+  return { options: options, phone: phone, hairline: hairline, crisp: crisp, later: later, task: task, store: store, kept: kept, commit: commit, waits: waits, drop: drop, ETERION: 'Eterion APRS', $: $, el: el, CROSS: CROSS, shutButton: shutButton, frameCode: frameCode, copy: copy, spin: spin, api: api, symbol: symbol, kmText: kmText, choice: choice,
     redBolt: redBolt, twice: twice, cross: cross, failed: failed, paint: paint, onEscape: onEscape, onOutside: onOutside, steps: steps };
 }());

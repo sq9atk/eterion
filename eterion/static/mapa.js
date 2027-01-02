@@ -1200,6 +1200,19 @@ window.Mapa = function (app) {
     var dot = G.marker(at, { icon: G.divIcon({ className: 'ustawiono', iconSize: [0, 0], html: html }), keyboard: false, interactive: false, zIndexOffset: 10000 }).addTo(map);
     setTimeout(function () { on.removeLayer(dot); }, 2000);
   }
+  // wskazany beacon: zostaje, dopóki ktoś nie kliknie mapy, innego beacona albo nie wyjdzie z listy
+  var marked = null;
+  function markPlace(at, code) {
+    if (marked) marked.on.removeLayer(marked.mark);
+    marked = null;
+    if (!at) return;
+    var html = el('div');
+    html.appendChild(window.Odczyt.target());
+    html.appendChild(symbol(code));
+    var mark = G.marker(at, { icon: G.divIcon({ className: 'wskazany', iconSize: [0, 0], html: html }), keyboard: false, interactive: false, zIndexOffset: 10000 }).addTo(map);
+    marked = { on: map, mark: mark };
+  }
+  front.on('click', function () { markPlace(null); });
   function radiate(f) {
     var config = app.config();
     if (!$('fale').checked || crowd || document.hidden || !config || waves >= 3) return;  // przy kolorowych polach bez fal i kresek
@@ -1598,5 +1611,5 @@ window.Mapa = function (app) {
   }
 
   return { map: front, setBase: setBase, rescale: rescale, drawStation: drawStation, drawCrowd: drawCrowd, drawDots: drawDots,
-    radiate: radiate, confirmPlace: confirmPlace, setTrack: setTrack, extend: extend, forget: forget, showPath: showPath, hasPath: hasPath, mini: mini, miniTools: miniTools, spot: spot, single: single, pathMap: pathMap };
+    radiate: radiate, confirmPlace: confirmPlace, markPlace: markPlace, setTrack: setTrack, extend: extend, forget: forget, showPath: showPath, hasPath: hasPath, mini: mini, miniTools: miniTools, spot: spot, single: single, pathMap: pathMap };
 };

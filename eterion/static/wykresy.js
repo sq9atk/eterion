@@ -3,7 +3,7 @@
 window.Wykresy = function (app) {
   var $ = Pomoc.$, el = Pomoc.el;
   var dialog = $('charts-dialog'), box = $('charts'), note = $('charts-note'), asked = 0;
-  var titles = { weather: 'Historia pogody', telemetry: 'Telemetria' };
+  var titles = { weather: 'Wykresy pogody', telemetry: 'Telemetria' };
   var WEATHER = [
     { title: 'Temperatura', unit: '°C', series: [['temperature']] },
     { title: 'Wilgotność', unit: '%', series: [['humidity']] },

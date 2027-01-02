@@ -38,12 +38,23 @@
     var bearing = Math.atan2(Math.sin(d) * Math.cos(b), Math.cos(a) * Math.sin(b) - Math.sin(a) * Math.cos(b) * Math.cos(d)) / r;
     return { km: 12742 * Math.asin(Math.min(1, Math.sqrt(h))), bearing: Math.round((bearing + 360) % 360) };
   }
-  function weatherText(w) {
+  // raport w kawałkach: [rodzaj, napis]
+  function weatherParts(w) {
     var out = [];
-    function add(key, unit, label) { if (w[key] !== undefined) out.push((label || '') + String(w[key]).replace('.', ',') + ' ' + unit); }
-    add('temperature', '°C'); add('humidity', '%', Jezyk.t('wilg.') + ' '); add('pressure', 'hPa');
-    add('wind_speed', 'm/s', Jezyk.t('wiatr') + ' ' + (w.wind_direction !== undefined ? w.wind_direction + '° ' : '')); add('wind_gust', 'm/s', Jezyk.t('porywy') + ' '); add('rain_1h', 'mm/h', Jezyk.t('deszcz') + ' ');
-    return out.join(', ');
+    function add(kind, key, unit, label) { if (w[key] !== undefined) out.push([kind, (label || '') + String(w[key]).replace('.', ',') + ' ' + unit]); }
+    add('temp', 'temperature', '°C'); add('wilg', 'humidity', '%', Jezyk.t('wilg.') + ' '); add('cisn', 'pressure', 'hPa');
+    add('wiatr', 'wind_speed', 'm/s', Jezyk.t('wiatr') + ' ' + (w.wind_direction !== undefined ? w.wind_direction + '° ' : '')); add('wiatr', 'wind_gust', 'm/s', Jezyk.t('porywy') + ' '); add('deszcz', 'rain_1h', 'mm/h', Jezyk.t('deszcz') + ' ');
+    return out;
+  }
+  function weatherText(w) { return weatherParts(w).map(function (p) { return p[1]; }).join(', '); }
+  // to samo, ale każda wielkość ma swój kolor (style.css, „.pogoda-…”)
+  function weatherColored(w) {
+    var box = el('span');
+    weatherParts(w).forEach(function (p, i) {
+      if (i) box.appendChild(document.createTextNode(', '));
+      box.appendChild(el('span', 'pogoda-' + p[0], p[1]));
+    });
+    return box;
   }
   var COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
   function num(v) { return String(v).replace('.', ','); }
@@ -304,6 +315,8 @@
   function sideSize() { var r = document.querySelector('aside').getBoundingClientRect(); return stacked() ? r.height : r.width; }
   // W telefonie pionowo jaką część okna zajmuje panel; gdzie indziej nie wiadomo (NaN, więc żaden próg nie pasuje)
   function panelShare() { return Pomoc.phone() && stacked() ? sideSize() / mainSize() : NaN; }
+  // spod wysokiego panelu mapy nie widać
+  function uncoverMap() { if (panelShare() > 0.75) setSplit(0.75 * mainSize()); }
   ['--side', '--side-h'].forEach(function (name) {
     var saved = localStorage.getItem('podzial' + name);
     if (!saved || saved.slice(-1) === '%' || name !== sideName()) return;
@@ -601,6 +614,7 @@
       if (picking) pick(false);
     }
     tab = name;
+    if (from === 'beacons' && name !== 'beacons') mapa.markPlace(null);
     localStorage.setItem('zakladka', listTab());  // po włączeniu programu otworzy się ta sama
     if (name !== 'station') openBulletin = null;
     ['stations', 'station', 'weather', 'telemetry', 'chats', 'chat', 'beacons', 'bulletins', 'frames', 'compose', 'console', 'settings'].forEach(function (t) { $('tab-' + t).hidden = t !== name; });
@@ -630,6 +644,8 @@
     box.textContent = Array.prototype.filter.call(button.childNodes, function (n) { return n.nodeType === 3; })
       .map(function (n) { return n.data; }).join('').trim();
     box.hidden = false;
+    var at = button.getBoundingClientRect(), half = box.offsetWidth / 2, middle = at.left + at.width / 2;
+    box.style.left = Math.max(half + 4, Math.min(innerWidth - half - 4, middle)) + 'px';  // przy skrajnych zakładkach nie wychodzi za ekran
     box.style.top = Math.max(box.offsetHeight + 4, bar.top - 18) + 'px';  // pasek przy samej górze: napis nie wychodzi za ekran
     clearTimeout(tabNameTimer);
     tabNameTimer = setTimeout(function () { box.hidden = true; }, 1200);
@@ -677,7 +693,7 @@
   }
   function followFlag(b) {
     var s = stations[b.dataset.name];
-    if (panelShare() > 0.75) setSplit(0.75 * mainSize());  // spod wysokiego panelu mapy nie widać
+    uncoverMap();
     showOnMap(s && s.lat !== undefined ? s : b.at, 13);
   }
   function showOnMap(s, zoom) {
@@ -803,7 +819,7 @@
     reports.forEach(function (r) {
       var line = list.appendChild(el('div'));
       line.appendChild(el('span', 'when', stamp(r[0]).slice(0, -3) + ' '));
-      line.appendChild(document.createTextNode(weatherText(r[1])));
+      line.appendChild(weatherColored(r[1]));
     });
     return list;
   }
@@ -1180,7 +1196,10 @@
     if (s.lat !== undefined) showOnMap(s, 12);
   }
   function detailRow(dl, label, value) {
-    if (value) { dl.appendChild(el('dt', '', label)); dl.appendChild(el('dd', '', value)); }
+    if (!value) return;
+    dl.appendChild(el('dt', '', label));
+    var dd = dl.appendChild(el('dd', '', value.nodeType ? '' : value));
+    if (value.nodeType) dd.appendChild(value);
   }
   // na zewnątrz: aprs.fi zna też obiekty, QRZ.com tylko znaki krótkofalarskie
   function addLinks(box, s) {
@@ -1219,9 +1238,13 @@
       if (f.app) line.appendChild(el('div', '', Jezyk.t('Program') + ': ' + f.app));
     });
   }
+  var historyShown = false;  // karta rysuje się od nowa przy każdej ramce, a rozwinięcie ma zostać
   function addWeatherHistory(box, reports) {
-    box.appendChild(el('h3', '', Jezyk.t('Historia pogody')));
-    box.appendChild(weatherList(reports));
+    var fold = box.appendChild(el('details', 'filtry dzieje-karty'));
+    fold.open = historyShown;
+    fold.ontoggle = function () { historyShown = fold.open; };
+    fold.appendChild(el('summary', '', Jezyk.t('Historia pogody')));
+    fold.appendChild(weatherList(reports));
   }
   function drawDetails(rows, reports) {
     if (openBulletin) { drawBulletin(); return; }
@@ -1282,7 +1305,9 @@
     row(Jezyk.t('Pozycja'), s.lat !== undefined && s.lat.toFixed(5) + ', ' + s.lon.toFixed(5));
     row(Jezyk.t('Ruch'), motionText(s));
     row(Jezyk.t('Wysokość'), s.altitude && s.altitude + ' ' + Jezyk.t('m n.p.m.'));
-    row(Jezyk.t('Pogoda'), s.weather && weatherText(s.weather) + (s.ts - (s.weather_ts || s.ts) >= 60 ? ' (' + ago(s.weather_ts) + ')' : ''));
+    var weather = s.weather && weatherColored(s.weather);
+    if (weather && s.ts - (s.weather_ts || s.ts) >= 60) weather.appendChild(document.createTextNode(' (' + ago(s.weather_ts) + ')'));
+    row(Jezyk.t('Pogoda'), weather);
     row(Jezyk.t('Telemetria'), s.telemetry && telemetryLines(s).join('; ') + (s.ts - (s.telemetry_ts || s.ts) >= 60 ? ' (' + ago(s.telemetry_ts) + ')' : ''));
     row(Jezyk.t('Ścieżka'), s.path);
     row(Jezyk.t('Nadaje'), !object && s.sender !== s.name && s.sender);
@@ -1733,7 +1758,15 @@
   var beacony = window.Beacony({
     config: function () { return config; }, saved: useConfig, clock: clock, via: via,
     callFields: callFields, setCall: setCall, getCall: getCall, pathPicker: pathPicker, miniMap: mapa.mini, miniTools: mapa.miniTools, spot: mapa.spot,
-    packets: function (url) { depesze.packets(url); }
+    packets: function (url) { depesze.packets(url); },
+    // beacon bez własnego miejsca stoi tam, gdzie stacja
+    showBeacon: function (b) {
+      var at = b.lat === null ? config : b;
+      if (at.lat === null) return;
+      uncoverMap();
+      showOnMap(at, 13);
+      mapa.markPlace([at.lat, at.lon], b.symbol);
+    }
   });
   $('igate-beacon').onclick = beacony.showIgate;
 

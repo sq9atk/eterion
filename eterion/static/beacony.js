@@ -12,7 +12,7 @@ window.Beacony = function (app) {
   function failed(e) { $('beacons-state').textContent = Jezyk.t(e.message); }
 
   function row(b, i) {
-    var li = el('li'), on = li.appendChild(el('input', 'on')), open = li.appendChild(el('button')), send = li.appendChild(el('button', 'send main'));
+    var li = el('li'), on = li.appendChild(el('input', 'on')), open = li.appendChild(el('button')), pin = li.appendChild(el('button', 'gdzie')), send = li.appendChild(el('button', 'send main'));
     var frames = li.appendChild(el('button', 'pakiety'));
     if (b['default']) {
       var mark = li.insertBefore(el('span', 'domyslny', '✓'), send);
@@ -34,6 +34,11 @@ window.Beacony = function (app) {
       items[i].enabled = on.checked;
       save(items).catch(function (e) { on.checked = !on.checked; failed(e); });
     };
+    pin.type = 'button';
+    pin.title = Jezyk.t('Pokaż na mapie');
+    pin.setAttribute('aria-label', pin.title + ': ' + b.call);
+    pin.innerHTML = '<svg class="ico" aria-hidden="true"><use xlink:href="#i-pinezka"/></svg>';
+    pin.onclick = function () { app.showBeacon(b); };
     frames.type = 'button';
     frames.title = Jezyk.t('Pakiety');
     frames.setAttribute('aria-label', Jezyk.t('Pakiety') + ': ' + b.call);

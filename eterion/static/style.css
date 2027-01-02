@@ -10,7 +10,7 @@
   /* powiększenie: --t tekst, --u interfejs, --m większe z nich (dla ramek, w których siedzi napis) */
   --t: 1; --u: 1; --s: 1; --m: 1;
   /* odstęp w guziku z napisem, góra-dół i boki: jeden dla wszystkich, mniejsze okna zmieniają go niżej; napis stoi 1 px nad środkiem */
-  --by: calc(6px * var(--s) + 16px * (var(--u) - 1)); --bx: calc(12px * var(--s) + 10px * (var(--u) - 1));
+  --by: calc(1px + 6px * var(--s) + 16px * (var(--u) - 1)); --bx: calc(12px * var(--s) + 10px * (var(--u) - 1));
   --wy: calc(7px * var(--s) + 16px * (var(--u, 1) - 1)); --wx: calc(12px * var(--s) + 10px * (var(--u, 1) - 1));  /* odstępy wiersza na każdej liście */
   /* ikonki mają tylko trzy wielkości: 1 w wierszu tekstu, 2 zwykła (listy, guziki, filtry), 3 pod palec (zakładki, telefon).
      Poza nimi są tylko symbole APRS, klocki dekoderów, ptaszki, kompas na pasku i duży rysunek przy wyborze obrazka */
@@ -61,6 +61,8 @@ body { display: flex; flex-direction: column; color: var(--ink); background: var
 /* Znaki stacji o stałej szerokości, żeby O i 0, I i 1 się nie myliły */
 .name, #tab-station h2, #chat-peer, header #own { font-family: "IBM Plex Mono", "DejaVu Sans Mono", monospace; }
 button, input, select { font: inherit; color: inherit; }
+/* tekst w polach i listach trochę większy niż opisy; „:root” przebija „font: inherit” z reguł okienek */
+:root input:not([type=checkbox]):not([type=radio]):not([type=range]), :root select, :root textarea { font-size: 1.12em; }
 input[type=search] { -webkit-appearance: none; -moz-appearance: none; appearance: none; }  /* stary WebKit rysuje pole szukania po swojemu, z białym tłem */
 /* zwykły guzik z napisem: wysokość i czcionkę bierze stąd, więc nie dostaje własnych odstępów */
 button, .links a { padding: calc(var(--by) - 1px) var(--bx) calc(var(--by) + 1px); border: 1px solid var(--line); border-radius: 3px; background: var(--bg); cursor: pointer; }
@@ -219,7 +221,7 @@ header .link:hover { background: #ffffff1c; }
 :root header .link.nadaje i, :root #link-mail.nadaje i { background: #ff3b30; box-shadow: 0 0 8px 2px #ff3b30; }  /* w każdym motywie: tędy właśnie wychodzi ramka */
 /* napis na środku ekranu, nad okienkami; nie zasłania strony i nie łapie kliknięć */
 #lost, #tab-name { position: fixed; z-index: 2100; top: 50%; left: 50%; display: flex; align-items: center; width: -webkit-max-content; width: -moz-max-content; width: max-content; max-width: 90%; padding: calc(12px * var(--s)) calc(18px * var(--s)); border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink); box-shadow: 0 2px 14px #0008; font-size: calc(16px * var(--t)); font-weight: 600; pointer-events: none; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); }
-#tab-name { padding: calc(13px * var(--s)) calc(22px * var(--s)); border-color: var(--bg); background: var(--ink); color: var(--bg); font-size: calc(19px * var(--t)); -webkit-transform: translate(-50%, -100%); transform: translate(-50%, -100%); }  /* nad paskiem zakładek, wysokość wpisuje showTabName */
+#tab-name { padding: calc(13px * var(--s)) calc(22px * var(--s)); border-color: var(--bg); background: var(--ink); color: var(--bg); font-size: calc(19px * var(--t)); -webkit-transform: translate(-50%, -100%); transform: translate(-50%, -100%); }  /* nad klikniętą zakładką, miejsce wpisuje showTabName */
 #lost .spin { margin-right: calc(10px * var(--s)); }
 #nowy-serwer { flex: none; display: flex; align-items: center; justify-content: space-between; padding: calc(8px * var(--s)) calc(12px * var(--s)); border-bottom: 1px solid var(--line); background: var(--soft); }
 #nowy-serwer p { margin: 0 calc(14px * var(--s)) 0 0; }
@@ -403,6 +405,13 @@ nav b { font-weight: normal; color: var(--dim); }
 .ssid .name { margin-left: calc(8px * var(--s)); }
 .ssid small { margin-left: auto; color: var(--dim); }
 .raw .when, .historia .when { color: var(--dim); }
+.dzieje-karty { margin-top: calc(12px * var(--s)); }
+.dzieje-karty > summary { padding-left: 0; padding-right: 0; }
+.pogoda-temp { color: var(--slad); font-weight: 600; }
+.pogoda-wilg { color: var(--seria1); }
+.pogoda-cisn { color: var(--siec); }
+.pogoda-wiatr { color: var(--eter); }
+.pogoda-deszcz { color: var(--deszcz); }
 .raw .frame { display: block; font: inherit; color: var(--ink); }
 #tab-station h2 > * + * { margin-left: calc(10px * var(--s)); }
 #tab-station p { margin: calc(4px * var(--s)) 0 calc(10px * var(--s)); }
@@ -446,7 +455,7 @@ select { min-width: 0; max-width: 100%; }
 .section select, .dialog select, #compose-form select, .okres select, .szukanie select, #chat-send .pack select { -webkit-appearance: none; -moz-appearance: none; appearance: none; padding-right: calc(28px * var(--u, 1)); background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: right 14px center, right 9px center; background-size: 5px 5px; background-repeat: no-repeat; }
 /* pole i lista w formularzach mają tę samą, narzuconą wysokość (WebKit sam liczy listom inną niż polom) */
 .section input:not([type=checkbox]):not([type=radio]):not([type=range]), .section select, .dialog input:not([type=checkbox]):not([type=radio]):not([type=range]), .dialog select,
-#compose-form input:not([type=checkbox]), #compose-form select, #block-form input, .okres select, .szukanie select { height: calc(1.5em + 12px * var(--s) + 32px * (var(--u, 1) - 1) + 2px); padding-top: 0; padding-bottom: 2px; }  /* 2 px u dołu: napis 1 px wyżej */
+#compose-form input:not([type=checkbox]), #compose-form select, #block-form input, .okres select, .szukanie select { height: calc(1.5em + 11px * var(--s) + 32px * (var(--u, 1) - 1) + 2px); padding-top: 0; padding-bottom: 2px; }  /* 2 px u dołu: napis 1 px wyżej */
 .section input:not([type=checkbox]):not([type=radio]):not([type=range]), .section select, .dialog input:not([type=checkbox]):not([type=radio]):not([type=range]), .dialog select,
 #compose-form input:not([type=checkbox]), #compose-form select, #block-form input, .okres select, .szukanie select { padding-left: calc(8px * var(--s) + 10px * (var(--u, 1) - 1) + 4px); }
 .section input:not([type=checkbox]):not([type=radio]):not([type=range]), .dialog input:not([type=checkbox]):not([type=radio]):not([type=range]), #compose-form input:not([type=checkbox]), #block-form input { padding-right: calc(8px * var(--s) + 10px * (var(--u, 1) - 1) + 4px); }
@@ -627,13 +636,17 @@ header button { flex: none; }
 #beacons .text b { display: block; }
 #beacons .text em { margin-left: calc(10px * var(--s)); font-family: "Barlow", "DejaVu Sans", sans-serif; font-style: normal; }
 #beacons .text small { display: block; color: var(--dim); overflow-wrap: anywhere; }
-#beacons li .pakiety, #beacons li .del, #composed li .del { flex: none; justify-content: center; min-width: calc(36px * var(--u)); padding: calc(6px * var(--s)) 0; border: 0; background: none; color: var(--dim); }
+#beacons li .gdzie, #beacons li .pakiety, #beacons li .del, #composed li .del { flex: none; justify-content: center; min-width: calc(36px * var(--u)); padding: calc(6px * var(--s)) 0; border: 0; background: none; color: var(--dim); }
 #beacons li .del:hover, #composed li .del:hover { background: var(--btn-line, var(--line)); color: var(--ink); }
 #beacons li .pakiety { margin-left: calc(16px * var(--s)); }  /* z dala od pioruna, żeby nie nadać przez pomyłkę */
 #beacons li .gps { margin-left: calc(6px * var(--s)); color: var(--dek-ok); }  /* za znakiem */
 #beacons li .gps.cisza { color: var(--dim); opacity: .6; }
 #beacon-gps-note.cisza { color: var(--uwaga); }
-#beacons .pakiety .ico { display: block; }
+#beacons .pakiety .ico, #beacons .gdzie .ico { display: block; margin: 0 auto; }
+#beacons li .gdzie { margin-right: calc(6px * var(--s)); }
+/* beacon pokazany na mapie: celownik jak przy wskazywaniu miejsca, a w nim ikona beacona */
+.wskazany { pointer-events: none; }
+.wskazany .sym { position: absolute; left: calc(-12px * var(--u)); top: calc(-12px * var(--u)); }
 #beacons .gps .ico { display: inline-block; width: var(--i1); height: var(--i1); vertical-align: -.15em; }
 /* jak piorun na górnej belce: kolory głównego przycisku z motywu, po nadaniu szary z sekundami */
 #beacons li .send, #composed li .send { flex: none; justify-content: center; min-width: calc(40px * var(--u)); padding: calc(5px * var(--s)) calc(12px * var(--s)); border-radius: 3px; background: var(--go, #ffb454); color: var(--go-ink, #14262d); font-weight: 800; }
@@ -644,8 +657,6 @@ header button { flex: none; }
 #photo { display: block; max-width: 100%; max-height: calc(100vh - 130px * var(--m)); }
 #photo-download { padding: 10px; }  /* pod palec */
 #photo-download .ico { width: var(--i3); height: var(--i3); }
-#text-dialog .dialog { width: calc(560px * var(--m)); }
-#text-copy { min-height: 0; flex: 0 1 auto; margin-bottom: calc(6px * var(--s)); padding: calc(6px * var(--s)) calc(8px * var(--s)); border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink); font: inherit; font-family: "IBM Plex Mono", "DejaVu Sans Mono", monospace; resize: vertical; }
 .dialog .cols { display: flex; flex-wrap: wrap; margin: 0 calc(-8px * var(--s)); }
 .dialog .cols > div { flex: 1 1 calc(300px * var(--t)); min-width: 0; padding: 0 calc(8px * var(--s)); }
 #beacon-map, #paths-map, #compose-map { position: relative; z-index: 0; height: 190px; min-height: 190px; margin-bottom: calc(8px * var(--s)); border: 1px solid var(--line); border-radius: 3px; }
@@ -654,9 +665,9 @@ header button { flex: none; }
 #paths-map { height: 50vh; min-height: 240px; }
 #beacon-map { height: 247px; min-height: 247px; }
 /* wykresy pogody i telemetrii: dwa obok siebie, w telefonie jeden pod drugim. Barwy serii stałe, osobne na jasne i ciemne tło */
-:root { --seria1: #2a78d6; --seria2: #eb6834; }
-:root:not(.jasny) { --seria1: #3987e5; --seria2: #d95926; }
-:root.stalowy { --seria1: #0b2f5c; --seria2: #6b1f00; }
+:root { --seria1: #2a78d6; --seria2: #eb6834; --deszcz: #0b6f7a; }
+:root:not(.jasny) { --seria1: #3987e5; --seria2: #d95926; --deszcz: #4fd0dc; }
+:root.stalowy { --seria1: #0b2f5c; --seria2: #6b1f00; --deszcz: #003b45; }
 #charts-dialog .dialog { width: calc(900px * var(--m)); }
 #charts { display: flex; flex-wrap: wrap; margin: 0 calc(-8px * var(--s)); }
 #charts > * { flex: 1 1 320px; min-width: 0; padding: calc(6px * var(--s)) calc(8px * var(--s)); }
@@ -795,7 +806,7 @@ summary { cursor: pointer; }
 #compose-symbol-now { display: inline-block; vertical-align: middle; }
 #compose-symbol-now .sym, #beacon-symbol-now .sym { top: -2px; }  /* rysunki ikon APRS siedzą nisko w swoim polu */
 /* wybór ikony w wierszu z listami: tej samej wysokości co one */
-#compose-symbols { flex: none; height: calc(1.5em + 12px * var(--s) + 32px * (var(--u, 1) - 1) + 2px); padding-top: 0; padding-bottom: 0; white-space: nowrap; }
+#compose-symbols { flex: none; height: calc(1.68em + 11px * var(--s) + 32px * (var(--u, 1) - 1) + 2px); padding-top: 0; padding-bottom: 0; white-space: nowrap; }
 .symbols { padding-top: calc(6px * var(--s)); }
 .symbols .icons { display: flex; flex-wrap: wrap; }
 .symbols .caption { margin: 0 0 calc(4px * var(--s)); }
@@ -845,7 +856,7 @@ button.paths { display: flex; flex: none; align-items: center; justify-content: 
 button.paths .ico { display: block; }
 button.paths:disabled { pointer-events: none; }  /* bez radia nie reaguje też na najechanie */
 #chat-path-form.wspolna .pair { opacity: .45; pointer-events: none; }  /* rozmowa bez własnej ścieżki */
-.pair button.paths, #beacon-symbol-now { height: calc(1.5em + 12px * var(--s) + 32px * (var(--u, 1) - 1) + 2px); margin-bottom: calc(8px * var(--s)); padding-top: 0; padding-bottom: 0; align-self: flex-end; }  /* równo z polem obok */
+.pair button.paths, #beacon-symbol-now { height: calc(1.68em + 11px * var(--s) + 32px * (var(--u, 1) - 1) + 2px); margin-bottom: calc(8px * var(--s)); padding-top: 0; padding-bottom: 0; align-self: flex-end; }  /* równo z polem obok */
 #compose-form .pair button.paths, #chat-path-form .pair button.paths { margin-bottom: 0; }  /* tam pola nie mają odstępu pod sobą */
 #beacon-symbol-now { display: flex; flex: none; align-items: center; }
 #paths-dialog .dialog, #beacon-dialog .dialog { width: calc(780px * var(--m)); }
@@ -891,7 +902,7 @@ button.paths:disabled { pointer-events: none; }  /* bez radia nie reaguje też n
   .z-telefonu.ciasne { --pas: calc(55px * var(--u)); }
   .z-telefonu.ciasne body { padding-bottom: var(--pas); }
   .z-telefonu.ciasne nav { position: fixed; right: 0; bottom: 0; left: 0; height: var(--pas); border-top: 1px solid var(--line); border-bottom: 0; visibility: visible; }
-  .z-telefonu.ciasne nav button { padding-top: 0; padding-bottom: 0; }
+  .z-telefonu.ciasne nav button { padding-top: 0; padding-bottom: 0; border-width: 3px 0 0; border-style: solid; }  /* kreska wybranej u góry */
 }
 @media (prefers-reduced-motion: reduce) { .mark.new .sym::after, .mark.again .sym::after, .wave i { animation: none; } }
 .ustawiono { pointer-events: none; }
@@ -1130,7 +1141,7 @@ input[type=checkbox], input[type=radio] { width: calc(18px * var(--u, 1)); heigh
 .ciasne .link .ico { display: block; }
 .ciasne #beacon-setup { font-size: 0; }
 .ciasne #beacon-setup .ico { display: inline-block; }
-.ciasne { --by: calc(12px * var(--s) + 16px * (var(--u) - 1)); --bx: calc(24px * var(--s) + 10px * (var(--u) - 1)); }  /* tu --s jest o połowę mniejsze, a guziki zostają takie same */
+.ciasne { --by: calc(1px + 12px * var(--s) + 16px * (var(--u) - 1)); --bx: calc(24px * var(--s) + 10px * (var(--u) - 1)); }  /* tu --s jest o połowę mniejsze, a guziki zostają takie same */
 .ciasne { --wy: calc(4px + 7px * var(--s)); }  /* wiersze list: bez tego przy małych odstępach wychodziło 0 i nie było w co trafić palcem */
 .ciasne .dialog { max-width: calc(100% - 8px); max-height: calc(100% - 8px); }
 
@@ -1155,7 +1166,7 @@ input[type=checkbox], input[type=radio] { width: calc(18px * var(--u, 1)); heigh
 .zwarte #stations .path { display: none; }
 .ciasne #frames .path { display: none; }
 .mini #stations .note, .mini #weather .note, .mini #telemetry .note, .mini #pasek #p-mode { display: none; }
-.mini { --by: 4px; --bx: 6px; }  /* telefon: guziki wyższe, w które łatwiej trafić, i węższe, żeby mieściły się w jednym wierszu */
+.mini { --by: 5px; --bx: 6px; }  /* telefon: guziki wyższe, w które łatwiej trafić, i węższe, żeby mieściły się w jednym wierszu */
 .mini header #own { font-size: calc(14px * var(--t)); padding-left: 0; padding-right: 0; }
 .mini nav .ico { width: calc(var(--i3) * 1.05); height: calc(var(--i3) * 1.05); }  /* zakładki pod palec */
 .mini #beacon-setup, .mini #beacon { padding-top: calc(3px * var(--s) + 3px); padding-bottom: calc(3px * var(--s) + 3px); }
@@ -1419,9 +1430,9 @@ nav button[aria-selected=true], .aprsdroid nav button[aria-selected=true], .droi
 #set-zamulacze h3 { margin: calc(14px * var(--s)) 0 calc(8px * var(--s)); padding-bottom: 2px; border-bottom: 2px solid var(--head-line, var(--line)); color: var(--head, var(--accent)); font-size: inherit; }  /* druga część sekcji „Flood” */
 
 /* telefon: pola i listy trochę wyższe, guziki o 6% większe, ikonka pełnego ekranu o 40% (na komputerze bez zmian) */
-.z-telefonu.mini input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), .z-telefonu.mini select { min-height: calc(40px * var(--u)); }
+.z-telefonu.mini input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), .z-telefonu.mini select { min-height: calc(42px * var(--u)); }
 .z-telefonu.mini button { zoom: 1.06; }
-.z-telefonu.mini .pair button.paths, .z-telefonu.mini #beacon-symbol-now { min-width: calc(40px * var(--u)); min-height: calc(40px * var(--u)); }  /* jak pole obok */
+.z-telefonu.mini .pair button.paths, .z-telefonu.mini #beacon-symbol-now { min-width: calc(42px * var(--u)); min-height: calc(42px * var(--u)); }  /* jak pole obok */
 .z-telefonu.mini header #fullscreen { width: calc(36px * var(--u)); margin-right: calc(-5px * var(--u)); }
 .z-telefonu.mini header #fullscreen .ico { width: calc(var(--i2) * 1.4); height: calc(var(--i2) * 1.4); }
 /* okienko zakładek pod palec: krzyżyk dalej od krawędzi, czterostrzałka dalej od krzyżyka */

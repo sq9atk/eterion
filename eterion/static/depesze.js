@@ -38,12 +38,12 @@ window.Depesze = function (app) {
   // rozmówca, a za nim drobniej znak, którym w tej rozmowie piszę (beacona na czerwono)
   function title(box, chat, peer) {
     box.appendChild(sign(peerOf(chat), peer));
-    var as = box.appendChild(el('small', 'jako', Jezyk.t('ja jako') + ' '));
+    var as = box.appendChild(el('small', 'jako', Jezyk.t('ty:') + ' '));
     as.appendChild(sign(mineOf(chat) || app.config().call));
     return box;
   }
   function plainTitle(chat) {
-    return peerOf(chat) + ' (' + Jezyk.t('ja jako') + ' ' + (mineOf(chat) || app.config().call) + ')';
+    return peerOf(chat) + ' (' + Jezyk.t('ty:') + ' ' + (mineOf(chat) || app.config().call) + ')';
   }
   var STATE = { czeka: Jezyk.t('czeka na nadanie'), przekazano: Jezyk.t('w Direwolfie'), nadano: Jezyk.t('wysłane, czeka na potwierdzenie'), potwierdzono: Jezyk.t('potwierdził'), odrzucono: Jezyk.t('odrzucono'), brak: Jezyk.t('brak odpowiedzi'), anulowano: Jezyk.t('anulowano'), bez_odpowiedzi: Jezyk.t('wysłane w całości, bez czekania na odpowiedź'),
     wyslano: Jezyk.t('wysłane do siebie'), wrocilo: Jezyk.t('wróciła z eteru'), bez_nadawania: Jezyk.t('do siebie, bez nadawania'),
@@ -460,15 +460,10 @@ window.Depesze = function (app) {
     box.textContent = '';
     bubbles().forEach(function (m) {
       var li = el('li', m.dir), state = '', parts = m.image || m.packed;
-      // z lewej kto napisał (u odebranych także na który mój znak), z prawej droga, pakiety i godzina, a ✕ w samym rogu
+      // z lewej kto napisał, z prawej droga, pakiety i godzina, a ✕ w samym rogu
       var who = li.appendChild(el('div', 'kto')), from = who.appendChild(el('span', 'od'));
       var mine = m.mine || app.config().call, name = from.appendChild(el('b'));
       name.appendChild(m.dir === 'out' ? sign(mine) : sign(peerOf(chatPeer), stationLink(peerOf(chatPeer))));
-      from.appendChild(document.createTextNode(' ' + Jezyk.t(m.dir === 'out' ? 'napisałeś' : 'napisał') + ' '));
-      if (m.dir !== 'out') {
-        from.appendChild(document.createTextNode(Jezyk.t('do') + ' '));
-        from.appendChild(sign(mine));
-      }
       var remove = el('button', 'usun', '✕');
       remove.type = 'button';
       remove.title = Jezyk.t('Usuń wiadomość');
@@ -527,30 +522,23 @@ window.Depesze = function (app) {
     });
     if (bottom) box.scrollTop = box.scrollHeight;
   }
-  // --- rozmowa jako tekst: do zaznaczenia myszką albo do schowka ---
+  // --- rozmowa do schowka: dzień, a pod nim godzina, znak i treść każdej wypowiedzi ---
 
-  var textDialog = $('text-dialog'), copy = $('text-copy');
   function asText() {
+    var day = '';
     return bubbles().map(function (m) {
-      var mine = m.mine || app.config().call, peer = peerOf(chatPeer);
-      return new Date(m.ts * 1000).toLocaleDateString('pl-PL') + ' ' + clock(m.ts).slice(0, 5) + ' ' +
-        (m.dir === 'out' ? mine + ' > ' + peer : peer + ' > ' + mine) + ': ' + m.text;
-    }).join('\n');
+      var on = new Date(m.ts * 1000).toLocaleDateString('pl-PL'), head = on === day ? '' : '— ' + on + ' —\n\n';
+      day = on;
+      return head + clock(m.ts).slice(0, 5) + '  ' + (m.dir === 'out' ? m.mine || app.config().call : peerOf(chatPeer)) + '\n' + m.text;
+    }).join('\n\n');
   }
-  function closeText() { textDialog.hidden = true; }
+  var copied = 0;
   $('chat-text').onclick = function () {
-    copy.value = asText();
-    $('text-status').textContent = '';
-    textDialog.hidden = false;
-    $('text-close').focus();
+    var button = this;
+    button.textContent = Jezyk.t(Pomoc.copy(asText()) ? 'Skopiowano' : 'Nie udało się');
+    clearTimeout(copied);
+    copied = setTimeout(function () { button.textContent = Jezyk.t('Kopiuj rozmowę'); }, 2000);
   };
-  // `execCommand`, bo `navigator.clipboard` nie ma w starym oknie ani przez „Dostęp zdalny”
-  $('text-to-clipboard').onclick = function () {
-    copy.select();
-    $('text-status').textContent = document.execCommand('copy') ? Jezyk.t('Skopiowano do schowka') : Jezyk.t('Nie udało się skopiować. Zaznacz tekst i naciśnij Ctrl+C.');
-  };
-  $('text-close').onclick = closeText;
-  Pomoc.onEscape(4, function () { return !textDialog.hidden; }, closeText);
 
   // komunikat rozmowy: przy polu depeszy, a gdy go nie widać, przy przyciskach pod rozmową
   function chatError(text) {

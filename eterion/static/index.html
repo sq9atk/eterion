@@ -205,14 +205,6 @@
     <div class="row"><button type="button" class="main" id="photo-save">Zapisz</button><button type="button" id="photo-close">Zamknij</button></div>
   </div>
 </div>
-<div id="text-dialog" class="veil" hidden>
-  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="text-title">
-    <h2 id="text-title">Rozmowa jako tekst</h2>
-    <textarea id="text-copy" rows="14" readonly aria-labelledby="text-title"></textarea>
-    <p class="caption" id="text-status" role="status"></p>
-    <div class="row"><button type="button" class="main" id="text-to-clipboard">Kopiuj do schowka</button><button type="button" id="text-close">Zamknij</button></div>
-  </div>
-</div>
 <div id="beacon-dialog" class="veil" hidden>
   <form class="dialog" role="dialog" aria-modal="true" aria-labelledby="beacon-dialog-title" tabindex="-1">
     <h2 id="beacon-dialog-title">Beacon</h2>
@@ -355,7 +347,7 @@
       <p class="empty" id="chats-empty">Nie ma jeszcze rozmów. Naciśnij kopertę i napisz pierwszą depeszę.</p>
     </div>
     <div class="tab" id="tab-chat" hidden>
-      <div class="chat-head"><button id="chat-back" type="button">Powrót</button><strong id="chat-peer"></strong> <button type="button" class="z-ikona" id="chat-clear" title="Wyczyść rozmowę" aria-label="Wyczyść rozmowę"><svg class="ico" aria-hidden="true"><use xlink:href="#i-miotla"/></svg></button><button type="button" id="chat-text">Pobierz jako tekst</button></div>
+      <div class="chat-head"><button id="chat-back" type="button">Powrót</button><strong id="chat-peer"></strong> <button type="button" class="z-ikona" id="chat-clear" title="Wyczyść rozmowę" aria-label="Wyczyść rozmowę"><svg class="ico" aria-hidden="true"><use xlink:href="#i-miotla"/></svg></button><button type="button" id="chat-text">Kopiuj rozmowę</button></div>
       <details id="chat-options"><summary id="chat-path"></summary>
         <form id="chat-path-form">
           <label class="check"><input type="checkbox" name="own"> Własna ścieżka tej rozmowy</label>

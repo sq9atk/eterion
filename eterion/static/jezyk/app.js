@@ -187,6 +187,7 @@ Jezyk.add({
   "Direwolf, ostatni wpis": "Direwolf, last entry",
   "log bez kolorów": "log without colors",
   "Nie ma Direwolfa.": "No Direwolf.",
+  "Wykresy pogody": "Weather charts",
   "Temperatura": "Temperature",
   "Wilgotność": "Humidity",
   "Ciśnienie": "Pressure",
