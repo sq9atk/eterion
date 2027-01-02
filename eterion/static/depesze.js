@@ -211,7 +211,7 @@ window.Depesze = function (app) {
   function markRead() {
     if (app.tab() === 'chat' && !document.hidden && chats[chatPeer] && chats[chatPeer].unread) api('/api/chat', { action: 'read', peer: chatPeer });
   }
-  var informed = {};  // wypowiedzi z rozwiniętymi danymi obrazka albo liczbą ramek (ikonka „i”)
+  var informed = {};  // wypowiedzi z rozwiniętymi danymi obrazka albo liczbą ramek (ikonka „i” w nagłówku)
   var pictures = {};  // gotowe obrazki otwartej rozmowy, żeby nie malować ich przy każdej zmianie listy
   function picture(m) {
     if (!pictures[m.id]) {
@@ -225,8 +225,19 @@ window.Depesze = function (app) {
     box.appendChild(el('span', 'lupa')).innerHTML = '<svg class="ico" aria-hidden="true"><use xlink:href="#i-lupa"/></svg>';  // w telefonie: obrazek da się powiększyć
     // powiększenie w okienku; w telefonie na liście jest tylko miniatura (rozmiar daje CSS), a zapis w okienku
     box.onclick = function () { showPhoto(m); };
+    var info = box.appendChild(iconButton('info', 'i-info', 'Szczegóły wiadomości', function () { showAbout(m.image); }));
+    info.addEventListener('click', function (e) { e.stopPropagation(); });  // sam obrazek się przy tym nie powiększa
     return box;
   }
+  function showAbout(image) {
+    $('about-body').textContent = '';
+    $('about-body').appendChild(about(image));
+    $('about-dialog').hidden = false;
+    $('about-close').focus();
+  }
+  function closeAbout() { $('about-dialog').hidden = true; }
+  $('about-close').onclick = closeAbout;
+  Pomoc.onEscape(4, function () { return !$('about-dialog').hidden; }, closeAbout);
   var photo = null;  // wiadomość, której obrazek jest powiększony
   function showPhoto(m) {
     photo = m;
@@ -510,7 +521,8 @@ window.Depesze = function (app) {
       if (!drawn) addText(li, m);  // przy obrazku mówi on sam, a opis jest pod nim
       if (m.image && m.image.bits) li.appendChild(picture(m));
       var details = null;  // chowane pod ikonką „i”
-      if (m.image) details = about(m.image);
+      if (drawn) details = null;  // dane obrazka są w okienku pod ikonką „i” na nim
+      else if (m.image) details = about(m.image);
       else if (m.packed || m.several) details = el('small', '', (m.packed ? Jezyk.t('z kompresją') + ' · ' : '') + Jezyk.t('ramki:') + ' ' + (m.packed || m.several).count);
       if (details) {
         details.hidden = !informed[m.id];
