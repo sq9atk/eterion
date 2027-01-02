@@ -364,8 +364,10 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, body, 'application/javascript; charset=utf-8')
 
     def _get_state(self):
+        wolf = self.server.engine.direwolf
         self._send(200, dict(
-            self.server.engine.snapshot(), map=self.server.map.status(), version=VERSION, build=BUILD, boot=modes.BOOT,
+            self.server.engine.snapshot(), direwolf_here=bool(wolf and shutil.which(wolf.program)),  # bez niego nie ma „Monitora”
+            map=self.server.map.status(), version=VERSION, build=BUILD, boot=modes.BOOT,
             mode=self._mode_name(), remote=dict(self.server.remote.snapshot(), me=self._client())))
 
     def _get_unread(self):

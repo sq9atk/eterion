@@ -62,6 +62,13 @@ class Switch(unittest.TestCase):
         self.assertEqual(len(self.engine.config['beacons']), 1)
         self.assertTrue(self.engine.config['beacons'][0]['enabled'])
 
+    def test_beacon_next_to_main_one(self):
+        main = {'call': 'SP3ABC', 'lat': 52.5, 'lon': 16.9, 'radio': True, 'default': True}
+        self.engine.set_beacons([main])
+        self.toggle(True)
+        item = self.engine.config['beacons'][-1]
+        self.assertEqual((item['lat'], item['lon']), (52.50036, 16.9))
+
     def test_only_radio_when_on(self):
         link = self.engine.links['aprsis'] = Link()
         frame = parse_tnc2(b'SP1X>APRS:>a')

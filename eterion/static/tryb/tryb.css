@@ -11,7 +11,6 @@
 :root.droid-jasny { --page: #f2f2f2; --soft: #f2f2f2; --line: #d9d9d9; --ink: #222; --dim: #5c5c5c; --main: #00678a; --link: #00678a; --accent: #007ba3; }
 :root.morski { --page: #071a29; --bg: #0e2a3d; --soft: #16384f; --line: #2f5872; --ink: #e6f4fa; --dim: #97bccd; --main: #16495f; --link: #4fe0c0; --accent: #ffc857; --bad: #ffab9a; }
 :root.stalowy { --page: #48515a; --bg: #5c6670; --soft: #68737e; --line: #8c97a0; --ink: #ffffff; --dim: #e2e8ec; --main: #292f36; --link: #f4f6f7; --accent: #eceff2; --bad: #ffd0c8; }
-:root.eterion-jasny { --page: #e3ebf7; --bg: #f4f7fc; --soft: #e3ebf7; --line: #b9c9e4; --ink: #0b1c3a; --dim: #4a5f85; --main: #0b1c3a; --link: #0057d9; --accent: #0057d9; --bad: #c0392b; }
 :root.aprsdroid { --page: #000; --bg: #222; --soft: #333; --line: #555; --ink: #fff; --dim: #b0b0b0; --main: #15566f; --link: #33b5e5; --accent: #33b5e5; --bad: #ffb0b0; }
 :root.wojsko { --page: #0e1309; --bg: #0e1309; --soft: #1b2411; --line: #47562a; --ink: #d3e0ac; --dim: #93a26c; --main: #20290f; --link: #bdb9a1; --accent: #bdb9a1; --bad: #ff6b4a; }
 * { box-sizing: border-box; }

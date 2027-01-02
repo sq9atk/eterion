@@ -605,7 +605,7 @@ def zdalnie(st):
 def motywy(st):
     zakladka(st, 'stations')
     st.okno(1200, 750)
-    for m in ('ciemny', 'aprsdroid', 'aprsdroid-jasny', 'wojskowy', 'morski', 'stalowy', 'jasny', 'eterion-jasny'):
+    for m in ('ciemny', 'aprsdroid', 'aprsdroid-jasny', 'wojskowy', 'morski', 'stalowy', 'jasny'):
         zakladka(st, 'settings')
         st.js('document.querySelector("#set-wyglad").open=true')
         st.wpisz('#tab-settings [name=theme]', m)
@@ -615,14 +615,14 @@ def motywy(st):
         st.zrzut('motyw-' + m)
     # mapy: rodzaj, kolory, cieniowanie
     def mapa(rodzaj, ton, cien, temp, nazwa):
-        wyglad(st, 'eterion-jasny', rodzaj, ton, cien, temp)
+        wyglad(st, 'jasny', rodzaj, ton, cien, temp)
         time.sleep(3)
         st.zrzut(nazwa, '#map')
-    mapa('prosta', 'eterion-jasna', '0', False, 'mapa-prosta')
+    mapa('prosta', 'jasna', '0', False, 'mapa-prosta')
     mapa('wektor', 'ciemna', '0', False, 'mapa-ciemna')
     mapa('wektor', 'wojskowa', '0', False, 'mapa-wojskowa')
-    mapa('wektor', 'eterion-jasna', '2', True, 'mapa-teren')
-    mapa('wektor', 'eterion-jasna', '0', False, 'mapa-wektor')
+    mapa('wektor', 'jasna', '2', True, 'mapa-teren')
+    mapa('wektor', 'jasna', '0', False, 'mapa-wektor')
     detale(st, 3)
     st.zrzut('mapa-tereny', '#map')
     st.klik('#scale-d')  # wraca do zwykłych
@@ -719,7 +719,7 @@ def github(st):
             ('wojskowy', 'wojskowy', 'wektor', 'wojskowa', '0', False, 3, 'frames'),
             ('depesze', 'stalowy', 'wektor', 'stalowa', '0', False, 0, 'chats'),
             ('pogoda', 'ciemny', 'wektor', 'ciemna', '0', True, 0, 'weather'),
-            ('teren', 'eterion-jasny', 'wektor', 'eterion-jasna', '2', False, 0, 'telemetry'),
+            ('teren', 'jasny', 'wektor', 'jasna', '2', False, 0, 'telemetry'),
             ('dostep', 'jasny', 'online', 'jasna', '0', False, 0, 'settings')):
         wyglad(st, motyw, mapa, ton, cien, temp)
         siatka(st, poziom)

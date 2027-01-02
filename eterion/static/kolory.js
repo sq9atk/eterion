@@ -8,14 +8,12 @@ window.Kolory = (function () {
       ciemna: [['invert', 1], ['hue', 180], ['brightness', 0.95], ['contrast', 0.9], ['saturate', 0.75]],
       wojskowa: [['saturate', 0], ['invert', 0.92], ['sepia', 1], ['hue', 40], ['brightness', 0.7]],
       morska: [['saturate', 0], ['invert', 0.92], ['sepia', 1], ['hue', 165], ['saturate', 2.2], ['brightness', 0.6]],
-      stalowa: [['saturate', 0.25], ['sepia', 0.18], ['hue', 170], ['brightness', 0.8]],
-      'eterion-jasna': [['saturate', 1.2], ['brightness', 0.95]]
+      stalowa: [['saturate', 0.25], ['sepia', 0.18], ['hue', 170], ['brightness', 0.8]]
     },
     plik: {
       wojskowa: [['saturate', 0], ['sepia', 1], ['hue', 40], ['brightness', 0.85]],
       morska: [['saturate', 0], ['sepia', 1], ['hue', 165], ['saturate', 2.4], ['brightness', 1.1]],
-      stalowa: [['saturate', 0.25], ['sepia', 0.18], ['hue', 170], ['brightness', 0.8]],
-      'eterion-jasna': [['saturate', 1.2], ['brightness', 0.95]]
+      stalowa: [['saturate', 0.25], ['sepia', 0.18], ['hue', 170], ['brightness', 0.8]]
     }
   };
   function scale(k, add) { return [k, 0, 0, 0, k, 0, 0, 0, k, add]; }

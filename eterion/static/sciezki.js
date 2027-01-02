@@ -155,7 +155,7 @@ window.Sciezki = function (app) {
   function pathPicker(after, input, peerOf, beacon) {
     var button = el('button', 'paths');
     button.innerHTML = '<svg class="ico" aria-hidden="true"><use xlink:href="#i-sciezki"/></svg>';
-    button.title = Jezyk.t('Dostępne ścieżki');
+    button.title = Jezyk.t('Wybór ścieżki APRS');
     button.setAttribute('aria-label', button.title);
     var wanted = { input: input, peerOf: peerOf, beacon: beacon, button: button };
     button.type = 'button';

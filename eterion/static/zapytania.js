@@ -81,8 +81,8 @@ window.Zapytania = function (app) {
         q.codes[code] = Date.now() / 1000;
         $('query-status').textContent = Jezyk.t('Wysłano') + ' ' + r.info.replace(/^:.{9}:/, '');
         drawAnswers();
-        $('query-title').scrollIntoView();  // odpowiedzi są nad przyciskami
-      }, function (e) { $('query-status').textContent = e.message; $('query-title').scrollIntoView(); })
+        toTop();  // odpowiedzi są nad przyciskami
+      }, function (e) { $('query-status').textContent = e.message; toTop(); })
       .then(function () { sending = false; redraw(); });
   }
 
@@ -117,9 +117,10 @@ window.Zapytania = function (app) {
     drawAnswers();
     redraw();
     $('query-close').focus();
-    $('query-dialog').firstElementChild.scrollTop = 0;  // przycisk jest na dole, a czyta się od góry
+    toTop();  // przycisk jest na dole, a czyta się od góry
   }
 
+  function toTop() { $('query-dialog').querySelector('.wnetrze').scrollTop = 0; }
   function close() { $('query-dialog').hidden = true; }
   $('query-close').onclick = close;
   Pomoc.onEscape(4, function () { return !$('query-dialog').hidden; }, close);

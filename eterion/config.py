@@ -40,11 +40,12 @@ DEFAULTS = {
     'blocked': [],  # znaki, których program nie pokazuje; zmienia je tylko zakładka Blokady
 }
 # wyglądy usunięte w wersji 0.57 i to, co dostaje w zamian ten, kto ich używał
+# („Eterion” usunięty po 1.9.1)
 # (tak samo „Pustynna burza” i „Moro” z 0.81-0.84 oraz „LCD” do 0.99.3, „Instytut 1975” i zielony oscyloskop do 0.99.5, „Karyna” z próbnej 0.99.9)
-REPLACED = {'theme': {'sredni': 'ciemny', 'gg': 'jasny', 'moro': 'wojskowy', 'las': 'wojskowy', 'lcd': 'jasny', 'lab': 'ciemny', 'karyna': 'stalowy', 'kremowy': 'stalowy', 'eterion': 'eterion-jasny', 'eterion-ciemny': 'eterion-jasny', 'posredni': 'ciemny'}, 'map_tone': {'srednia': 'ciemna', 'gg': 'jasna', 'lcd': 'jasna', 'abc': 'jasna', 'oscyloskop': 'ciemna', 'karyna': 'stalowa', 'kremowa': 'stalowa', 'eterion': 'eterion-jasna', 'eterion-ciemna': 'eterion-jasna', 'posrednia': 'ciemna'}}
+REPLACED = {'theme': {'sredni': 'ciemny', 'gg': 'jasny', 'moro': 'wojskowy', 'las': 'wojskowy', 'lcd': 'jasny', 'lab': 'ciemny', 'karyna': 'stalowy', 'kremowy': 'stalowy', 'eterion': 'jasny', 'eterion-ciemny': 'jasny', 'eterion-jasny': 'jasny', 'posredni': 'ciemny'}, 'map_tone': {'srednia': 'ciemna', 'gg': 'jasna', 'lcd': 'jasna', 'abc': 'jasna', 'oscyloskop': 'ciemna', 'karyna': 'stalowa', 'kremowa': 'stalowa', 'eterion': 'jasna', 'eterion-ciemna': 'jasna', 'eterion-jasna': 'jasna', 'posrednia': 'ciemna'}}
 MAPS = ('offline', 'online', 'prosta', 'wektor')
-TONES = ('jasna', 'stalowa', 'ciemna', 'morska', 'wojskowa', 'eterion-jasna')
-THEMES = ('jasny', 'stalowy', 'ciemny', 'morski', 'wojskowy', 'aprsdroid', 'aprsdroid-jasny', 'eterion-jasny')
+TONES = ('jasna', 'stalowa', 'ciemna', 'morska', 'wojskowa')
+THEMES = ('jasny', 'stalowy', 'ciemny', 'morski', 'wojskowy', 'aprsdroid', 'aprsdroid-jasny')
 LANGS = ('pl', 'en')
 # do 0.88 puste „Kolory mapy” (dziś „Kolorystyka”) znaczyły „jak wygląd”: tak wyglądała wtedy mapa przy każdym motywie
 OLD_TONES = {'ciemny': 'ciemna', 'wojskowy': 'wojskowa'}

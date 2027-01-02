@@ -458,9 +458,18 @@
       box.style.right = Math.max(-side, Math.min(innerWidth - r.width + side, to.right)) + 'px';
       box.style.top = Math.max(0, Math.min(innerHeight - r.height + below, to.top)) + 'px';
     }
-    if (close) box.appendChild(Pomoc.shutButton(function () { close.click(); }));  // robi to samo, co przycisk zamykający okienko
+    var belka = bar;
+    if (!belka) {  // tytuł z przyciskami w belce nad przewijaną częścią, żeby przewijanie go nie ruszało
+      var inside = el('div', 'wnetrze');
+      belka = el('div', 'belka');
+      belka.appendChild(title);
+      while (box.firstChild) inside.appendChild(box.firstChild);
+      box.appendChild(belka);
+      box.appendChild(inside);
+    }
+    if (close) belka.appendChild(Pomoc.shutButton(function () { close.click(); }));  // robi to samo, co przycisk zamykający okienko
     var arrows = el('span', 'rog');  // czterostrzałka w rogu; nagłówek działa tak samo
-    if (bar) bar.insertBefore(arrows, bar.lastChild); else box.appendChild(arrows);
+    if (bar) bar.insertBefore(arrows, bar.lastChild); else belka.appendChild(arrows);
     arrows.innerHTML = '<svg class="ico" aria-hidden="true"><use xlink:href="#i-przesun"/></svg>';
     [title, arrows].forEach(function (handle) {
       handle.classList.add('grip');
@@ -575,6 +584,7 @@
   }
   function openTab(name) {
     var from = tab;
+    if (name === 'console' && monitorTab().hidden) name = 'stations';
     if (from === 'settings' && name !== 'settings') {
       settingsTop = scroller('settings').scrollTop;
       leftSettings();
@@ -1342,6 +1352,14 @@
     });
     return out;
   }
+  // „Monitor” pokazuje dziennik Direwolfa tego komputera: bez programu, z wyłączonym radiem albo z Direwolfem gdzie indziej nie ma czego
+  var direwolfHere = false;
+  function monitorTab() { return document.querySelector('nav [data-tab=console]'); }
+  function drawMonitorTab() {
+    var radio = config.direwolf;
+    monitorTab().hidden = !(direwolfHere && radio.enabled && ['127.0.0.1', 'localhost', '::1'].indexOf(radio.host) >= 0);
+    if (tab === 'console' && monitorTab().hidden) openTab('stations');
+  }
   function useConfig(c) {
     var old = config;
     pointed = null;
@@ -1349,6 +1367,7 @@
     config = c;
     if (window.Jezyk && Jezyk.set(c.lang || 'en')) { location.reload(); return; }
     drawBlocked();
+    drawMonitorTab();
     beacony.draw();
     $('igate-beacon').hidden = !c.beacons.some(function (b) { return b.igate; });
     $('own').textContent = c.call || 'Eterion APRS';
@@ -2299,6 +2318,7 @@
         bulletins = state.bulletins;
         var first = !config, firstVisit = !localStorage.getItem('widok');
         config = state.config;
+        direwolfHere = state.direwolf_here;
         beacony.heard(state.gps);
         setMapState(state.map);
         useConfig(config);

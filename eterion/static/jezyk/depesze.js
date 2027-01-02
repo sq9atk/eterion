@@ -143,6 +143,7 @@ Jezyk.add({
   "Powtórzył Twoją ramkę {0}": "Repeated your frame {0}",
   "ostatnio {0}": "last {0}",
   "Dostępne ścieżki": "Available paths",
+  "Wybór ścieżki APRS": "APRS path selection",
   "Podstawowe": "Basic",
   "Sprawdzona droga do {0}": "Verified route to {0}",
   "Przez digi, które Cię słyszą": "Via digipeaters that hear you",

@@ -212,6 +212,26 @@ window.Pomoc = (function () {
       if (!on) paths.close();
     };
   }
+  // Róg pola tekstowego zmienia tylko wysokość, więc kursor to dwustrzałka pionowa; granice trzyma CSS (min i max-height)
+  var CORNER = 18, pulled = null;
+  function corner(e) {
+    var t = e.target;
+    if (t.tagName !== 'TEXTAREA') return null;
+    var r = t.getBoundingClientRect();
+    return r.right - e.clientX < CORNER && r.bottom - e.clientY < CORNER ? t : null;
+  }
+  document.addEventListener('mousedown', function (e) {
+    var t = corner(e);
+    if (!t || e.button) return;
+    pulled = { box: t, y: e.clientY, height: t.offsetHeight };
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', function (e) {
+    if (pulled) pulled.box.style.height = pulled.height + e.clientY - pulled.y + 'px';
+    else if (e.target.tagName === 'TEXTAREA') e.target.style.cursor = corner(e) ? 'ns-resize' : '';
+  });
+  document.addEventListener('mouseup', function () { pulled = null; });
+
   return { options: options, phone: phone, hairline: hairline, crisp: crisp, later: later, task: task, store: store, kept: kept, commit: commit, waits: waits, ETERION: 'Eterion APRS', $: $, el: el, CROSS: CROSS, shutButton: shutButton, frameCode: frameCode, spin: spin, api: api, symbol: symbol, kmText: kmText, choice: choice,
     redBolt: redBolt, twice: twice, cross: cross, failed: failed, paint: paint, onEscape: onEscape, onOutside: onOutside, steps: steps };
 }());

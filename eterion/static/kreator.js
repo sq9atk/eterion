@@ -106,17 +106,11 @@ window.Kreator = function (app) {
   }
   function centre() { if (small && place()) small.map.setView(place(), small.map.getZoom()); }
 
-  var icons = Ikony.picker($('compose-symbol-list'), $('compose-symbol-now'), function (code) {
+  var icons = Ikony.inDialog($('compose-symbols'), $('compose-symbol-now'), function (code) {
     fields.symbol.value = code;
     point();
     later();
   });
-  $('compose-symbols').onclick = function () {
-    var list = $('compose-symbol-list');
-    icons.build();
-    list.hidden = !list.hidden;
-    this.setAttribute('aria-expanded', !list.hidden);
-  };
 
   // --- formularz i podgląd ---
 

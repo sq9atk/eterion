@@ -300,7 +300,6 @@ window.JEZYK_EN = {
   "Pokazuj zapamiętane ramki przy starcie": "Show remembered frames at startup",
   "Interwał": "Interval",
   "Opis": "Description",
-  "Ikona": "Icon",
   "Wybór ikony APRS": "Choose APRS icon",
   "Radio (Direwolf)": "Radio (Direwolf)",
   "Używaj radia (włącza pracę w eterze)": "Use radio (enables on-air operation)",

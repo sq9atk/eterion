@@ -834,16 +834,17 @@ window.Mapa = function (app) {
       logo.alt = Pomoc.ETERION;
     }
     box.appendChild(call);
-    var d = distance(s), lines = [heardText(s)];
-    if (d) lines.push(Jezyk.t('{0} od Ciebie, azymut {1}°').replace('{0}', kmText(d.km)).replace('{1}', d.bearing));
-    var motion = motionText(s);
-    if (motion || s.altitude) lines.push([motion, s.altitude ? Jezyk.t('{0} m n.p.m.').replace('{0}', s.altitude) : ''].filter(Boolean).join(', '));
-    if (s.weather) lines.push(weatherText(s.weather));
-    if (s.comment) lines.push(s.comment);
-    if (s.status) lines.push(s.status);
-    if (s.app && !eterion) lines.push(Jezyk.t('Program') + ': ' + s.app);
-    if (s.ts) lines.push(Jezyk.t('Ostatnia ramka') + ': ' + new Date(s.ts * 1000).toLocaleString('pl-PL'));
-    lines.forEach(function (t) { box.appendChild(el('div', '', t)); });
+    // każdy rodzaj wiadomości ma swój kolor (style.css, „.tip-…”), żeby dało się je złapać wzrokiem
+    var d = distance(s);
+    function line(kind, text) { if (text) box.appendChild(el('div', 'tip-' + kind, text)); }
+    line('meta', heardText(s));
+    if (d) line('where', Jezyk.t('{0} od Ciebie, azymut {1}°').replace('{0}', kmText(d.km)).replace('{1}', d.bearing));
+    line('move', [motionText(s), s.altitude ? Jezyk.t('{0} m n.p.m.').replace('{0}', s.altitude) : ''].filter(Boolean).join(', '));
+    if (s.weather) line('weather', weatherText(s.weather));
+    line('comment', s.comment);
+    line('status', s.status);
+    if (s.app && !eterion) line('meta', Jezyk.t('Program') + ': ' + s.app);
+    if (s.ts) line('meta', Jezyk.t('Ostatnia ramka') + ': ' + new Date(s.ts * 1000).toLocaleString('pl-PL'));
     if (s.path) box.appendChild(el('code', 'raw', s.path));
     if (takesMessages(s)) {
       var write = box.appendChild(el('button', 'main write-tip', Jezyk.t('Wyślij depeszę')));

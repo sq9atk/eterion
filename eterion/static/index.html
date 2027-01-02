@@ -209,28 +209,28 @@
     <div class="pair pod-opcjami"><label class="minutes">Interwał [min] <input name="minutes" inputmode="numeric" autocomplete="off"></label><label>Ścieżka <input name="path" autocomplete="off" spellcheck="false"></label></div>
     <div class="ways pod-opcjami"><label class="droga-radio check"><input type="checkbox" name="radio"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg> eter</label><label class="droga-aprsis check"><input type="checkbox" name="net"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg> net</label></div>
     <label id="beacon-passcode" title="Potrzebny, gdy beacon ma inny znak niż Twoja stacja i idzie przez internet. Każdy znak ma własny passcode">Passcode APRS-IS tego znaku <input name="passcode" inputmode="numeric" autocomplete="off"></label>
+    <label class="check"><input type="checkbox" name="enabled"> Włączony</label>
+    <label class="check" title="Ten beacon nadaje przycisk na górnej belce"><input type="checkbox" name="default"> Domyślny</label>
+    <label class="check pod-opcjami" id="beacon-messages" title="Depesze wysłane na znak tego beacona pojawią się w Twoich rozmowach, a program potwierdzi je i odpowie z tego znaku, także gdy beacon jest wyłączony"><input type="checkbox" name="messages"> Odbieraj depesze</label>
+    <label class="check pod-opcjami" id="beacon-answer" title="Program sam odpowie na zapytania APRS do tego znaku. Działa, gdy beacon jest włączony"><input type="checkbox" name="answer"> Odpowiadaj na zapytania</label>
     </div>
     <div>
     <input type="hidden" name="symbol">
-    <div>
+    <div class="z-mapa">
     <div id="beacon-map"></div>
     <label class="check" title="Beacon jedzie razem z tym urządzeniem i rysuje ślad na mapie. W ruchu nadaje częściej, zwłaszcza po skręcie, a na postoju w zwykłym odstępie. Strona musi być otwarta na ekranie"><input type="checkbox" name="gps"> Czytaj lokalizację z tej przeglądarki</label>
     <p id="beacon-gps-note" class="caption" role="status"></p>
     </div>
     </div>
     </div>
-    <label class="check"><input type="checkbox" name="enabled"> Włączony</label>
-    <label class="check" title="Ten beacon nadaje przycisk na górnej belce"><input type="checkbox" name="default"> Domyślny</label>
-    <label class="check pod-opcjami" id="beacon-messages" title="Depesze wysłane na znak tego beacona pojawią się w Twoich rozmowach, a program potwierdzi je i odpowie z tego znaku, także gdy beacon jest wyłączony"><input type="checkbox" name="messages"> Odbieraj depesze</label>
-    <label class="check pod-opcjami" id="beacon-answer" title="Program sam odpowie na zapytania APRS do tego znaku. Działa, gdy beacon jest włączony"><input type="checkbox" name="answer"> Odpowiadaj na zapytania</label>
     <p class="caption bad" role="status"></p>
     <div class="row"><button type="button" id="beacon-more" aria-expanded="false">Opcje</button><button class="main">Zapisz</button><button type="button" id="beacon-close">Anuluj</button><button type="button" id="beacon-delete">Usuń</button></div>
   </form>
 </div>
 <div id="symbols-dialog" class="veil" hidden>
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="symbols-title">
-    <h2 id="symbols-title">Ikona</h2>
-    <div id="beacon-symbol-list" class="symbols"></div>
+    <h2 id="symbols-title">Wybór ikony APRS</h2>
+    <div id="symbols-lists"></div>
     <div class="row"><button type="button" id="symbols-close">Zamknij</button></div>
   </div>
 </div>
@@ -292,7 +292,7 @@
       <button role="tab" data-tab="weather" title="Raporty pogodowe"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-weather"/></svg>Meteo</button>
       <button role="tab" data-tab="telemetry" title="Telemetria: odczyty z czujników stacji"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-telemetry"/></svg>Telemetria</button>
       <button role="tab" data-tab="frames" title="Odebrane i nadane ramki"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-frames"/></svg>Ramki</button>
-      <button role="tab" data-tab="compose" title="Kreator własnych ramek APRS"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-compose"/></svg>Kreator</button>
+      <button role="tab" data-tab="compose" title="Kreator własnych ramek APRS"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-compose"/></svg>Kreator ramek</button>
       <button role="tab" data-tab="console" title="Dziennik Direwolfa na żywo"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-console"/></svg>Monitor</button>
 
       <button role="tab" data-tab="settings" title="Ustawienia programu"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-settings"/></svg>Ustawienia</button>
@@ -387,9 +387,8 @@
         <div class="pair rowno">
           <label>Typ ramki <select name="kind"></select></label>
           <label>Nadaj jako <select name="src"></select></label>
-          <button type="button" id="compose-symbols" data-for="position object item" aria-expanded="false" aria-controls="compose-symbol-list" title="Wybór ikony APRS" aria-label="Wybór ikony APRS"><span id="compose-symbol-now"></span></button>
+          <button type="button" id="compose-symbols" data-for="position object item" aria-haspopup="dialog" title="Wybór ikony APRS" aria-label="Wybór ikony APRS"><span id="compose-symbol-now"></span></button>
         </div>
-        <div data-for="position object item"><div id="compose-symbol-list" class="symbols" hidden></div></div>
         <p class="hint" id="compose-about"></p>
         <label data-for="query">Zapytanie <select name="code"></select></label>
         <label id="compose-to">Adresat <input name="to" maxlength="9" autocomplete="off" spellcheck="false" placeholder="SP3ABC-7"></label>
@@ -513,7 +512,7 @@
         <summary>Wygląd i język</summary>
         <output class="zapis"></output>
         <div class="pair">
-          <label>Motyw <select name="theme"><option value="jasny">Jasny</option><option value="stalowy">Stalowy</option><option value="ciemny">Ciemny</option><option value="morski" selected>Morski</option><option value="wojskowy">Wojskowy</option><option value="aprsdroid">APRSdroid</option><option value="aprsdroid-jasny">APRSdroid jasny</option><option value="eterion-jasny">Eterion</option></select></label>
+          <label>Motyw <select name="theme"><option value="jasny">Jasny</option><option value="stalowy">Stalowy</option><option value="ciemny">Ciemny</option><option value="morski" selected>Morski</option><option value="wojskowy">Wojskowy</option><option value="aprsdroid">APRSdroid</option><option value="aprsdroid-jasny">APRSdroid jasny</option></select></label>
           <label>Język <select name="lang"><option value="pl">Polski PL</option><option value="en">English EN</option></select></label>
         </div>
         <label class="check"><input type="checkbox" id="przypnij"> Przypnij filtry na listach</label>
@@ -531,7 +530,7 @@
         <summary>Mapa - wygląd</summary>
         <output class="zapis"></output>
         <div class="pair">
-          <label>Motyw <select name="map_tone"><option value="jasna">jasna</option><option value="stalowa">stalowa</option><option value="ciemna" selected>ciemna</option><option value="morska">morska</option><option value="wojskowa">wojskowa</option><option value="eterion-jasna">Eterion</option></select></label>
+          <label>Motyw <select name="map_tone"><option value="jasna">jasna</option><option value="stalowa">stalowa</option><option value="ciemna" selected>ciemna</option><option value="morska">morska</option><option value="wojskowa">wojskowa</option></select></label>
           <label>Mapa <select name="map"><option value="wektor" selected>Wektorowa, wbudowana</option><option value="prosta">Prosta, wbudowana</option><option value="offline">Dokładna, z pliku</option><option value="online">OpenStreetMap (z internetu)</option></select></label>
         </div>
         <button type="button" class="main" id="map-open" aria-expanded="false" aria-controls="map-window">Ustawienia dodatkowe</button>

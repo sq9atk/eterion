@@ -9,8 +9,7 @@ var wektorSilnik = (function () {
     ciemna: { water: '#16405a', border: '#9b7fb0', text: '#dbe5e7', road: ['#b5643a', '#a87a34', '#968a3e', '#6d7478', '#535a5f'] },
     wojskowa: { water: '#0c2320', border: '#6e6b5a', text: '#a8a07a', road: ['#484838', '#3f3f31', '#424028', '#3d3b25', '#2d2d1c'] },
     morska: { water: '#124a61', border: '#2f8a79', text: '#a9bfca', road: ['#5c5438', '#4e4c3b', '#3d504a', '#33526a', '#254259'] },
-    stalowa: { water: '#6f9cc0', border: '#7a4f8f', text: '#16202a', road: ['#a9705c', '#b08a62', '#bca870', '#d3d7da', '#c0c5ca'] },
-    'eterion-jasna': { water: '#7fb4e4', border: '#2f6fc4', text: '#1a2d52', road: ['#d9b200', '#c9a400', '#2f63b8', '#8fa6cf', '#b9c9e4'] }
+    stalowa: { water: '#6f9cc0', border: '#7a4f8f', text: '#16202a', road: ['#a9705c', '#b08a62', '#bca870', '#d3d7da', '#c0c5ca'] }
   };
   Object.keys(COLORS).forEach(function (tone) { Object.assign(COLORS[tone], window.Wyglad.tones[tone]); });  // ląd i „dark”
 

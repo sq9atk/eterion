@@ -3,7 +3,7 @@ Jezyk.add({
   "Wysłano tylko przez net: radio nie odpowiada": "Sent over net only: the radio does not respond",
   "Tę ramkę można znów nadać za {0} s": "This frame can be sent again in {0} s",
   "To zapytanie można powtórzyć za {0} s": "This query can be repeated in {0} s",
-  "Kreator": "Composer",
+  "Kreator ramek": "Frame composer",
   "Wysłane ramki": "Sent frames",
   "Kreator własnych ramek APRS": "Compose your own APRS frames",
   "Typ ramki": "Frame type",

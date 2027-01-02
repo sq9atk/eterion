@@ -258,7 +258,8 @@ class Engine(object):
 
     def _igate_beacons(self, raw):
         """Lista beaconów po włączeniu albo wyłączeniu iGate. Jego beacon włącza się razem z nim; gdy go nie ma,
-        powstaje: główny znak z wolnym SSID (najpierw -10), pozycja stacji przesunięta o ok. 40 m."""
+        powstaje: główny znak z wolnym SSID (najpierw -10), ok. 40 m od głównego beacona (domyślnego albo ze znakiem
+        stacji), a bez niego od pozycji stacji."""
         on, items = bool(raw['igate']), [dict(b) for b in raw['beacons']]
         mine = [b for b in items if b.get('igate')]
         if mine:
@@ -269,8 +270,10 @@ class Engine(object):
                 raise cfg.ConfigError('Najpierw wpisz znak i wskaż pozycję stacji')
             taken = set(str(b['call']).upper() for b in items) | {call}
             names = ['{}-{}'.format(cfg.base(call), n) for n in [10] + list(range(1, 16))]
+            main = next((b for b in items if b.get('default')), None) or next(
+                (b for b in items if str(b['call']).upper() == call), raw)
             items.append({'call': next(n for n in names if n not in taken), 'symbol': 'R&', 'comment': 'iGate Eterion',
-                          'lat': float(raw['lat']) + 0.00036, 'lon': float(raw['lon']), 'path': raw.get('path', ''),
+                          'lat': float(main['lat']) + 0.00036, 'lon': float(main['lon']), 'path': raw.get('path', ''),
                           'radio': True, 'net': True, 'enabled': True, 'answer': True, 'igate': True})
         return items
 

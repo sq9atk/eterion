@@ -104,5 +104,23 @@ var Ikony = (function () {
     };
   }
 
-  return { picker: picker };
+  // Wybór jest wszędzie w tym samym osobnym okienku; każde miejsce ma w nim swoją listę z własnym zaznaczeniem i nakładką.
+  // button: otwiera okienko; now i picked jak w picker
+  function inDialog(button, now, picked) {
+    var $ = Pomoc.$, veil = $('symbols-dialog'), list = $('symbols-lists').appendChild(el('div', 'symbols'));
+    var icons = picker(list, now, picked);
+    list.hidden = true;
+    function close() { veil.hidden = list.hidden = true; }
+    button.onclick = function () {
+      icons.build();
+      veil.hidden = list.hidden = false;
+    };
+    // wybrana ikona zamyka okienko; wpisywanie nakładki go nie zamyka
+    list.addEventListener('click', function (e) { if (e.target.closest('button')) close(); });
+    $('symbols-close').addEventListener('click', close);
+    Pomoc.onEscape(5, function () { return !list.hidden; }, close);
+    return icons;
+  }
+
+  return { inDialog: inDialog };
 })();

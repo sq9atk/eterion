@@ -88,7 +88,9 @@ header .rog + .rog, header .rog + #window-buttons { margin-left: 0; }  /* na bel
 .dialog.sized #packets, .dialog.sized #query-answers { flex: 1 1 auto; max-height: none; }
 .dialog.sized .cols { flex: 1 0 auto; }
 .dialog.sized .cols > div:last-child { display: flex; flex-direction: column; }
-.dialog.sized #beacon-map { flex: 1 0 247px; }
+/* mapka beacona rośnie i maleje razem z okienkiem: nie narzuca mu swojej wysokości, więc można je ściągnąć do wysokości pól obok */
+.dialog.sized .z-mapa { display: flex; flex: 1 0 auto; flex-direction: column; }
+.dialog.sized #beacon-map { flex: 1 1 0; min-height: 100px; }
 .dialog.sized #paths-map { flex: 1 0 190px; }
 .dialog h2 { margin: -1px 0 calc(10px * var(--s)); padding: 0 calc(68px * var(--u)) 1px 0; font-size: calc(18px * var(--t)); }
 .dialog .grip { cursor: move; touch-action: none; }
@@ -96,10 +98,20 @@ header .rog + .rog, header .rog + #window-buttons { margin-left: 0; }  /* na bel
 [data-corner=ne], [data-corner=ne] * { cursor: ne-resize !important; }
 [data-corner=sw], [data-corner=sw] * { cursor: sw-resize !important; }
 [data-corner=se], [data-corner=se] * { cursor: se-resize !important; }
-.dialog > .rog { position: absolute; top: calc(10px * var(--u)); right: calc(10px * var(--u)); }
-.dialog > .zamyka + .rog { right: calc(38px * var(--u)); }
+/* belka stoi nad przewijaną częścią okienka; obie sięgają jego krawędzi, więc pasek przewijania biegnie przy samym brzegu */
+.dialog > .belka { position: relative; margin: calc(-16px * var(--s)) calc(-20px * var(--s)) 0; padding: calc(16px * var(--s)) calc(20px * var(--s)) 0; }
+.dialog > .wnetrze { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; overflow-y: auto; margin: 0 calc(-20px * var(--s)) calc(-20px * var(--s)); padding: 0 calc(20px * var(--s)) calc(20px * var(--s)); }
+.wnetrze > * { flex: none; }
+/* w okienkach szeroki suwak bez marginesów i strzałek, w kolorach motywu; Firefox umie tylko same kolory */
+.dialog::-webkit-scrollbar, .dialog ::-webkit-scrollbar { width: calc(18px * var(--u)); height: calc(18px * var(--u)); }
+.dialog::-webkit-scrollbar-track, .dialog ::-webkit-scrollbar-track { background: #80808026; }
+.dialog::-webkit-scrollbar-thumb, .dialog ::-webkit-scrollbar-thumb { min-height: 56px; border: 2px solid transparent; border-radius: 9px; background: var(--dim); background-clip: padding-box; }
+.dialog::-webkit-scrollbar-thumb:hover, .dialog ::-webkit-scrollbar-thumb:hover { background: var(--ink); background-clip: padding-box; }
+@supports (-moz-appearance: none) { .dialog, .dialog * { scrollbar-color: var(--dim) transparent; } }
+.belka > .rog { position: absolute; top: calc(10px * var(--u)); right: calc(10px * var(--u)); }
+.belka > .zamyka + .rog { right: calc(38px * var(--u)); }
 .bookmarks .head { margin-right: calc(-6px * var(--u)); }
-:root .leaflet-tooltip .rog { float: right; margin: calc(-4px * var(--s)) calc(-7px * var(--s)) 0 calc(6px * var(--s)); pointer-events: auto; cursor: pointer; }
+:root .leaflet-tooltip .rog { position: absolute; top: calc(5px * var(--s)); right: calc(5px * var(--s)); margin: 0; pointer-events: auto; cursor: pointer; }
 .dialog label { display: block; margin-bottom: calc(8px * var(--s)); color: var(--dim); }
 .dialog input:not([type=radio]):not([type=checkbox]), .dialog textarea:not([readonly]) { display: block; width: 100%; margin-top: 2px; padding: calc(6px * var(--s)) calc(8px * var(--s)); border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink); }
 .dialog .caption { margin: calc(4px * var(--s)) 0 0; color: var(--dim); }
@@ -107,8 +119,10 @@ header .rog + .rog, header .rog + #window-buttons { margin-left: 0; }  /* na bel
 .dialog select { display: block; width: 100%; margin-top: 2px; }
 .dialog input[type=range] { padding: 0; border: 0; }
 /* rozciąga się w pionie za róg, od 2 wierszy do potrójnej wysokości */
-.dialog textarea:not([readonly]) { resize: vertical; font: inherit; line-height: 1.3em; min-height: calc(2.6em + 12px * var(--s) + 2px); max-height: calc((2.6em + 12px * var(--s) + 2px) * 3); }
+.dialog textarea:not([readonly]) { font: inherit; line-height: 1.3em; min-height: calc(2.6em + 12px * var(--s) + 2px); max-height: calc((2.6em + 12px * var(--s) + 2px) * 3); }
 .dialog .clearable { position: relative; display: block; }
+/* uchwyt w rogu pola: własny, bo natywnemu silnik nie pozwala zmienić kursora; przeciąganie w pomoc.js */
+textarea { resize: none; background-image: linear-gradient(135deg, transparent 50%, #8888 50%, #8888 60%, transparent 60%, transparent 72%, #8888 72%, #8888 82%, transparent 82%) !important; background-position: right 1px bottom 1px !important; background-size: 12px 12px !important; background-repeat: no-repeat !important; }
 .dialog .clearable textarea { padding-right: calc(28px * var(--u, 1)); }
 .dialog .clearable button { position: absolute; top: 3px; right: 1px; width: calc(26px * var(--u, 1)); padding: 2px 0; border: 0; background: none; color: var(--dim); }
 .dialog .clearable button:hover { color: var(--ink); }
@@ -120,7 +134,7 @@ header .rog + .rog, header .rog + #window-buttons { margin-left: 0; }  /* na bel
 #send-picture { display: block; max-width: 100%; max-height: 160px; margin: 0 auto calc(10px * var(--s)); }
 #send-chats { max-height: 35vh; overflow-y: auto; margin-bottom: calc(10px * var(--s)); }
 #send-chats button { display: block; width: 100%; margin: 0 0 calc(4px * var(--s)); text-align: left; }
-#image-dialog h2, #image-dialog .dialog > .caption { margin-bottom: 0; }
+#image-dialog h2, #image-dialog .wnetrze > .caption { margin-bottom: 0; }
 .picks { display: flex; flex-wrap: wrap; margin: calc(6px * var(--s)) 0 calc(4px * var(--s)); }
 .picks button { width: calc(92px * var(--u)); height: calc(92px * var(--u)); margin: 0 calc(5px * var(--s)) calc(5px * var(--s)) 0; padding: 2px; font-size: calc(12px * var(--t)); line-height: 1.1; }
 .picks button[aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
@@ -435,7 +449,7 @@ option { background-color: var(--bg); color: var(--ink); }
 .pair > * + * { margin-left: calc(10px * var(--s)); }
 .pair label { flex: 1; min-width: 0; }
 .pair.rowno { align-items: flex-end; }  /* pola w jednej linii także wtedy, gdy jeden podpis się zawinie */
-.pair label.znak { flex: 0 0 calc(130px * var(--t)); }  /* przy zmianie szerokości okienka rośnie tylko SSID */
+.pair label.znak { flex: 0 0 calc(98px * var(--t)); }  /* przy zmianie szerokości okienka rośnie tylko SSID */
 #beacon-dialog .pair label.ssid { flex: 1; min-width: 0; }
 .pair label.slot { flex: 0 0 12.5%; min-width: calc(44px * var(--t)); }
 .pair label.ssid { flex: 0 0 calc(190px * var(--t)); }
@@ -534,10 +548,21 @@ option { background-color: var(--bg); color: var(--ink); }
 .leaflet-tooltip[data-side=up]::after { left: calc(var(--tail) - var(--half)); bottom: calc(100% - 1px); border-width: 0 var(--half) var(--len); border-bottom-color: var(--bg); }
 .leaflet-tooltip[data-side=left]::after { top: calc(var(--tail) - var(--half)); left: calc(-1 * var(--len) + 1px); border-width: var(--half) var(--len) var(--half) 0; border-right-color: var(--bg); }
 .leaflet-tooltip[data-side=right]::after { top: calc(var(--tail) - var(--half)); right: calc(-1 * var(--len) + 1px); border-width: var(--half) 0 var(--half) var(--len); border-left-color: var(--bg); }
+/* treść pod znakiem: to, co napisała stacja, pełnym kolorem tekstu; dane techniczne przygaszone, a miejsce, ruch i pogoda każde swoim */
+.leaflet-tooltip { --tip-where: #7cc4ff; --tip-move: #7fd88a; --tip-weather: #ffc266; --tip-status: #d3aef0; }
+.jasny .leaflet-tooltip { --tip-where: #0a62b0; --tip-move: #1f7334; --tip-weather: #9a5200; --tip-status: #7b3fa0; }
+.stalowy .leaflet-tooltip { --tip-where: #c4e4ff; --tip-move: #c6f2cb; --tip-weather: #ffe0ad; --tip-status: #ecd9ff; }
+.leaflet-tooltip .tip-meta { color: var(--dim); font-size: .9em; }
+.leaflet-tooltip .tip-where { color: var(--tip-where); }
+.leaflet-tooltip .tip-move { color: var(--tip-move); }
+.leaflet-tooltip .tip-weather { color: var(--tip-weather); }
+.leaflet-tooltip .tip-comment { color: var(--ink); font-weight: 600; }
+.leaflet-tooltip .tip-status { color: var(--tip-status); font-style: italic; }
 .leaflet-tooltip .raw { margin-top: calc(5px * var(--s)); }
-.leaflet-tooltip b { font-size: calc(15px * var(--t)); }
-.leaflet-tooltip .sym { display: inline-block; margin-right: .4em; vertical-align: middle; }
-.leaflet-tooltip .logo { width: 1.6em; height: 1.6em; margin-right: .4em; vertical-align: middle; }
+/* nagłówek: ikony i znak w jednej osi, pod nimi kreska na całą szerokość chmurki (krzyżyk stoi nad nią) */
+.leaflet-tooltip b { display: -webkit-flex; display: flex; align-items: center; margin-bottom: calc(5px * var(--s)); padding: 0 calc(26px * var(--u)) calc(5px * var(--s)) 0; border-bottom: 1px solid var(--line); font-size: calc(19px * var(--t)); line-height: 1.2; }
+.leaflet-tooltip b .sym { --u: calc(var(--du, 1) * 1.2); margin-right: .4em; }
+.leaflet-tooltip .logo { width: 1.5em; height: 1.5em; margin-right: .4em; }
 .leaflet-bar a { background: var(--bg); color: var(--ink); border-color: var(--line); }
 :root .leaflet-bar a:hover, :root .leaflet-bar a:focus { background: var(--soft); }  /* Leaflet ma tu swoje prawie białe tło */
 .leaflet-touch .leaflet-bar { border-color: var(--line); }
@@ -731,7 +756,6 @@ summary { cursor: pointer; }
 #compose-symbol-now { display: inline-block; vertical-align: middle; }
 /* wybór ikony w wierszu z listami: tej samej wysokości co one */
 #compose-symbols { flex: none; height: calc(1.5em + 12px * var(--s) + 32px * (var(--u, 1) - 1) + 2px); padding-top: 0; padding-bottom: 0; white-space: nowrap; }
-#compose-symbols[aria-expanded=true] { border-color: var(--accent); }
 .symbols { padding-top: calc(6px * var(--s)); }
 .symbols .icons { display: flex; flex-wrap: wrap; }
 .symbols .caption { margin: 0 0 calc(4px * var(--s)); }
@@ -1013,7 +1037,6 @@ input[type=checkbox], input[type=radio] { width: calc(18px * var(--u, 1)); heigh
 .kolor-wojskowa .leaflet-left, .kolor-wojskowa .gestosc-opis, .kolor-wojskowa .leaflet-control-attribution { --kreska: #ece3b0; --obwodka: #000; }
 .kolor-morska .leaflet-left, .kolor-morska .gestosc-opis, .kolor-morska .leaflet-control-attribution { --kreska: #e6f4fa; --obwodka: #071a29; }
 .kolor-stalowa .leaflet-left, .kolor-stalowa .gestosc-opis, .kolor-stalowa .leaflet-control-attribution { --kreska: #1b2126; --obwodka: #ebedf0; }
-.kolor-eterion-jasna .leaflet-left, .kolor-eterion-jasna .gestosc-opis, .kolor-eterion-jasna .leaflet-control-attribution { --kreska: #0b1c3a; --obwodka: #f4f7fc; }
 .skala, .gestosc-opis { font-size: calc(13px * var(--t)); line-height: 1.2; white-space: nowrap; color: var(--kreska); pointer-events: none;
   text-shadow: 1px 0 1px var(--obwodka), -1px 0 1px var(--obwodka), 0 1px 1px var(--obwodka), 0 -1px 1px var(--obwodka), 0 0 3px var(--obwodka); }
 .leaflet-bottom.leaflet-left .skala { font-size: calc(13px * var(--t)); float: left; clear: both; margin: 0 0 calc(20px * var(--t) - 6px) 2em; }
@@ -1097,9 +1120,9 @@ input[type=checkbox], input[type=radio] { width: calc(18px * var(--u, 1)); heigh
 .mini header #own { font-size: calc(14px * var(--t)); padding-left: 0; padding-right: 0; }
 /* okienka w telefonie: tytuł i przyciski nad kolorową linią. Przyciski są większe, pod palec, a ich środek wypada w połowie pierwszego wiersza tytułu (odstęp okienka + pół wiersza) */
 :root.mini .dialog { --rog: calc(34px * var(--u)); }
-:root.mini .dialog > .rog { top: calc(16px * var(--s) + 9px * var(--t) * (1.19 + .26 * var(--s)) - var(--rog) / 2); right: calc(20px * var(--s) + 4px); width: var(--rog); height: var(--rog); padding: calc(6px * var(--u)); }
-:root.mini .dialog > .zamyka + .rog { right: calc(20px * var(--s) + 4px + var(--rog)); }
-:root.mini .dialog > .rog .ico { width: var(--i3); height: var(--i3); }
+:root.mini .belka > .rog { top: calc(16px * var(--s) + 9px * var(--t) * (1.19 + .26 * var(--s)) - var(--rog) / 2); right: calc(20px * var(--s) + 4px); width: var(--rog); height: var(--rog); padding: calc(6px * var(--u)); }
+:root.mini .belka > .zamyka + .rog { right: calc(20px * var(--s) + 4px + var(--rog)); }
+:root.mini .belka > .rog .ico { width: var(--i3); height: var(--i3); }
 :root.mini .dialog h2 { margin-top: 0; padding-right: calc(2 * var(--rog) + 4px); padding-bottom: calc(10px * var(--s) + 4px); }
 
 /* wybór jednej z kilku rzeczy: pola radio zamiast list */
@@ -1180,9 +1203,6 @@ input[type=checkbox], input[type=radio] { width: calc(18px * var(--u, 1)); heigh
 :root.stalowy { --bg: #5c6670; --soft: #68737e; --line: #8c97a0; --ink: #ffffff; --dim: #e2e8ec; --bar: #292f36; --ramka: #30363d; --radio: #ffffff; --net: #cad1d8; --accent: #eceff2; --bad: #ffd0c8; }
 .stalowy #pasek { --p-bg: #292f36; --p-ink: #ffffff; --p-dim: #bfc6cd; --p-glow: #eceff2; --p-line: #ffffff1f; --p-radio: #ffffff; --p-aprsis: #c1c9d1; --p-nadane: #eceff2; }
 
-/* Eterion: granat, błękit i żółć z ikony programu */
-:root.eterion-jasny { --bg: #f4f7fc; --soft: #e3ebf7; --line: #b9c9e4; --ink: #0b1c3a; --dim: #4a5f85; --bar: #0b1c3a; --ramka: #0057d9; --radio: #0057d9; --net: #6b3fc4; --accent: #0057d9; --bad: #c0392b; }
-.eterion-jasny #pasek { --p-bg: #0b1c3a; --p-ink: #f2f5fb; --p-dim: #8fa6cf; --p-glow: #ffd500; --p-line: #ffffff1f; }
 .leaflet-tooltip .write-tip { display: block; margin-top: calc(7px * var(--s)); pointer-events: auto; cursor: pointer; }
 
 /* Części okna z własną wielkością: w środku nich --t, --u i --m znaczą co innego */
@@ -1217,13 +1237,11 @@ header { --u: var(--gu, 1); --t: calc(var(--gu, 1) * 1.1); --m: calc(var(--gu, 1
 #sort-stations button.main[aria-pressed="true"]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 3px; height: 2px; background: currentColor; }  /* wybrana kolejność: kreska w kolorze napisu, w środku guzika */
 #sort-stations #ask-air, #sort-stations #stations-clear { flex: 0 0 auto; white-space: nowrap; margin-top: 1px; margin-bottom: 1px; }
 
-/* apla pod znakiem (Ustawienia -> Mapa): wyglądy, które ją mają od początku, zmieniają tylko kolor w Morskim, Stalowym i Eterionie */
+/* apla pod znakiem (Ustawienia -> Mapa): wyglądy, które ją mają od początku, zmieniają tylko kolor w Morskim i Stalowym */
 .apla.morski .mark .call { background: #071a29ea; color: #e6f4fa; }
 .apla.morski .mark.net .call { background: #2b3170ea; }
 .apla.stalowy .mark .call { background: #292f36ea; color: #fff; }
 .apla.stalowy .mark.net .call { background: #545e68ea; }
-.apla.eterion-jasny .mark .call { background: #0057d9ea; color: #fff; }
-.apla.eterion-jasny .mark.net .call { background: #2b3170ea; }
 .apla.aprsdroid .mark .call, .apla.aprsdroid .mark.net .call { background: #c8ffc8e6; text-shadow: none; }
 .apla.aprsdroid .mark.net .call { background: #d6d6ffe6; }
 .apla.aprsdroid.mapa-ciemna .mark .call, .apla.aprsdroid.mapa-ciemna .mark.net .call { background: #000000d9; }
@@ -1244,7 +1262,6 @@ header { --u: var(--gu, 1); --t: calc(var(--gu, 1) * 1.1); --m: calc(var(--gu, 1
 :root.wojsko { --kreska: #bdb9a1; --btn: #222313; --btn-line: #5e5a32; --btn-hover: #2d2e19; --sel: #34361c; --go: #bdb9a1; --go-hover: #d0cdb8; --go-ink: #14180a; --bg2: #191a0e; --head: #bdb9a1; --head-line: #5e5a32; --panel: #181a0d; --call: #ddd6a8; --path: #a8a075; }
 :root.morski { --kreska: #4fe0c0; --btn: #1a425e; --btn-line: #3a6a86; --btn-hover: #235473; --sel: #0f4f68; --go: #145248; --go-hover: #1a665a; --go-ink: #e6f4fa; --bg2: #16384f; --head: #97bccd; --head-line: #2f5872; --mine: #0e5c58; --panel: #12334a; --call: #ffc857; --path: #86aec2; }
 :root.stalowy { --kreska: #eceff2; --btn: #6c7680; --btn-line: #99a3ad; --btn-hover: #78848e; --sel: #3b4752; --go: #292f36; --go-hover: #3a444d; --go-ink: #fff; --bg2: #515b64; --head: #f4f6f7; --head-line: #8c97a0; --mine: #444e59; --panel: #545e68; --call: #fff; --path: #e2e8ec; }
-:root.eterion-jasny { --kreska: #0057d9; --btn: #e3ebf7; --btn-line: #aabfe0; --btn-hover: #d4e0f4; --sel: #d6e4fb; --go: #0057d9; --go-hover: #1668e8; --go-ink: #fff; --bg2: #e3ebf7; --head: #0057d9; --head-line: #b9c9e4; --mine: #fff0ad; --panel: #f4f7fc; --call: #0b1c3a; --path: #4a5f85; }
 :root.ciemny { --kreska: #c9ced4; --btn: #25292d; --btn-line: #41464b; --btn-hover: #30353a; --sel: #353b42; --go: #4a5159; --go-hover: #5b636c; --go-ink: #fff; --bg2: #222528; --head: #c9ced4; --head-line: #41464b; --mine: #3a4047; --panel: #1d2023; --call: #e8e4dc; --path: #8d887f; }
 
 /* Płaski wygląd ze zrzutów z APRSdroida: kolory, tła i kreski z palety motywu; czcionek, marginesów i paddingów nie zmienia */
@@ -1300,7 +1317,6 @@ header { --u: var(--gu, 1); --t: calc(var(--gu, 1) * 1.1); --m: calc(var(--gu, 1
 .plaski .dialog { border: 0; background: var(--panel); }
 .plaski .dialog h2 { border-bottom: 2px solid var(--kreska); }
 .plaski #pasek { border-top-color: var(--kreska); background-image: none; }
-.eterion-jasny.plaski header { box-shadow: inset 0 -2px #ffd500; }  /* żółć z ikony na granatowej belce */
 
 /* Motyw APRSdroid ze zrzutów z telefonu (klasa droid): kolory i czcionki; rozmiary i rozkład jak w każdym motywie */
 :root.droid { --bg: #000; --soft: #282c33; --line: #333; --dim: #bbb; --bar: #000; --ramka: #444444; --radio: #40a440; --net: #8080a4; --bad: #ffb0b0;

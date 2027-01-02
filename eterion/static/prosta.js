@@ -13,8 +13,6 @@ var prostaLayer = (function () {
     road: ['#5c5438', '#4e4c3b', '#3d504a', '#33526a', '#254259'] };
   var STEEL = { land: '#9ea5ab', water: '#6f9cc0', country: '#7a4f8f', region: '#7d858d', text: '#16202a', halo: '#c9ced3',
     road: ['#a9705c', '#b08a62', '#bca870', '#d3d7da', '#c0c5ca'] };
-  var ETERION_LIGHT = { land: '#eef4fc', water: '#7fb4e4', country: '#2f6fc4', region: '#7f9fd0', text: '#1a2d52', halo: '#eef4fc',
-    road: ['#d9b200', '#c9a400', '#2f63b8', '#8fa6cf', '#b9c9e4'] };
 
   function get(url) {
     return fetch(url).then(function (r) {
@@ -197,7 +195,7 @@ var prostaLayer = (function () {
   // grid: rozmiar kafelka z mapa.js
   return function (tone, size, detail, grid) {
     return new Layer({
-      colors: { jasna: LIGHT, ciemna: DARK, wojskowa: ARMY, morska: SEA, stalowa: STEEL, 'eterion-jasna': ETERION_LIGHT }[tone], size: size || 1, detail: detail || 0, maxZoom: 18, keepBuffer: 3, updateWhenZooming: false, tileSize: grid.tile, pixels: grid.pixels,
+      colors: { jasna: LIGHT, ciemna: DARK, wojskowa: ARMY, morska: SEA, stalowa: STEEL }[tone], size: size || 1, detail: detail || 0, maxZoom: 18, keepBuffer: 3, updateWhenZooming: false, tileSize: grid.tile, pixels: grid.pixels,
       attribution: '© <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://overturemaps.org">Overture Maps</a>'
     });
   };

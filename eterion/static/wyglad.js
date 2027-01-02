@@ -4,13 +4,13 @@
 // Klasy motywu zależą tylko od motywu, a „mapa-…” i „kolor-…” tylko od kolorów mapy.
 window.Wyglad = (function () {
   var root = document.documentElement;
-  var THEMES = { jasny: 'jasny plaski', ciemny: 'aprsdroid ciemny plaski', aprsdroid: 'aprsdroid droid plaski', 'aprsdroid-jasny': 'jasny droid-jasny plaski', wojskowy: 'wojsko plaski', morski: 'morski plaski', stalowy: 'stalowy plaski', 'eterion-jasny': 'eterion-jasny plaski' };
-  var ALL = ['jasny', 'aprsdroid', 'ciemny', 'droid', 'droid-jasny', 'wojsko', 'morski', 'stalowy', 'eterion-jasny', 'plaski', 'mapa-ciemna',
-    'kolor-jasna', 'kolor-ciemna', 'kolor-wojskowa', 'kolor-morska', 'kolor-stalowa', 'kolor-eterion-jasna'];
+  var THEMES = { jasny: 'jasny plaski', ciemny: 'aprsdroid ciemny plaski', aprsdroid: 'aprsdroid droid plaski', 'aprsdroid-jasny': 'jasny droid-jasny plaski', wojskowy: 'wojsko plaski', morski: 'morski plaski', stalowy: 'stalowy plaski' };
+  var ALL = ['jasny', 'aprsdroid', 'ciemny', 'droid', 'droid-jasny', 'wojsko', 'morski', 'stalowy', 'plaski', 'mapa-ciemna',
+    'kolor-jasna', 'kolor-ciemna', 'kolor-wojskowa', 'kolor-morska', 'kolor-stalowa'];
   // kolor lądu widać, zanim mapa się narysuje; bierze je stąd także wektor.js
   var TONES = {
     jasna: { land: '#f3f1ec' }, ciemna: { dark: true, land: '#232a2e' }, wojskowa: { dark: true, land: '#10160b' },
-    morska: { dark: true, land: '#0e2a3d' }, stalowa: { land: '#9ea5ab' }, 'eterion-jasna': { land: '#eef4fc' }
+    morska: { dark: true, land: '#0e2a3d' }, stalowa: { land: '#9ea5ab' }
   };
   function paint(classes, land) {
     ALL.forEach(function (name) {

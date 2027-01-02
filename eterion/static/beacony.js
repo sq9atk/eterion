@@ -191,20 +191,10 @@ window.Beacony = function (app) {
     small = marker = null;
   }
 
-  var icons = Ikony.picker($('beacon-symbol-list'), $('beacon-symbol-now'), function (code) {
+  var icons = Ikony.inDialog($('beacon-symbol-now'), $('beacon-symbol-now'), function (code) {
     fields.symbol.value = code;
     if (small) place(at.lat, at.lon);
   });
-  function showIcons(on) {
-    if (on) icons.build();
-    $('symbols-dialog').hidden = !on;
-  }
-  function hideIcons() { showIcons(false); }
-  $('beacon-symbol-now').onclick = function () { showIcons(true); };
-  $('symbols-close').onclick = hideIcons;
-  Pomoc.onEscape(5, function () { return !$('symbols-dialog').hidden; }, hideIcons);
-  // wybrana ikona zamyka okienko; wpisywanie nakładki go nie zamyka
-  $('beacon-symbol-list').addEventListener('click', function (e) { if (e.target.closest('button')) hideIcons(); });
 
   // własny znak, z dowolnym SSID, korzysta z passcode z sekcji APRS-IS, więc pole jest tylko przy innym znaku
   function foreign() {
