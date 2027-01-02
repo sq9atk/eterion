@@ -788,7 +788,8 @@ html:not(.z-telefonu) #messages .kto .usun { position: relative; top: -1px; font
 #chat-tools button { display: inline-flex; flex: none; align-items: center; margin: 2px 0 2px calc(8px * var(--s)); }
 #chat-tools #chat-more { margin-left: 0; }
 #chat-tools .ico { display: block; width: var(--i2); height: var(--i2); }
-#chat-write .ico { margin-right: calc(6px * var(--s)); }
+#chat-write .ico, #chat-write.z-ikona span { display: none; }  /* komputer: sam napis, telefon: sama ikonka */
+#chat-write.z-ikona .ico { display: block; }
 #chat-image .ico { margin-right: 0; }
 /* pole depeszy w rozmowie, na komputerze: bez ramki okienka, a wysyłają je przyciski pod nim */
 #tab-chat > #chat-send { flex: 0 1 auto; width: auto; max-width: none; max-height: 60%; padding: calc(8px * var(--s)) calc(12px * var(--s)) 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }

@@ -524,7 +524,7 @@
     $('chat-more').hidden = false;
     $('chat-write').type = 'submit';
     $('chat-write').setAttribute('form', 'chat-send');
-  }
+  } else $('chat-write').classList.add('z-ikona');
   document.querySelectorAll('.veil[id$="-dialog"] > .dialog').forEach(function (box) { movable(box); });
   document.querySelectorAll('.veil').forEach(function (veil) {
     var close = veil.querySelector('button[id$="-close"]');  // „Program zamknięty” go nie ma i zostaje
