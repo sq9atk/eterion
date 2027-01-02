@@ -262,6 +262,7 @@ window.Wysylka = function (ways) {  // `ways`: którędy idzie rozmowa, którą 
       if (black[i]) bytes[bytes.length - 1] |= 128 >> i % 8;
     }
     paint($('image-view'), w, p.h, function (k) { return black[k]; }, levels, 256);
+    shift(0, 0);
     ready = { w: w, h: p.h, levels: levels, bits: btoa(binary(bytes)) };
     disable(plain && !tall);
     $('image-size').textContent = w + 'x' + p.h;
@@ -317,15 +318,35 @@ window.Wysylka = function (ways) {  // `ways`: którędy idzie rozmowa, którą 
     imageForm.zoom.value = Math.round(Math.min(800, Math.max(100, imageForm.zoom.value * times)));
     drawLater();
   }
-  var held = null;  // gdzie ostatnio był wciśnięty kursor albo palec
-  function grab(e) { held = { x: e.clientX, y: e.clientY }; }
-  function drag(e) {
-    if (!held || !ready) return;
-    var per = ready.w / $('image-view').getBoundingClientRect().width;  // punktów obrazka na punkt ekranu
-    move((e.clientX - held.x) * per, (e.clientY - held.y) * per);
-    grab(e);
+  /* Przy przeciąganiu jedzie sam gotowy podgląd (przesuwa go karta graficzna), a zdjęcie przelicza się raz, po puszczeniu.
+     Przeliczanie przy każdym ruchu (zmniejszanie dużego zdjęcia, HDR, kropki) szarpało, zwłaszcza w telefonie. */
+  var held = null;  // { x, y: gdzie wciśnięto kursor albo palec; dx, dy: o ile podgląd jest już przesunięty, w punktach ekranu }
+  function grab(e) { held = { x: e.clientX, y: e.clientY, dx: 0, dy: 0 }; }
+  function shift(dx, dy) { $('image-view').style.transform = dx || dy ? 'translate(' + dx + 'px, ' + dy + 'px)' : ''; }
+  // o ile punktów ekranu wolno przesunąć: kadr nie może wyjechać poza zdjęcie (przeliczenie i obrót jak w `move`)
+  function within(dx, dy, per) {
+    var pw = photo.naturalWidth, ph = photo.naturalHeight, k = per * view.per;
+    function clamp(v, size, centre, part) { return Math.min(centre * size - part / 2, Math.max(centre * size + part / 2 - size, v)); }
+    var x = [dx, dy, -dx, -dy][turned] * k, y = [dy, -dx, -dy, dx][turned] * k;
+    x = clamp(x, pw, centerX, view.w) / k;
+    y = clamp(y, ph, centerY, view.h) / k;
+    return [[x, y], [-y, x], [-x, -y], [y, -x]][turned];
   }
-  function drop() { held = null; }
+  function drag(e) {
+    if (!held || !ready || !photo || photo === 'tekst') return;
+    var per = ready.w / $('image-view').getBoundingClientRect().width;  // punktów obrazka na punkt ekranu
+    var at = within(e.clientX - held.x, e.clientY - held.y, per);
+    held.dx = at[0];
+    held.dy = at[1];
+    shift(held.dx, held.dy);
+  }
+  function drop() {
+    var moved = held;
+    held = null;
+    if (!moved || !(moved.dx || moved.dy)) return;
+    var per = ready.w / $('image-view').getBoundingClientRect().width;
+    move(moved.dx * per, moved.dy * per);  // przerysowanie samo zdejmie przesunięcie
+  }
   (function (c) {
     c.onmousedown = function (e) { if (e.button === 0) { e.preventDefault(); c.focus(); grab(e); } };
     window.addEventListener('mousemove', drag);
