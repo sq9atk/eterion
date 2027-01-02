@@ -548,8 +548,8 @@
     var m = mapState;
     var text = m.running && m.total ? m.message + ': ' + Jezyk.t('{0} z {1}').replace('{0}', gb(m.done)).replace('{1}', gb(m.total)) : m.message;
     $('map-info').textContent = m.running ? text : (m.message ? m.message + '. ' : '') +
-      (m.size ? Jezyk.t('Mapa na dysku: {0}, z dnia {1}.').replace('{0}', gb(m.size)).replace('{1}', new Date(m.version * 1000).toLocaleDateString('pl-PL')) : Jezyk.t('Nie ma mapy na dysku.'));
-    $('map-update').textContent = m.running ? Jezyk.t('Wstrzymaj pobieranie') : m.partial ? Jezyk.t('Pobieraj mapę dalej') : Jezyk.t('Pobierz mapę offline');
+      (m.size ? Jezyk.t('Pobrano {0}, {1}').replace('{0}', gb(m.size)).replace('{1}', new Date(m.version * 1000).toLocaleDateString('pl-PL')) : Jezyk.t('Nie pobrano'));
+    $('map-update').textContent = m.running ? Jezyk.t('Wstrzymaj') : m.partial ? Jezyk.t('Wznów') : Jezyk.t('Pobierz');
   }
   function setMapState(state) {
     mapState = state;
@@ -1405,8 +1405,36 @@
   $('tab-settings').onkeydown = function (e) {
     if (e.key === 'Enter' && e.target.name && e.target.tagName === 'INPUT') { e.preventDefault(); saveSection(e.target.closest('details')); }
   };
+  function controls(section) { return Array.prototype.slice.call(section.querySelectorAll('input, select, textarea')); }
+  function state(f) { return f.type === 'checkbox' || f.type === 'radio' ? 'checked' : 'value'; }
+  // „Anuluj” cofa pola do stanu sprzed pierwszej zmiany. Zapamiętujemy go, zanim ruch myszy czy klawiatury coś zmieni
+  function remember(e) {
+    var section = e.target.closest && e.target.closest('details');
+    if (!section || section.classList.contains('zmienione')) return;
+    section.snapshot = controls(section).filter(function (f) { return f.type !== 'file'; }).map(function (f) { return [f, f[state(f)]]; });
+  }
+  ['mousedown', 'touchstart', 'keydown', 'focusin'].forEach(function (type) { $('tab-settings').addEventListener(type, remember, true); });
+  function restore(section) {
+    var before = section.snapshot || [];
+    function put() { before.forEach(function (p) { p[0][state(p[0])] = p[1]; }); }
+    var changed = before.filter(function (p) { return p[0][state(p[0])] !== p[1]; });
+    put();
+    // te same zdarzenia co przy ręcznej zmianie, żeby podgląd (motyw, mapa, napisy) też wrócił
+    changed.forEach(function (p) {
+      if (p[0].type === 'radio' && !p[1]) return;
+      ['input', 'change'].forEach(function (type) { p[0].dispatchEvent(new Event(type, { bubbles: true })); });
+    });
+    put();  // któreś pole mogło przy okazji ustawić inne (np. port)
+    Pomoc.drop(section);
+    mark(section, false);
+    fillSettings();
+  }
   Array.prototype.forEach.call(document.querySelectorAll('#tab-settings .zapisz'), function (b) {
     b.onclick = function () { saveSection(b.closest('details')); };
+    var back = b.parentNode.appendChild(el('button', 'przywroc', Jezyk.t('Anuluj')));
+    back.type = 'button';
+    back.title = Jezyk.t('Cofa niezapisane zmiany w tej sekcji');
+    back.onclick = function () { restore(back.closest('details')); };
   });
   // motyw i mapę widać od razu po wyborze, jeszcze przed zapisaniem
   ['map', 'map_tone', 'theme'].forEach(function (k) { field(k).onchange = function () { mapa.setBase(); }; });
@@ -2170,7 +2198,8 @@
     document.documentElement.classList.toggle('bez-' + source, state.state !== 'polaczono');
     if (source === 'radio') document.querySelectorAll('button.paths').forEach(function (b) { b.disabled = state.state !== 'polaczono'; });  // ścieżka dotyczy tylko radia
     if (source === 'mail') {
-      $('mail-state').textContent = text;
+      // w Ustawieniach tylko to, na co trzeba zwrócić uwagę; pełny stan jest w dymku lampki na górnej belce
+      $('mail-state').textContent = state.state === 'blad' || state.state === 'laczenie' ? text : '';
       if (state.state === 'laczenie') blink('mail');  // poczta „łączenie” to wysyłanie maila
     }
   }

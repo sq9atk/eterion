@@ -71,6 +71,8 @@ window.Serwer = function (env) {
     env.api('/api/serwer').then(function (s) {
       KINDS.forEach(function (k) {
         $('serwer-' + k).disabled = !!s[k];
+        // bez Direwolfa nie ma czego restartować, więc nie ma też przycisku
+        if (k === 'direwolf') $('serwer-' + k).hidden = $('serwer-' + k + '-info').hidden = !!s[k];
         // pod przyciskiem tylko to, co trzeba wiedzieć: czemu nie działa albo że po restarcie program nie wstanie
         $('serwer-' + k + '-info').textContent = s[k] ? s[k] + '.' : (k === 'komputer' && !s.autostart
           ? Jezyk.t('Uruchamianie Eteriona przy starcie systemu jest tam wyłączone. Po restarcie włącz go ręcznie.') : '');

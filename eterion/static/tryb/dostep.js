@@ -85,13 +85,16 @@
     // publiczny adres przychodzi osobno, bo pytanie do internetu może potrwać
     if (s.enabled && s.internet) call(null, '/tryb/adres').then(function (s) { ports(s.ports); }, function () {});
     if (s.error) return say(s.error, true);
-    var outside = s.enabled && s.internet ? ' ' + tr('Z internetu: przekieruj na routerze port na ten komputer:') + ' ' + s.port : '';
-    say(!s.enabled ? tr('Wyłączony.') : s.addresses.length ? tr(s.lan_port ? 'W domu otwórz:' : 'Na telefonie otwórz:') + ' ' : tr('Włączony, ale ten komputer nie ma adresu w sieci lokalnej.'));
+    say(!s.enabled ? tr('Wyłączony.') : s.addresses.length ? tr('Z domu:') + ' ' : tr('Włączony, ale ten komputer nie ma adresu w sieci lokalnej.'));
     s.addresses.forEach(function (address, i) {
       if (i) $('telefon-stan').appendChild(document.createTextNode(' ' + tr('albo') + ' '));
       $('telefon-stan').appendChild(link(address));
     });
-    $('telefon-stan').appendChild(document.createTextNode(outside));
+    if (s.enabled && s.internet && s.addresses.length) {  // na routerze: ten port na adres tego komputera w sieci
+      var host = s.addresses[0].replace(/^\w+:\/\//, '').replace(/[:\/].*$/, '');
+      $('telefon-stan').appendChild(document.createElement('br'));
+      $('telefon-stan').appendChild(document.createTextNode(tr('Z internetu: przekieruj na routerze port {0} na {1}').replace('{0}', s.port).replace('{1}', host + ':' + s.port)));
+    }
   }
   var section = field.closest('details');
   function failed(e) { say(e.message || tr('Program nie odpowiada.'), true); }

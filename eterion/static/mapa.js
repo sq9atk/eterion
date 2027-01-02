@@ -541,24 +541,30 @@ window.Mapa = function (app) {
       if (size >= LEAST || !k) return { level: k, size: size, width: wide * size };
     }
   }
-  // Przycisk tylko pokazuje i chowa siatkę; liczbę poziomów (1 … 5) wybiera się w Ustawieniach
+  // Przycisk i pole w Ustawieniach pokazują i chowają siatkę; liczbę poziomów (1 … 5) wybiera się tylko tam
   var gridButton = mapButton(Jezyk.t('Siatka lokatorów'), 'M1.5 1.5h13v13h-13zM5.8 1.5v13M10.2 1.5v13M1.5 5.8h13M1.5 10.2h13', function () {
-    localStorage.setItem('siatka-widac', gridOn ? '0' : '1');
+    Pomoc.store('siatka-widac', gridOn ? '0' : '1');
     readGrid();
     drawGrid();
   });
   $('siatka').onchange = function () {
-    localStorage.setItem('siatka-widac', gridOn ? '1' : '0');  // starszy zapis miał widoczność w samym poziomie
+    if (localStorage.getItem('siatka-widac') === null) localStorage.setItem('siatka-widac', gridOn ? '1' : '0');  // starszy zapis miał widoczność w samym poziomie
     Pomoc.later(this, 'siatka-poziom', this.value);
     readGrid();
     drawGrid();
   };
+  $('siatka-widac').onchange = function () {
+    Pomoc.later(this, 'siatka-widac', this.checked ? '1' : '0');
+    readGrid();
+    drawGrid();
+  };
   function readGrid() {
-    var level = Pomoc.kept('siatka-poziom'), shown = localStorage.getItem('siatka-widac');
+    var level = Pomoc.kept('siatka-poziom'), shown = Pomoc.kept('siatka-widac');
     // do 1.0.9 poziom 0 znaczył „bez siatki”, a jeszcze wcześniej była sama „siatka” (1 zwykła, 2 gęsta)
     gridOn = shown === null ? +(level === null ? localStorage.getItem('siatka') : level) > 0 : shown === '1';
     gridLevel = /^[1-5]$/.test(level) ? +level : 5;
     $('siatka').value = gridLevel;
+    $('siatka-widac').checked = gridOn;
     var title = Jezyk.t('Siatka lokatorów') + ': ' + (gridOn ? Jezyk.t('włączona') : Jezyk.t('wyłączona'));
     gridButton.title = title;
     gridButton.setAttribute('aria-label', title);
@@ -846,16 +852,21 @@ window.Mapa = function (app) {
     if (s.app && !eterion) line('meta', Jezyk.t('Program') + ': ' + s.app);
     if (s.ts) line('meta', Jezyk.t('Ostatnia ramka') + ': ' + new Date(s.ts * 1000).toLocaleString('pl-PL'));
     if (s.path) box.appendChild(el('code', 'raw', s.path));
+    var buttons = el('div', 'tip-buttons');
+    function action(cls, text, run) {
+      var b = buttons.appendChild(el('button', cls, text));
+      L.DomEvent.disableClickPropagation(b);  // to nie jest kliknięcie w mapę
+      b.onclick = function () { closeTip(); run(s.name); };
+      return b;
+    }
     if (takesMessages(s)) {
-      var write = box.appendChild(el('button', 'main write-tip', Jezyk.t('Wyślij depeszę')));
-      L.DomEvent.disableClickPropagation(write);  // to nie jest kliknięcie w mapę
-      write.onclick = function () { closeTip(); app.openChat(s.name); };
+      var write = action('main write-tip', '', app.openChat);
+      write.innerHTML = '<svg class="ico" aria-hidden="true"><use xlink:href="#i-koperta"/></svg>';
+      write.title = Jezyk.t('Wyślij depeszę');
+      write.setAttribute('aria-label', write.title);
     }
-    if (asks(s)) {
-      var ask = box.appendChild(el('button', 'write-tip', Jezyk.t('Odpytaj')));
-      L.DomEvent.disableClickPropagation(ask);
-      ask.onclick = function () { closeTip(); app.ask(s.name); };
-    }
+    if (asks(s)) action('write-tip', Jezyk.t('Odpytaj'), app.ask);
+    if (buttons.firstChild) box.appendChild(buttons);
     return box;
   }
 

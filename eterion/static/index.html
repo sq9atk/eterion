@@ -24,6 +24,7 @@
 <body>
 <svg hidden xmlns:xlink="http://www.w3.org/1999/xlink">
   <symbol id="i-slad" viewBox="0 0 16 16"><path d="M3.8 11.7L6.2 7.300M8.300 6.900L11.200 9.300M12.500 8.700L13.200 4.800"/><circle cx="3" cy="13" r="1.500"/><circle cx="7" cy="6" r="1.500"/><circle cx="12.300" cy="10.200" r="1.500"/><circle cx="13.500" cy="3.300" r="1.500"/></symbol>
+  <symbol id="i-koperta" viewBox="0 0 16 16"><path d="M1.500 3.500h13v9h-13zM1.500 4l6.500 5 6.500-5"/></symbol>
   <symbol id="i-sciezki" viewBox="0 0 16 16"><path d="M4.500 13h6a2.500 2.500 0 0 0 0-5h-5a2.500 2.500 0 0 1 0-5h6"/><circle cx="3" cy="13" r="1.500"/><circle cx="13" cy="3" r="1.500"/></symbol>
   <symbol id="i-radio" viewBox="0 0 16 16"><path d="M8 7v8M5.5 15h5M5.2 8.8a4 4 0 0 1 0-5.6M10.8 3.2a4 4 0 0 1 0 5.6M2.9 11a7 7 0 0 1 0-10M13.1 1a7 7 0 0 1 0 10"/><circle cx="8" cy="6" r="1.3"/></symbol>
   <symbol id="i-aprsis" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c-4 4-4 9 0 13M8 1.5c4 4 4 9 0 13"/></symbol>
@@ -509,8 +510,8 @@
           <label>Adres docelowy <input name="smtp.to" autocomplete="off"></label>
         </div>
         <label>Tytuł maila <input name="smtp.subject" maxlength="200" autocomplete="off" placeholder="APRS: depesza od ZNAK"></label>
-        <div class="row"><button type="button" class="main" id="mail-test">Wyślij próbną</button> <small id="mail-state" role="status"></small></div>
-        <div class="zapisywanie"><span class="zapisano" role="status">✓ Zapisano</span><button type="button" class="main zapisz" disabled>Zapisz</button></div>
+        <p class="hint" id="mail-state" role="status"></p>
+        <div class="zapisywanie"><button type="button" class="main z-lewej" id="mail-test">Wyślij próbną</button><span class="zapisano" role="status">✓ Zapisano</span><button type="button" class="main zapisz" disabled>Zapisz</button></div>
       </details>
       <details class="section" id="set-wyglad">
         <summary>Wygląd i język</summary>
@@ -527,8 +528,7 @@
         <label class="check" id="ramka-row" hidden><input type="checkbox" id="ramka"> Ukryj ramkę okna</label>
         <label id="ikona-row" hidden>Ikona w obszarze powiadomień <select id="ikona"><option value="samo" selected>sama wybierze obszar powiadomień</option><option value="pasek">nowy obszar powiadomień</option><option value="siec">nowy, tuż przy ikonie sieci</option><option value="zegar">stary obszar powiadomień</option><option value="brak">bez ikony</option></select></label>
         <p class="hint" id="ikona-info"></p>
-        <button type="button" class="main" id="interface-open" aria-expanded="false" aria-controls="interface-window">Ustawienia dodatkowe</button>
-        <div class="zapisywanie"><span class="zapisano" role="status">✓ Zapisano</span><button type="button" class="main zapisz" disabled>Zapisz</button></div>
+        <div class="zapisywanie"><button type="button" class="main z-lewej" id="interface-open" aria-expanded="false" aria-controls="interface-window">Ustawienia dodatkowe</button><span class="zapisano" role="status">✓ Zapisano</span><button type="button" class="main zapisz" disabled>Zapisz</button></div>
       </details>
       <details class="section" id="set-mapa-wyglad">
         <summary>Mapa - wygląd</summary>
@@ -544,8 +544,7 @@
           <label>Siatka lokatorów <select id="siatka"><option value="1">1 poziom: JO</option><option value="2">2 poziomy: do JO90</option><option value="3">3 poziomy: do JO90mg</option><option value="4">4 poziomy: do JO90mg55</option><option value="5" selected>5 poziomów: do JO90mg55ab</option></select></label>
           <label>Napisy na siatce <select id="lokatory"><option value="0">bez napisów</option><option value="1" selected>lokatory QTH</option><option value="2">współrzędne dziesiętne</option><option value="3">stopnie i minuty</option></select></label>
         </div>
-        <p class="hint">Siatkę włącza i wyłącza przycisk na mapie.</p>
-        <div class="zapisywanie"><span class="zapisano" role="status">✓ Zapisano</span><button type="button" class="main zapisz" disabled>Zapisz</button></div>
+        <div class="zapisywanie"><label class="check z-lewej"><input type="checkbox" id="siatka-widac"> Pokaż siatkę</label><span class="zapisano" role="status">✓ Zapisano</span><button type="button" class="main zapisz" disabled>Zapisz</button></div>
       </details>
       <details class="section" id="set-mapa-opcje">
         <summary>Mapa - opcje</summary>
@@ -571,9 +570,7 @@
           <label class="check"><input type="checkbox" id="odczyt-widac"> Pokazuj współrzędne na górze mapy</label>
           <label>Współrzędne na górze mapy <select id="odczyt-co"><option value="0" selected>lokator QTH</option><option value="1">współrzędne dziesiętne</option><option value="2">stopnie i minuty</option></select></label>
         </div>
-        <p class="hint" id="map-info"></p>
-        <button type="button" class="main" id="map-update">Pobierz mapę offline</button>
-        <div class="zapisywanie"><span class="zapisano" role="status">✓ Zapisano</span><button type="button" class="main zapisz" disabled>Zapisz</button></div>
+        <div class="zapisywanie"><span class="z-lewej"><button type="button" class="main" id="map-update">Pobierz</button> <small id="map-info" role="status"></small></span><span class="zapisano" role="status">✓ Zapisano</span><button type="button" class="main zapisz" disabled>Zapisz</button></div>
       </details>
       <details class="section" id="set-dzwieki">
         <summary>Dźwięki</summary>
@@ -618,20 +615,18 @@
         <p class="hint" id="autostart-info" role="status">Direwolf włączy się automatycznie w razie potrzeby.</p>
         <div class="tryb-teraz"><span id="mode-now"></span><button type="button" class="main" id="mode-open" aria-haspopup="dialog">Zmień tryb pracy</button></div>
         <h3>Dostęp zdalny</h3>
-        <p>Eterion w przeglądarce telefonu albo innego komputera. Kto zna hasło, może nadawać Twoim znakiem.</p>
         <div class="wejscie">
-          <label>Port <input type="number" id="telefon-port-lan" min="1024" max="65535"></label>
-          <button type="button" id="telefon-port-lan-domyslny">Przywróć domyślny</button>
-          <label class="check"><input type="checkbox" id="telefon-wlacz"> Włącz dostęp z sieci lokalnej</label>
+          <label>Port lokalny <input type="number" id="telefon-port-lan" min="1024" max="65535"></label>
+          <button type="button" id="telefon-port-lan-domyslny">Domyślny</button>
+          <label class="check"><input type="checkbox" id="telefon-wlacz"> Włącz</label>
         </div>
         <div class="wejscie">
-          <label>Port <input type="number" id="telefon-port" min="1024" max="65535"></label>
-          <button type="button" id="telefon-port-domyslny">Przywróć domyślny</button>
-          <label class="check"><input type="checkbox" id="telefon-internet"> Włącz dostęp ze świata</label>
+          <label>Port zdalny <input type="number" id="telefon-port" min="1024" max="65535"></label>
+          <button type="button" id="telefon-port-domyslny">Domyślny</button>
+          <label class="check"><input type="checkbox" id="telefon-internet"> Włącz</label>
         </div>
         <p class="hint">Ten sam port w obu polach działa i w domu, i ze świata. Przy dwóch różnych każdy wpuszcza tylko ze swojej strony. Na routerze przekieruj tylko port dla świata.</p>
-        <label for="telefon-haslo">Hasło, wspólne dla obu (min. 8 znaków)</label>
-        <div class="haslo-zapis"><input type="password" id="telefon-haslo" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="telefon-pokaz" title="Pokaż hasło" aria-label="Pokaż hasło"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8q7-9 14 0q-7 9-14 0z"/><circle cx="8" cy="8" r="2.2"/><path class="kreska" d="M2.500 14l11-12"/></svg></button></div>
+        <div class="haslo-zapis"><label for="telefon-haslo">Hasło wspólne</label><input type="password" id="telefon-haslo" title="min. 8 znaków" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="telefon-pokaz" title="Pokaż hasło" aria-label="Pokaż hasło"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8q7-9 14 0q-7 9-14 0z"/><circle cx="8" cy="8" r="2.2"/><path class="kreska" d="M2.500 14l11-12"/></svg></button></div>
         <p id="telefon-stan" role="status"></p>
         <p class="hint">Połączenie nie jest szyfrowane: z internetu hasło można podsłuchać po drodze, więc użyj długiego i nigdzie indziej nieużywanego. Zmiana hasła wylogowuje wszystkie urządzenia.</p>
         <h3 id="porty-ile">Używane porty</h3>
@@ -641,13 +636,40 @@
       <details class="section" id="set-serwer">
         <summary id="serwer-nazwa">Komputer z radiem</summary>
         <p class="hint" id="serwer-kto">Przyciski dotyczą tego komputera.</p>
-        <button type="button" id="serwer-direwolf">Zrestartuj Direwolfa</button>
+        <button type="button" id="serwer-direwolf" hidden>Zrestartuj Direwolfa</button>
         <p class="hint" id="serwer-direwolf-info"></p>
         <button type="button" id="serwer-program">Zrestartuj Eteriona</button>
         <p class="hint" id="serwer-program-info"></p>
         <button type="button" id="serwer-komputer">Zrestartuj komputer</button>
         <p class="hint" id="serwer-komputer-info"></p>
         <p id="serwer-stan" role="status"></p>
+      </details>
+      <details class="section" id="set-about">
+        <summary>O programie</summary>
+        <output class="zapis"></output>
+        <img class="about-glob" src="icon.svg" alt="">
+        <p class="about-name">Eterion APRS <b id="about-version">–</b></p>
+        <div id="nowa-wersja">
+          <p id="nowa-stan" role="status"></p>
+          <button type="button" class="main" id="nowa-instaluj" hidden>Aktualizuj</button>
+          <button type="button" id="nowa-sprawdz">Sprawdź wersję</button>
+          <label class="check"><input type="checkbox" id="nowa-auto"> Sprawdzaj nowe wersje na GitHubie po otwarciu tej sekcji</label>
+        </div>
+        <p>Autor: SQ9ATK · <a href="https://vhf.com.pl" target="_blank" rel="noopener">https://vhf.com.pl</a> · <a href="mailto:sq9atk@vhf.com.pl">sq9atk@vhf.com.pl</a></p>
+        <p>Instrukcja (PDF): <a href="/tryb/instrukcja.pdf" target="_blank" rel="noopener" data-instrukcja="pl">po polsku</a> · <a href="/tryb/manual.pdf" target="_blank" rel="noopener" data-instrukcja="en">po angielsku</a></p>
+        <p>Kod źródłowy i wydania: <a href="https://github.com/sq9atk/Eterion-Aprs" target="_blank" rel="noopener">github.com/sq9atk/Eterion-Aprs</a></p>
+        <p>Klient APRS / APRS-IS: mapa stacji, depesze, obrazki i podgląd ramek z Direwolfa albo z internetu. Radiem kluczuje Direwolf, nigdy sam panel.</p>
+        <p class="hint">Rzeźba terenu: Copernicus DEM, © DLR e.V. 2010-2014 i © Airbus Defence and Space GmbH 2014-2018, udostępniane przez Unię Europejską i ESA. Lasy, łąki i zabudowa: © ESA WorldCover (CC BY 4.0), zmienione dane Copernicus Sentinel 2020, przez Overture Maps.</p>
+        <dl>
+          <dt>Stacja</dt><dd id="about-call">–</dd>
+          <dt>Słyszane stacje</dt><dd id="about-stations">–</dd>
+          <dt>Adres panelu</dt><dd id="about-address"></dd>
+          <dt>Ustawienia</dt><dd>~/.eterion/ustawienia.json</dd>
+          <dt>Dziennik ramek</dt><dd>~/.eterion/dziennik/</dd>
+          <dt>Licencja</dt><dd>GPL w wersji 2 lub późniejszej</dd>
+        </dl>
+        <p class="hint">Korzysta z: aprslib (GPL 2), Leaflet (BSD-2), protomaps-leaflet (BSD-3), ikon hessu/aprs-symbols i spisu urządzeń aprs-deviceid (CC BY-SA 2.0). Mapy: © OpenStreetMap (ODbL), prosta mapa z Overture Maps.</p>
+        <div class="zapisywanie"><span class="zapisano" role="status">✓ Zapisano</span><button type="button" class="main zapisz" disabled>Zapisz</button></div>
       </details>
       <details class="section" id="set-o-aprs">
         <summary>O APRS</summary>
@@ -739,33 +761,6 @@
           <li>W zakładce Ramki widać, którędy ramka przyszła. Gwiazdka stoi przy ostatniej wykorzystanej części: <code>SR9ABC*,WIDE2-1</code> znaczy, że powtórzyło ją SR9ABC i został jeden skok.</li>
           <li>O tym, na co digi odpowiada, decyduje jego operator, więc pojedyncze digi może działać inaczej. Które słyszą Ciebie, pokaże „Dostępne ścieżki” przy polu ścieżki.</li>
         </ul>
-      </details>
-      <details class="section" id="set-about">
-        <summary>O programie</summary>
-        <output class="zapis"></output>
-        <img class="about-glob" src="icon.svg" alt="">
-        <p class="about-name">Eterion APRS <b id="about-version">–</b></p>
-        <div id="nowa-wersja">
-          <p id="nowa-stan" role="status"></p>
-          <button type="button" class="main" id="nowa-instaluj" hidden>Aktualizuj</button>
-          <button type="button" id="nowa-sprawdz">Sprawdź wersję</button>
-          <label class="check"><input type="checkbox" id="nowa-auto"> Sprawdzaj nowe wersje na GitHubie po otwarciu tej sekcji</label>
-        </div>
-        <p>Autor: SQ9ATK · <a href="https://vhf.com.pl" target="_blank" rel="noopener">https://vhf.com.pl</a> · <a href="mailto:sq9atk@vhf.com.pl">sq9atk@vhf.com.pl</a></p>
-        <p>Instrukcja (PDF): <a href="/tryb/instrukcja.pdf" target="_blank" rel="noopener" data-instrukcja="pl">po polsku</a> · <a href="/tryb/manual.pdf" target="_blank" rel="noopener" data-instrukcja="en">po angielsku</a></p>
-        <p>Kod źródłowy i wydania: <a href="https://github.com/sq9atk/Eterion-Aprs" target="_blank" rel="noopener">github.com/sq9atk/Eterion-Aprs</a></p>
-        <p>Klient APRS / APRS-IS: mapa stacji, depesze, obrazki i podgląd ramek z Direwolfa albo z internetu. Radiem kluczuje Direwolf, nigdy sam panel.</p>
-        <p class="hint">Rzeźba terenu: Copernicus DEM, © DLR e.V. 2010-2014 i © Airbus Defence and Space GmbH 2014-2018, udostępniane przez Unię Europejską i ESA. Lasy, łąki i zabudowa: © ESA WorldCover (CC BY 4.0), zmienione dane Copernicus Sentinel 2020, przez Overture Maps.</p>
-        <dl>
-          <dt>Stacja</dt><dd id="about-call">–</dd>
-          <dt>Słyszane stacje</dt><dd id="about-stations">–</dd>
-          <dt>Adres panelu</dt><dd id="about-address"></dd>
-          <dt>Ustawienia</dt><dd>~/.eterion/ustawienia.json</dd>
-          <dt>Dziennik ramek</dt><dd>~/.eterion/dziennik/</dd>
-          <dt>Licencja</dt><dd>GPL w wersji 2 lub późniejszej</dd>
-        </dl>
-        <p class="hint">Korzysta z: aprslib (GPL 2), Leaflet (BSD-2), protomaps-leaflet (BSD-3), ikon hessu/aprs-symbols i spisu urządzeń aprs-deviceid (CC BY-SA 2.0). Mapy: © OpenStreetMap (ODbL), prosta mapa z Overture Maps.</p>
-        <div class="zapisywanie"><span class="zapisano" role="status">✓ Zapisano</span><button type="button" class="main zapisz" disabled>Zapisz</button></div>
       </details>
       </div>
     </form>

@@ -159,28 +159,28 @@ class Access(object):
 
         def add(port, what, hosts, kind='TCP', form='{}:{}'):
             found.append((port, kind, what, [form.format(host, port) for host in hosts]))
-        add(main.server_address[1], 'strona programu, tylko na tym komputerze', ['127.0.0.1'], form=PAGE_URL)
+        add(main.server_address[1], 'strona programu lokalnie', ['127.0.0.1'], form=PAGE_URL)
         answerer = main.panel and main.panel.answerer
         if answerer and answerer.sock:
             add(answerer.where[1], 'szukanie tego serwera w sieci lokalnej', lan, 'UDP')
         if self.server:
             if self.split():
-                add(self.port(), 'dostęp zdalny tylko ze świata', [self.public or '[YOUR_EXTERNAL_IP]'], form=PAGE_URL)
+                add(self.port(), 'dostęp zdalny ze świata', [self.public or '[YOUR_EXTERNAL_IP]'], form=PAGE_URL)
             elif self.data['internet']:
-                add(self.port(), 'dostęp zdalny z sieci lokalnej i ze świata', lan + [self.public or '[YOUR_EXTERNAL_IP]'], form=PAGE_URL)
+                add(self.port(), 'dostęp lokalny i zdalny ze świata', lan + [self.public or '[YOUR_EXTERNAL_IP]'], form=PAGE_URL)
             else:
-                add(self.port(), 'dostęp zdalny z sieci lokalnej', lan, form=PAGE_URL)
+                add(self.port(), 'dostęp lokalny', lan, form=PAGE_URL)
         if self.home:
-            add(self.data['lan_port'], 'dostęp zdalny tylko z sieci lokalnej', lan, form=PAGE_URL)
+            add(self.data['lan_port'], 'dostęp lokalny', lan, form=PAGE_URL)
         if main.tunnel:
             if main.tunnel.port:
                 add(main.tunnel.port, 'tunel do serwera, tylko na tym komputerze (numer losowy)', ['127.0.0.1'])
             add(main.tunnel.ssh['port'], 'połączenie wychodzące: SSH do serwera', [main.tunnel.ssh['host']])
         if main.engine:
-            for name, what in (('direwolf', 'Direwolf (radio)'), ('aprsis', 'APRS-IS')):
+            for name, what in (('direwolf', 'Direwolf'), ('aprsis', 'APRS-IS')):
                 part = main.engine.config[name]
                 if part['enabled']:
-                    add(part['port'], 'połączenie wychodzące: ' + what, [part['host']])
+                    add(part['port'], what, [part['host']])
         return found
 
     def look_up(self):

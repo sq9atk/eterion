@@ -200,6 +200,7 @@ window.Pomoc = (function () {
     }));
   }
   function waits(section) { return keysIn(section).length > 0; }
+  function drop(section) { keysIn(section).forEach(function (k) { delete waiting[k]; }); }  // rezygnacja z niezapisanych
   // telefon albo tablet: strona z dostępu zdalnego na ekranie dotykowym
   function phone() {
     return document.documentElement.classList.contains('z-telefonu') && (navigator.maxTouchPoints > 1 || /Mobi|Android/.test(navigator.userAgent));
@@ -232,6 +233,6 @@ window.Pomoc = (function () {
   });
   document.addEventListener('mouseup', function () { pulled = null; });
 
-  return { options: options, phone: phone, hairline: hairline, crisp: crisp, later: later, task: task, store: store, kept: kept, commit: commit, waits: waits, ETERION: 'Eterion APRS', $: $, el: el, CROSS: CROSS, shutButton: shutButton, frameCode: frameCode, spin: spin, api: api, symbol: symbol, kmText: kmText, choice: choice,
+  return { options: options, phone: phone, hairline: hairline, crisp: crisp, later: later, task: task, store: store, kept: kept, commit: commit, waits: waits, drop: drop, ETERION: 'Eterion APRS', $: $, el: el, CROSS: CROSS, shutButton: shutButton, frameCode: frameCode, spin: spin, api: api, symbol: symbol, kmText: kmText, choice: choice,
     redBolt: redBolt, twice: twice, cross: cross, failed: failed, paint: paint, onEscape: onEscape, onOutside: onOutside, steps: steps };
 }());

@@ -463,9 +463,12 @@ option { background-color: var(--bg); color: var(--ink); }
 #porty a, #porty span { display: inline-block; }  /* adres łamie się w całości, po przecinku */
 .wejscie > * { margin: 0 calc(10px * var(--s)) calc(8px * var(--s)) 0; }
 .wejscie .check { margin-right: 0; }
-.wejscie label:not(.check) { display: flex; align-items: center; }
+.wejscie label:not(.check) { display: flex; align-items: center; justify-content: space-between; min-width: calc(170px * var(--t)); }  /* pola obu portów w jednej linii */
+.wejscie input[type=number] { width: 6.5em; margin-left: calc(6px * var(--s)); }
+#mail-state:empty { display: none; }
 .wejscie input:disabled, .wejscie button:disabled { opacity: .45; }
-.haslo-zapis { display: flex; align-items: center; margin-top: calc(-6px * var(--s)); }
+.haslo-zapis { display: flex; align-items: center; margin-bottom: calc(8px * var(--s)); }
+.haslo-zapis label { margin: 0 calc(10px * var(--s)) 0 0; }
 #telefon-haslo[type=text] { width: calc(20ch + 40px * var(--u, 1)); }  /* podejrzane hasło ma być widać całe */
 #telefon-pokaz { margin-right: calc(10px * var(--s)); }
 #telefon-pokaz .ico { display: block; stroke-width: 1.4; }
@@ -476,19 +479,25 @@ option { background-color: var(--bg); color: var(--ink); }
 .hint { margin: calc(4px * var(--s)) 0 calc(8px * var(--s)); color: var(--dim); font-size: calc(12.5px * var(--t)); }
 /* „Zapisz” na dole sekcji, z prawej, wyszarzony, gdy nie ma czego zapisać; przy
    niezapisanych zmianach jest czerwony z białym napisem, w każdym motywie tak samo, a po zapisie jest przy nim przez chwilę „✓ Zapisano” */
-.zapisywanie { clear: both; padding-top: calc(8px * var(--s)); text-align: right; }
+/* wiersz z „Zapisz”: z lewej to, co należy do sekcji (.z-lewej), z prawej rączka, „Zapisz” i „Anuluj”. Miejsce pod
+   przyklejonym wierszem jest zawsze (i oddane ujemnym marginesem), żeby sekcja nie rosła, gdy pojawia się „Anuluj” */
+.zapisywanie { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; clear: both; margin-bottom: -4px; padding: calc(8px * var(--s)) 0 4px; }
+.zapisywanie > * { order: 2; }
+.zapisywanie > .z-lewej { order: 0; margin: 0 auto 0 0; }
 :root .section.section.zmienione > summary { color: #c0392b; }  /* także po rozwinięciu: widać, czego ktoś nie zapisał */
 .zapisz { margin: 0; }
+.przywroc { display: none; margin: 0 0 0 calc(8px * var(--s)); }
+.zmienione .przywroc { display: inline-block; }
 :root .zmienione .zapisz:not(:disabled) { border-color: #c0392b; background: #c0392b; color: #fff; }
 /* czerwona rączka z palcem w stronę „Zapisz”, dopóki zmiany nie są zapisane; jasny obrys odcina ją od ciemnych motywów */
-.zmienione .zapisywanie::before { content: ''; display: inline-block; width: calc(26px * var(--t)); height: calc(22px * var(--t)); margin-right: calc(6px * var(--s)); vertical-align: middle; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22'%3E%3Cpath fill='%23c0392b' stroke='%23fff' stroke-width='1.2' stroke-linejoin='round' d='M1 7.500H6L10.500 3a1.600 1.600 0 0 1 2.400 2.200L11 7.500H23a1.800 1.800 0 0 1 0 3.600H16.500a1.500 1.500 0 0 1 0 3H16a1.400 1.400 0 0 1 0 2.800H15.300a1.300 1.300 0 0 1 0 2.600H9L6 17.500H1z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.zmienione .zapisywanie::before { content: ''; order: 1; display: inline-block; width: calc(26px * var(--t)); height: calc(22px * var(--t)); margin-right: calc(6px * var(--s)); vertical-align: middle; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22'%3E%3Cpath fill='%23c0392b' stroke='%23fff' stroke-width='1.2' stroke-linejoin='round' d='M1 7.500H6L10.500 3a1.600 1.600 0 0 1 2.400 2.200L11 7.500H23a1.800 1.800 0 0 1 0 3.600H16.500a1.500 1.500 0 0 1 0 3H16a1.400 1.400 0 0 1 0 2.800H15.300a1.300 1.300 0 0 1 0 2.600H9L6 17.500H1z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .zapisano { display: none; margin: 0 calc(8px * var(--s)); color: var(--dek-ok); font-weight: 600; }
 .zapisane .zapisano { display: inline; }
 .sizes-window .row { flex-wrap: wrap; align-items: center; }
 .zapis { display: block; margin-bottom: calc(8px * var(--s)); color: var(--bad); }  /* błąd zapisu, pod tytułem */
 .zapis:empty { display: none; }
 /* w długiej sekcji „Zapisz” trzyma się dolnej krawędzi listy, gdy jest co zapisać */
-.zmienione > .zapisywanie, .zapisane > .zapisywanie { position: -webkit-sticky; position: sticky; bottom: 0; z-index: 1; padding-bottom: calc(4px * var(--s)); background: linear-gradient(var(--tlo), var(--tlo)) var(--bg); }
+.zmienione > .zapisywanie, .zapisane > .zapisywanie { position: -webkit-sticky; position: sticky; bottom: 0; z-index: 1; background: linear-gradient(var(--tlo), var(--tlo)) var(--bg); }
 
 .row { display: flex; }
 .row > * + * { margin-left: calc(8px * var(--s)); }
@@ -1205,7 +1214,9 @@ input[type=checkbox], input[type=radio] { width: calc(18px * var(--u, 1)); heigh
 :root.stalowy { --bg: #5c6670; --soft: #68737e; --line: #8c97a0; --ink: #ffffff; --dim: #e2e8ec; --bar: #292f36; --ramka: #30363d; --radio: #ffffff; --net: #cad1d8; --accent: #eceff2; --bad: #ffd0c8; }
 .stalowy #pasek { --p-bg: #292f36; --p-ink: #ffffff; --p-dim: #bfc6cd; --p-glow: #eceff2; --p-line: #ffffff1f; --p-radio: #ffffff; --p-aprsis: #c1c9d1; --p-nadane: #eceff2; }
 
-.leaflet-tooltip .write-tip { display: block; margin-top: calc(7px * var(--s)); pointer-events: auto; cursor: pointer; }
+.leaflet-tooltip .tip-buttons { display: flex; margin-top: calc(7px * var(--s)); }
+.leaflet-tooltip .write-tip { height: calc(28px * var(--u)); margin: 0 calc(8px * var(--s)) 0 0; padding-top: 0; padding-bottom: 0; pointer-events: auto; cursor: pointer; }
+.leaflet-tooltip .write-tip .ico { display: block; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
 
 /* Części okna z własną wielkością: w środku nich --t, --u i --m znaczą co innego */
 .mini { --pk: .7; }  /* telefon: guziki mapy mniejsze; w „Ustawieniach dodatkowych” to nadal 100% */
