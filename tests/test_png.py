@@ -33,10 +33,10 @@ class PngTest(unittest.TestCase):
     def test_bity_i_szarosci(self):
         two = {'w': 8, 'h': 8, 'bits': base64.b64encode(b'\x80' + b'\0' * 7).decode()}
         width, height, rows = pixels(png.encode(two))
-        self.assertEqual((width, height), (32, 32))
-        self.assertEqual(list(rows[0][:5]), [0, 0, 0, 0, 255])
+        self.assertEqual((width, height), (8, 8))
+        self.assertEqual(list(rows[0][:2]), [0, 255])
         grey = {'w': 128, 'h': 1, 'levels': 4, 'bits': base64.b64encode(bytes(bytearray([0, 1, 2, 3] * 32))).decode()}
-        self.assertEqual(list(pixels(png.encode(grey))[2][0][:16:4]), [255, 170, 85, 0])
+        self.assertEqual(list(pixels(png.encode(grey))[2][0][:4]), [255, 170, 85, 0])
 
     def test_znak_z_eteru_i_bez_nadpisywania(self):
         image = {'w': 8, 'h': 8, 'bits': base64.b64encode(b'\0' * 8).decode()}

@@ -41,6 +41,8 @@
   <symbol id="i-z-compose" viewBox="0 0 16 16"><path d="M2 14l1-4 8-8 3 3-8 8zM9.500 3.500l3 3M9 14.500h6"/></symbol>
   <symbol id="i-z-beacons" viewBox="0 0 16 16"><path d="M8 7v8M5.500 15h5M8 6a.8.800 0 1 0 0-1.600a.8.800 0 0 0 0 1.600zM5.200 8a4 4 0 0 1 0-5.600M10.800 2.400a4 4 0 0 1 0 5.600M3 10a7 7 0 0 1 0-9.600M13 .400a7 7 0 0 1 0 9.600"/></symbol>
   <symbol id="i-z-bulletins" viewBox="0 0 16 16"><path d="M2 6v4h2.5l7 4V2l-7 4zM14 6v4M4.5 10v4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 16 16"><path d="M8 14.500a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM8 7.300v4M8 4.800v.200"/></symbol>
+  <symbol id="i-kopiuj" viewBox="0 0 16 16"><path d="M5.5 5.5h8v8.500h-8zM3 10.500h-.5v-8.500h8v1"/></symbol>
   <symbol id="i-z-frames" viewBox="0 0 16 16"><path d="M2 3.5h12M2 6.5h8M2 9.5h12M2 12.5h8"/></symbol>
   <symbol id="i-z-console" viewBox="0 0 16 16"><path d="M1.5 2.5h13v11h-13zM4 6l2.5 2L4 10M8 10.5h4"/></symbol>
   <symbol id="i-z-weather" viewBox="0 0 16 16"><path d="M3 8.200a2.600 2.600 0 1 1 4.700-2.100M5 .800v1.300M.800 5h1.300M2 2l.9.900M8.200 2l-.9.900M6 14.800a2.700 2.700 0 0 1-.2-5.400a3.600 3.600 0 0 1 6.900.400a2.500 2.500 0 0 1-.3 5z"/></symbol>
@@ -200,9 +202,12 @@
     <h2 id="photo-title">Obrazek</h2>
     <div class="obrazek">
       <canvas id="photo" role="img" aria-labelledby="photo-title"></canvas>
-      <button type="button" class="pobierz" id="photo-download" title="Pobierz obrazek" aria-label="Pobierz obrazek"><svg class="ico" aria-hidden="true"><use xlink:href="#i-pobierz"/></svg></button>
     </div>
-    <div class="row"><button type="button" class="main" id="photo-save">Zapisz</button><button type="button" id="photo-close">Zamknij</button></div>
+    <div class="row">
+      <button type="button" class="z-ikona" id="photo-png" title="Pobierz jako PNG"><svg class="ico" aria-hidden="true"><use xlink:href="#i-pobierz"/></svg><span>PNG</span></button>
+      <button type="button" class="z-ikona" id="photo-zip" title="Pobierz wypowiedź (ZIP)"><svg class="ico" aria-hidden="true"><use xlink:href="#i-pobierz"/></svg><span>ZIP</span></button>
+      <button type="button" id="photo-close">Zamknij</button>
+    </div>
   </div>
 </div>
 <div id="beacon-dialog" class="veil" hidden>
@@ -347,7 +352,7 @@
       <p class="empty" id="chats-empty">Nie ma jeszcze rozmów. Naciśnij kopertę i napisz pierwszą depeszę.</p>
     </div>
     <div class="tab" id="tab-chat" hidden>
-      <div class="chat-head"><button id="chat-back" type="button">Powrót</button><strong id="chat-peer"></strong> <button type="button" class="z-ikona" id="chat-clear" title="Wyczyść rozmowę" aria-label="Wyczyść rozmowę"><svg class="ico" aria-hidden="true"><use xlink:href="#i-miotla"/></svg></button><button type="button" id="chat-text">Kopiuj rozmowę</button></div>
+      <div class="chat-head"><button id="chat-back" type="button">Powrót</button><strong id="chat-peer"></strong> <button type="button" class="z-ikona" id="chat-clear" title="Wyczyść rozmowę" aria-label="Wyczyść rozmowę"><svg class="ico" aria-hidden="true"><use xlink:href="#i-miotla"/></svg></button><button type="button" class="z-ikona" id="chat-text" title="Kopiuj rozmowę" aria-label="Kopiuj rozmowę"><svg class="ico" aria-hidden="true"><use xlink:href="#i-kopiuj"/></svg></button><button type="button" class="z-ikona" id="chat-zip" title="Pobierz rozmowę (ZIP)" aria-label="Pobierz rozmowę (ZIP)"><svg class="ico" aria-hidden="true"><use xlink:href="#i-pobierz"/></svg></button></div>
       <details id="chat-options"><summary id="chat-path"></summary>
         <form id="chat-path-form">
           <label class="check"><input type="checkbox" name="own"> Własna ścieżka tej rozmowy</label>
@@ -820,6 +825,7 @@
 <script src="foto.js"></script>
 <script src="wysylka.js"></script>
 <script src="znaczki.js"></script>
+<script src="paczka.js"></script>
 <script src="depesze.js"></script>
 <script src="zakladki.js"></script>
 <script src="odczyt.js"></script>

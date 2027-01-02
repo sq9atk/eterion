@@ -52,6 +52,8 @@
 <li><b>Meteo</b>: historia pogody każdej stacji z ostatniej doby.</li>
 <li><b>Wygląd</b>: motyw „APRSdroid jasny”, stałe kolory ikonek eteru i netu, prostsze ustawienia wielkości.</li>
 <li><b>Dostęp zdalny</b>: https, a przy dwóch portach każdy wpuszcza tylko ze swojej strony.</li>
+<li><b>Rozmowy</b>: kopiowanie do schowka i zapis w ZIP-ie, całej rozmowy albo jednej wypowiedzi, powiększanie obrazka i pytanie, gdzie zapisać plik.</li>
+<li><b>Wykresy</b> pogody i telemetrii, <b>pinezka</b> beacona na mapie i <b>Anuluj</b> w Ustawieniach.</li>
 </ul>
 
 <h2>Czego potrzebujesz</h2>
@@ -154,7 +156,7 @@ KISSPORT 8001</pre>
 <h2>Jak działają Ustawienia</h2>
 <figure class="prawo"><img src="{{ZRZUTY}}/ustawienia.jpg"><figcaption>Zakładka Ustawienia.</figcaption></figure>
 <p>Opcje są w rozwijanych sekcjach. Otwarta jest zawsze jedna: rozwinięcie następnej zwija poprzednią.</p>
-<p>Każda sekcja z opcjami ma na dole własny przycisk <b>Zapisz</b>, który zapisuje tylko ją. Enter w polu robi to samo. Przy niezapisanych zmianach przycisk ma czerwony napis i ramkę, a zwinięta sekcja czerwony tytuł; wpisane wartości czekają w niej także po zwinięciu. Po zapisie obok pokazuje się „✓ Zapisano”.</p>
+<p>Każda sekcja z opcjami ma na dole własny przycisk <b>Zapisz</b>, który zapisuje tylko ją. Enter w polu robi to samo. Przy niezapisanych zmianach przycisk ma czerwony napis i ramkę, a zwinięta sekcja czerwony tytuł; wpisane wartości czekają w niej także po zwinięciu. Po zapisie obok pokazuje się „✓ Zapisano”. <b>Anuluj</b> przy niezapisanych zmianach przywraca poprzednie wartości.</p>
 <p>Motyw i mapę widać od razu po wyborze, ale na stałe zapisuje je dopiero <b>Zapisz</b>; język zmienia się po zapisie. Od razu działają przyciski na mapie i zmiana trybu pracy. Po dłuższej przerwie (5 minut) wszystkie sekcje są zwinięte. Beacony mają własną zakładkę.</p>
 <h2>Pasek statusu</h2>
 <figure><img src="{{ZRZUTY}}/pasek.jpg"></figure>
@@ -197,7 +199,7 @@ KISSPORT 8001</pre>
 <p>Kliknięcie stacji otwiera szczegóły: opis, status, odległość i azymut, pozycję, prędkość i kurs, wysokość, ścieżkę, liczbę ramek i ostatnie z nich. Stąd możesz:</p>
 <p>Na górze szczegółów jest belka ze znakiem i czerwoną chorągiewką, a niżej <b>Inne SSID tego znaku</b> oraz przyciski <b>aprs.fi</b> i <b>QRZ.com</b>.</p>
 <ul><li><b>wysłać depeszę</b> przyciskiem <b>Wyślij depeszę</b>,</li><li><b>wysłać komuś kartę tej stacji</b> przyciskiem <b>Wyślij kartę depeszą</b>,</li><li><b>odpytać stację</b> przyciskiem <b>Odpytaj</b> (pozycja, status, kogo słyszy…),</li><li><b>zablokować</b> ją albo <b>pokazać na mapie</b>.</li></ul>
-<p>Czas przy napisie <b>stacje</b> (nad listą stacji) i w zakładce Ramki to ten sam wybór: na mapie i na listach zostaje tylko to, co przyszło w ostatnich 10 lub 30 minutach, 1, 2 lub 24 godzinach, albo wszystko („bez limitu”). <b>ślady</b> osobno ograniczają kreski na mapie. Na początku jedno i drugie jest z 30 minut. <b>Ustawienia → Wygląd i język → Przypnij filtry na listach</b> sprawia, że filtry nie znikają przy przewijaniu listy.</p>
+<p>Na listach filtry są zwinięte pod wierszem <b>Filtry</b>, a program pamięta, czy je rozwinięto. Czas przy napisie <b>stacje</b> (nad listą stacji) i w zakładce Ramki to ten sam wybór: na mapie i na listach zostaje tylko to, co przyszło w ostatnich 10 lub 30 minutach, 1, 2 lub 24 godzinach, albo wszystko („bez limitu”). <b>ślady</b> osobno ograniczają kreski na mapie. Na początku jedno i drugie jest z 30 minut. <b>Ustawienia → Wygląd i język → Przypnij filtry na listach</b> sprawia, że filtry nie znikają przy przewijaniu listy.</p>
 <p>Czerwona <b>chorągiewka</b> przy wierszu listy (Stacje, Meteo, Telemetria, Ramki, Ustawienia → Flood) przenosi mapę na tę stację, a lista zostaje otwarta.</p>
 <p>Gwiazdka w ścieżce, np. <code>SR9DEM*</code>, oznacza digi, które ramkę powtórzyło. <b>Powrót</b> wraca do listy.</p>
 <h2>Szukanie</h2>
@@ -229,14 +231,14 @@ KISSPORT 8001</pre>
 <h1>Depesze</h1>
 <figure class="prawo"><img src="{{ZRZUTY}}/rozmowy.jpg"><figcaption>Lista rozmów.</figcaption></figure>
 <p>Zakładka <b>Depesze</b> to rozmowy z innymi stacjami. Liczba przy nazwie oznacza nieprzeczytane, a lista pokazuje, kto z kim rozmawia („od … do …”), i ostatnią treść każdej rozmowy. Czerwony piorun na zakładce znaczy, że coś się jeszcze wysyła; po najechaniu widać co i ile zostało.</p>
-<ol><li>Kliknij <b>Nowa depesza</b> (albo wybierz stację i <b>Wyślij depeszę</b> na jej karcie).</li><li>W polu <b>Pisz jako</b> wybierz, z którego znaku piszesz (stacji albo beacona), wpisz znak rozmówcy, w razie potrzeby zmień ścieżkę, zaznacz <b>eter</b> i <b>net</b> i kliknij <b>Rozpocznij</b>.</li><li>Pod rozmową kliknij ikonkę ołówka (<b>Napisz depeszę</b>), napisz treść w okienku i kliknij <b>Wyślij</b>. Druga ikonka wysyła obrazek.</li></ol>
-<div class="rzad"><figure><img src="{{ZRZUTY}}/nowa-rozmowa.jpg"><figcaption>Okienko nowej depeszy.</figcaption></figure><figure><img src="{{ZRZUTY}}/pisanie.jpg"><figcaption>Okienko pisania depeszy.</figcaption></figure></div>
-<p>W okienku depeszy zaznaczasz, którędy idzie ta rozmowa: <b>eter</b>, <b>net</b> albo obie drogi; wybór działa od razu i zostaje zapamiętany. Ścieżkę zmienisz ikonką obok przycisku <b>Wyślij</b> albo po rozwinięciu wiersza „Ścieżka” nad rozmową. Gdy którejś drogi teraz nie ma, jej ikonka jest szara, ale można ją zaznaczyć. Wybór dróg obejmuje depesze, potwierdzenia i obrazki.</p>
+<ol><li>Kliknij <b>Nowa depesza</b> (albo wybierz stację i <b>Wyślij depeszę</b> na jej karcie).</li><li>W polu <b>Pisz jako</b> wybierz, z którego znaku piszesz (stacji albo beacona), wpisz znak rozmówcy, w razie potrzeby zmień ścieżkę, zaznacz <b>eter</b> i <b>net</b> i kliknij <b>Rozpocznij</b>.</li><li>Na komputerze napisz treść w polu pod rozmową i kliknij <b>Wyślij</b>; w telefonie <b>Wyślij</b> otwiera najpierw okienko do pisania. Ikonka obok wysyła obrazek.</li></ol>
+<div class="rzad"><figure><img src="{{ZRZUTY}}/nowa-rozmowa.jpg"><figcaption>Okienko nowej depeszy.</figcaption></figure><figure><img src="{{ZRZUTY}}/pisanie.jpg"><figcaption>Pisanie depeszy.</figcaption></figure></div>
+<p>Pod ikonką <b>Opcje</b> przy polu depeszy zaznaczasz, którędy idzie ta rozmowa: <b>eter</b>, <b>net</b> albo obie drogi; wybór działa od razu i zostaje zapamiętany. Ścieżkę zmienisz ikonką obok przycisku <b>Wyślij</b> albo po rozwinięciu wiersza „Ścieżka” nad rozmową. Gdy którejś drogi teraz nie ma, jej ikonka jest szara, ale można ją zaznaczyć. Wybór dróg obejmuje depesze, potwierdzenia i obrazki.</p>
 <p class="uwaga">W zwykłych depeszach, biuletynach i opisie beacona program zawsze zamienia polskie litery (ż na z). Tekst wysłany z <b>Kompresją</b> zachowuje je.</p>
 <h2>Chmurka i stan depeszy</h2>
-<p>Twoje depesze stoją po prawej, rozmówcy po lewej. U góry chmurki widać, kto do kogo napisał, a w rogu godzinę z datą, ikonki eteru i netu (droga w dymku po najechaniu), ikonka <b>Pakiety</b> z ramkami tej depeszy i <b>✕</b>, który po drugim kliknięciu usuwa tę jedną depeszę. Kliknięcie w znak rozmówcy otwiera szczegóły jego stacji.</p>
+<p>Twoje depesze stoją po prawej, rozmówcy po lewej. U góry chmurki widać, kto napisał, a przy znaku ikonki eteru i netu (droga w dymku po najechaniu). Z prawej są ikonki: <b>Kopiuj wypowiedź</b>, <b>Pobierz wypowiedź (ZIP)</b>, <b>Pakiety</b> z ramkami tej depeszy i <b>✕</b>, który po drugim kliknięciu usuwa tę jedną depeszę. Przy obrazku i depeszy wysłanej w częściach jest jeszcze <b>i</b>: pokazuje liczbę ramek, a przy obrazku także rozmiar, liczbę odcieni i kompresję. Godzina stoi na dole chmurki, datę widać po najechaniu na nią. Kliknięcie w znak rozmówcy otwiera szczegóły jego stacji.</p>
 <p>Pod treścią widać stan: „wysłane, czeka na potwierdzenie”, a potem „potwierdził” (przy obrazku i długiej wiadomości „odebrał”). Pierwszy ptaszek to wysłanie, drugi potwierdzenie. Program sam potwierdza depesze przychodzące i ponawia własne, a ponawianie można przerwać.</p>
-<p>Depesza, która przez ponad godzinę nie mogła wyjść (wyłączony komputer, nadawanie albo Direwolf), nie idzie już sama. Czeka z przyciskiem <b>Wyślij ponownie</b>. <b>Wyczyść</b> w rozmowie i ✕ na liście rozmów usuwają całą rozmowę, a <b>Usuń wszystkie depesze</b> nad listą wszystkie naraz; dziennik na dysku zostaje. <b>Pobierz jako tekst</b> zapisuje rozmowę do pliku.</p>
+<p>Depesza, która przez ponad godzinę nie mogła wyjść (wyłączony komputer, nadawanie albo Direwolf), nie idzie już sama. Czeka z przyciskiem <b>Wyślij ponownie</b>. <b>Wyczyść</b> w rozmowie i ✕ na liście rozmów usuwają całą rozmowę, a <b>Usuń wszystkie depesze</b> nad listą wszystkie naraz; dziennik na dysku zostaje. Obok miotły nad rozmową są dwie ikonki: <b>Kopiuj rozmowę</b> wkłada ją do schowka jako tekst, a <b>Pobierz rozmowę (ZIP)</b> zapisuje plik ZIP z zapisem rozmowy i jej obrazkami w PNG. Program pyta, gdzie zapisać plik (w przeglądarce bez takiego okienka decydują jej ustawienia pobierania).</p>
 <p class="uwaga"><b>Wskazówka:</b> stan „wysłane” wymaga Direwolfa 1.6 lub nowszego przez AGWPE. W innych przypadkach zobaczysz „w Direwolfie”.</p>
 <h2>Depesza do siebie</h2>
 <figure class="prawo"><img src="{{ZRZUTY}}/rozmowa.jpg"><figcaption>Rozmowa z potwierdzeniem.</figcaption></figure>
@@ -246,7 +248,7 @@ KISSPORT 8001</pre>
 <h2>Długie wiadomości i kompresja</h2>
 <div class="blok"><figure class="prawo"><img src="{{ZRZUTY}}/dluga.jpg"><figcaption>Długa wiadomość z kompresją.</figcaption></figure>
 <p>Jedna depesza APRS ma najwyżej 67 znaków. Dłuższy tekst, do 500 znaków, program sam dzieli na kilka depesz, a Eterion u odbiorcy skleja je w jedną chmurkę. Inne programy pokażą je osobno.</p>
-<p><b>Kompresja</b> w okienku depeszy pozwala wysłać do 5000 znaków w dużo mniejszej liczbie ramek, np. ponad tysiąc znaków w kilku ramkach zamiast w kilkunastu. Zaznaczenie zapamiętuje się osobno dla każdej rozmowy. <b>Długość ramki</b> wybiera się jak przy obrazkach: 32, 64, 128 albo 256 bajtów. Gdy kompresja nic nie daje, wiadomość idzie zwyczajnie.</p>
+<p><b>Kompresja</b> pod <b>Opcjami</b> pozwala wysłać do 5000 znaków w dużo mniejszej liczbie ramek, np. ponad tysiąc znaków w kilku ramkach zamiast w kilkunastu. Zaznaczenie zapamiętuje się osobno dla każdej rozmowy. <b>Długość ramki</b> wybiera się jak przy obrazkach: 32, 64, 128 albo 256 bajtów. Gdy kompresja nic nie daje, wiadomość idzie zwyczajnie.</p>
 <p>Zgubione części odbiorca zamawia sam, tak jak przy obrazkach. Pod polem widać, ile znaków zostało do limitu, a liczbę ramek program pokazuje po kliknięciu <b>Wyślij</b>, gdy skompresuje tekst.</p>
 <p class="uwaga wazne"><b>Zgodność:</b> tekst z kompresją odczyta tylko Eterion 1.5.0 lub nowszy (w ramkach krótszych niż 256 bajtów: 1.8.0 lub nowszy), a obie strony muszą mieć włączone nadawanie. Gdy rozmówca używa innego programu, Eterion o tym ostrzega. To nie jest szyfrowanie: sposób zapisu jest jawny.</p></div>
 
@@ -321,14 +323,14 @@ KISSPORT 8001</pre>
 <div class="blok">
 <figure class="prawo"><img src="{{ZRZUTY}}/obrazek-u-odbiorcy.jpg"><figcaption>Tak obrazek widzi odbiorca.</figcaption></figure>
 <p>Obrazek wysłany na własny znak tylko pojawia się w rozmowie, bez nadawania. Tak najłatwiej zobaczyć, co dostanie rozmówca.</p>
-<p>Każdy odebrany obrazek zapisuje się jako PNG w <code>~/.eterion/obrazki</code>, z datą, godziną i znakiem nadawcy w nazwie. Usunięcie rozmowy nie kasuje plików. Ikonka ze strzałką w rogu obrazka zapisuje go w katalogu „Pobrane”.</p>
+<p>Każdy odebrany obrazek zapisuje się jako PNG w <code>~/.eterion/obrazki</code>, z datą, godziną i znakiem nadawcy w nazwie. Usunięcie rozmowy nie kasuje plików. Ikonka ze strzałką w rogu obrazka pobiera go jako PNG, punkt w punkt. Kliknięcie w obrazek (w telefonie na miniaturze jest lupka) otwiera powiększenie z przyciskami <b>PNG</b> i <b>ZIP</b>.</p>
 <p class="uwaga"><b>Obrazki na maila:</b> gdy włączone są maile z depesz, każdy odebrany obrazek przychodzi też osobnym mailem „APRS: obrazek od ZNAK” z plikiem PNG w załączniku. Obrazek wysłany na własny znak również, więc tak sprawdzisz to bez radia. W trybie interfejsu pliki i maile powstają na serwerze.</p>
 </div>
 <p class="drobne">Zdjęcia przykładowe: zbiór scikit-image (licencja CC0).</p>
 
 <h1>Beacon i ścieżki</h1>
 <figure class="prawo"><img src="{{ZRZUTY}}/u-beacony.jpg"><figcaption>Zakładka Beacony.</figcaption></figure>
-<p><b>Beacon</b> co ustalony czas nadaje Twoją pozycję, ikonkę i opis. Beacony mają własną zakładkę <b>Beacony</b>, obok Depesz; otwiera ją też przycisk <b>Beacon</b> na górnej belce. Na liście pole przy każdym włącza nadawanie co ustalony czas, ✕ usuwa, a kliknięcie w beacon otwiera okno z jego ustawieniami i mapką do wskazania pozycji: na komputerze kliknięciem, w telefonie celownikiem i przyciskiem <b>Ustaw</b>. Na mapce są przyciski pełnego ekranu i „Moja lokalizacja”. <b>Domyślny</b> (pole w oknie beacona, najwyżej jeden; na liście ma ptaszek ✓) to ten, który nadaje przycisk na górnej belce, a <b>piorun</b> w wierszu nadaje od razu ten jeden. Pierwszy, z Twoim znakiem, program dodaje sam po zapisaniu znaku i położenia stacji; na początku jest wyłączony. Po zmianie znaku w <b>Moja stacja</b> dostaje nowy znak, a gdy stoi tam, gdzie stacja, przesuwa się razem z nią.</p>
+<p><b>Beacon</b> co ustalony czas nadaje Twoją pozycję, ikonkę i opis. Beacony mają własną zakładkę <b>Beacony</b>, obok Depesz; otwiera ją też przycisk <b>Beacon</b> na górnej belce. Na liście pole przy każdym włącza nadawanie co ustalony czas, ✕ usuwa, a kliknięcie w beacon otwiera okno z jego ustawieniami i mapką do wskazania pozycji: na komputerze kliknięciem, w telefonie celownikiem i przyciskiem <b>Ustaw</b>. Na mapce są przyciski pełnego ekranu i „Moja lokalizacja”. <b>Domyślny</b> (pole w oknie beacona, najwyżej jeden; na liście ma ptaszek ✓) to ten, który nadaje przycisk na górnej belce, a <b>piorun</b> w wierszu nadaje od razu ten jeden. <b>Pinezka</b> w wierszu pokazuje beacon na mapie. Pierwszy, z Twoim znakiem, program dodaje sam po zapisaniu znaku i położenia stacji; na początku jest wyłączony. Po zmianie znaku w <b>Moja stacja</b> dostaje nowy znak, a gdy stoi tam, gdzie stacja, przesuwa się razem z nią.</p>
 <p>Przycisk z <b>piorunem</b> na górze nadaje od razu beacon domyślny. Gdy żaden nie jest zaznaczony, otwiera zakładkę Beacony z prośbą o zaznaczenie. Po nadaniu piorun świeci chwilę na czerwono. Częściej niż co 30 sekund digi i tak nie powtórzą ramki, więc po zbyt wczesnym kliknięciu przycisk odlicza.</p>
 <table class="obok">
 <tr><th>eter</th><td>Nadawanie przez radio.</td></tr>
@@ -401,7 +403,7 @@ KISSPORT 8001</pre>
 <h1>Meteo, Telemetria, Ramki, Kreator, Monitor</h1>
 <h2>Meteo i Telemetria</h2>
 <div class="rzad"><figure><img src="{{ZRZUTY}}/meteo.jpg"><figcaption>Meteo: ostatnie raporty stacji pogodowych.</figcaption></figure><figure><img src="{{ZRZUTY}}/telemetria.jpg"><figcaption>Telemetria: ostatnie odczyty.</figcaption></figure></div>
-<p><b>Meteo</b> pokazuje temperaturę, wilgotność, ciśnienie, wiatr z porywami i opady. <b>Historia pogody</b> pod stacją rozwija jej starsze raporty z ostatniej doby, najwyżej jeden na 5 minut; ta sama lista jest w szczegółach stacji. <b>Telemetria</b> to odczyty z ramek <code>T#</code> i z komentarzy pozycji. Nazwy kanałów, jednostki i przeliczniki pojawiają się po odebraniu od stacji ramek <code>PARM</code>, <code>UNIT</code>, <code>EQNS</code> i <code>BITS</code>; do tego czasu widać surowe liczby.</p>
+<p><b>Meteo</b> pokazuje temperaturę, wilgotność, ciśnienie, wiatr z porywami i opady. <b>Historia pogody</b> pod stacją rozwija jej starsze raporty z ostatniej doby, najwyżej jeden na 5 minut; ta sama lista jest w szczegółach stacji. Przyciski <b>Wykresy pogody</b> i <b>Telemetria</b> w szczegółach stacji i w jej chmurce na mapie otwierają wykresy z ostatniej doby. <b>Telemetria</b> to odczyty z ramek <code>T#</code> i z komentarzy pozycji. Nazwy kanałów, jednostki i przeliczniki pojawiają się po odebraniu od stacji ramek <code>PARM</code>, <code>UNIT</code>, <code>EQNS</code> i <code>BITS</code>; do tego czasu widać surowe liczby.</p>
 <p>W obu zakładkach pole u góry szuka w treści całych słów (gwiazdka zastępuje dowolne znaki), a lista obok wybiera, z jakiego czasu pokazywać raporty.</p>
 <h2>Ramki</h2>
 <div class="blok">
@@ -547,11 +549,11 @@ sudo ufw allow 8073/udp</pre></li>
 <tr><th>Panel nie odpowiada</th><td>Sprawdź, czy Eterion na serwerze działa i czy port panelu się zgadza.</td></tr></table>
 
 <h1>Wygląd, powiększanie, dźwięki</h1>
-<h2>Osiem motywów (Ustawienia → Wygląd i język)</h2>
+<h2>Siedem motywów (Ustawienia → Wygląd i język)</h2>
 <div class="rzad"><figure><img src="{{ZRZUTY}}/motyw-jasny.jpg"><figcaption>Jasny</figcaption></figure><figure><img src="{{ZRZUTY}}/motyw-stalowy.jpg"><figcaption>Stalowy</figcaption></figure></div>
 <div class="rzad"><figure><img src="{{ZRZUTY}}/motyw-ciemny.jpg"><figcaption>Ciemny</figcaption></figure><figure><img src="{{ZRZUTY}}/motyw-morski.jpg"><figcaption>Morski</figcaption></figure></div>
 <div class="rzad"><figure><img src="{{ZRZUTY}}/motyw-wojskowy.jpg"><figcaption>Wojskowy</figcaption></figure><figure><img src="{{ZRZUTY}}/motyw-aprsdroid.jpg"><figcaption>APRSdroid</figcaption></figure></div>
-<div class="rzad"><figure><img src="{{ZRZUTY}}/motyw-aprsdroid-jasny.jpg"><figcaption>APRSdroid jasny</figcaption></figure><figure><img src="{{ZRZUTY}}/motyw-eterion-jasny.jpg"><figcaption>Eterion</figcaption></figure></div>
+<div class="rzad"><figure><img src="{{ZRZUTY}}/motyw-aprsdroid-jasny.jpg"><figcaption>APRSdroid jasny</figcaption></figure></div>
 <figure class="prawo"><img src="{{ZRZUTY}}/u-wyglad.jpg"><figcaption>Ustawienia: Wygląd i język.</figcaption></figure>
 <p>Motyw zmienia wygląd okna od razu po wyborze. <b>APRSdroid</b> (ciemny i jasny) wygląda jak aplikacja na telefonie: na liście stacji obok odległości jest strzałka kierunku, a pod nią godzina odbioru. Motyw nie zmienia mapy. <b>Język</b> to polski albo angielski; dopóki nie wybierzesz, program jest po angielsku.</p>
 <p>Okno programu nie ma ramki systemu. Na końcu górnej belki są jego przyciski: czterostrzałka do przesuwania (działa też puste miejsce belki), minimalizacja, powiększenie i zamknięcie. Rozmiar zmienia się za brzeg albo róg okna. Okienka w programie przesuwa się czterostrzałką albo za tytuł, zamyka krzyżykiem lub kliknięciem przygaszonego tła i rozciąga za każdy róg. Program pamięta rozmiar i miejsce okna z ostatniego zamknięcia (w Waylandzie sam rozmiar). Ramkę przywraca odznaczenie <b>Ukryj ramkę okna</b>.</p>

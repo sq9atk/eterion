@@ -72,18 +72,6 @@ class Web(unittest.TestCase):
         r = c.getresponse()
         return r.status, r.read()
 
-    def test_pobranie_obrazka(self):
-        data = {'w': 8, 'h': 8, 'levels': 3, 'bits': base64.b64encode(bytes([2] * 64)).decode(), 'peer': '../SQ9X', 'ts': 0}
-        with mock.patch('eterion.png.downloads', return_value=self.dir):
-            status, body = self.ask('POST', '/tryb/obrazek', json.dumps(data), Content_Type='application/json')
-            self.assertEqual(status, 200)
-            path = json.loads(body.decode())['path']
-            self.assertEqual(os.path.dirname(path), self.dir)
-            with open(path, 'rb') as f:
-                self.assertEqual(f.read(8), b'\x89PNG\r\n\x1a\n')
-            for bad in ({'bits': 'x'}, {'w': 9999}, {'ts': 'nan'}, {'ts': None}):
-                self.assertEqual(self.ask('POST', '/tryb/obrazek', json.dumps(dict(data, **bad)), Content_Type='application/json')[0], 400, bad)
-
     def test_obrazek_z_menedzera_plikow(self):
         path = os.path.join(self.dir, 'zdjęcie.png')
         with open(path, 'wb') as f:

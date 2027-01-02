@@ -14,7 +14,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from socketserver import ThreadingMixIn
 
-from . import aktualizacja, autostart, BUILD, SERVER_NAMES, VERSION, console, dzwiek, komputer, library, mapget, modes, png, podsluch, pomoc, remote, szukaj, tlo, tray, tunnel, widok
+from . import aktualizacja, autostart, BUILD, SERVER_NAMES, VERSION, console, dzwiek, komputer, library, mapget, modes, podsluch, pomoc, remote, szukaj, tlo, tray, tunnel, widok
 from .config import DATA_DIR, ConfigError
 from .core import Engine
 from .decode import finite
@@ -77,7 +77,6 @@ POST_HERE = {
     '/tryb/instrukcja': '_post_manual',
     '/tryb/wyslij': '_post_outgoing',
     '/tryb/widok': '_post_view',
-    '/tryb/obrazek': '_post_picture',
     '/tryb/autostart': '_post_autostart',
     '/tryb/dzwiek': '_post_sound',
     '/tryb/aktualizacja': '_post_update',
@@ -496,20 +495,6 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, {})
         self.server.panel.restart()
         self._shutdown()
-
-    def _post_picture(self, data):
-        """Obrazek z rozmowy do „Pobranych” na tym komputerze: własne okno nie umie pobierać plików jak przeglądarka."""
-        try:
-            Engine.picture(data)
-            path = png.downloads()
-            name = png.save(path, str(data.get('peer'))[:20], float(data.get('ts')), data)
-        except ConfigError as e:
-            return self._send(400, {'error': str(e)})
-        except (TypeError, ValueError, OverflowError):
-            return self._send(400, {'error': 'Złe zapytanie'})
-        except OSError as e:
-            return self._send(500, {'error': 'Nie udało się zapisać: {}'.format(e)})
-        self._send(200, {'path': os.path.join(path, name)})
 
     def _post_view(self, data):
         try:

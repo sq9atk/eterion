@@ -57,7 +57,7 @@ Okienka programu („Wyślij obrazek”, zapytania, „Interfejs” i „Mapa”
 
 ## Wygląd i okno
 
-Jest osiem motywów (Jasny, Stalowy, Ciemny, Morski, Wojskowy, APRSdroid, APRSdroid jasny, Eterion) i sześć motywów mapy (jasna, stalowa, ciemna, morska, wojskowa, Eterion), wybieranych osobno. Zmiana motywu nie zmienia mapy ani jej ustawień.
+Jest siedem motywów (Jasny, Stalowy, Ciemny, Morski, Wojskowy, APRSdroid, APRSdroid jasny) i pięć motywów mapy (jasna, stalowa, ciemna, morska, wojskowa), wybieranych osobno. Zmiana motywu nie zmienia mapy ani jej ustawień.
 
 Okno programu nie ma ramki systemu: przesuwanie, minimalizacja, powiększenie i zamknięcie są na końcu górnej belki, a rozmiar zmienia się za brzeg okna. Program pamięta rozmiar i miejsce okna z ostatniego zamknięcia (w Waylandzie sam rozmiar). Ramkę przywraca odznaczenie „Ukryj ramkę okna” w Ustawieniach → Wygląd i język.
 
@@ -113,9 +113,9 @@ Depesza, która przez ponad godzinę nie mogła wyjść (wyłączony komputer, n
 
 W rozmowie przycisk z ikonką zdjęcia (góry i słońce) wysyła mały obrazek (32–256 punktów z boku, 2–6 odcieni szarości) do innego użytkownika Eteriona APRS (dawniej aprs-panel) 0.9.0 lub nowszego. Obrazek wysłany z wersji 0.37.2 lub nowszej odbierze tylko wersja 0.37.2 lub nowsza, a większy niż 128 punktów tylko wersja nowsza niż 1.0.12. Program pokazuje przed wysłaniem, ile to ramek. Najpierw idzie sama zapowiedź; reszta dopiero, gdy program rozmówcy odpowie. Zgubione części odbiorca zamawia sam, bez powtarzania całości. Obrazek idzie wprost, bez digi, chyba że zaznaczysz inaczej. Oba programy muszą mieć włączone nadawanie.
 
-Ikonka ze strzałką w rogu obrazka, wysłanego i odebranego, pobiera go jako plik PNG: w przeglądarce jak każdy plik, a we własnym oknie do katalogu „Pobrane” na tym komputerze.
+Ikonka ze strzałką w rogu obrazka, wysłanego i odebranego, pobiera go jako plik PNG, punkt w punkt; program pyta, gdzie zapisać. Kliknięcie w obrazek otwiera powiększenie z przyciskami „PNG” i „ZIP”. Nad rozmową i przy każdej wypowiedzi są ikonki kopiowania do schowka i pobrania ZIP-a z zapisem rozmowy i obrazkami.
 
-Każdy odebrany obrazek program zapisuje też jako plik PNG w `~/.eterion/obrazki`, z datą, godziną i znakiem nadawcy w nazwie, np. `2026-12-26_09-38-02_SQ9ABC-7.png` (punkt obrazka to 4×4 punkty w pliku). W trybie interfejsu pliki powstają na serwerze, bo to on odbiera. Usunięcie rozmowy nie kasuje plików.
+Każdy odebrany obrazek program zapisuje też jako plik PNG w `~/.eterion/obrazki`, z datą, godziną i znakiem nadawcy w nazwie, np. `2026-12-26_09-38-02_SQ9ABC-7.png`. W trybie interfejsu pliki powstają na serwerze, bo to on odbiera. Usunięcie rozmowy nie kasuje plików.
 
 Gdy rozmówca tylko odbiera, nie poprosi o części. Przy wysłanym obrazku kliknij wtedy „⏩ Nie czekaj”: pójdzie zapowiedź i od razu wszystkie części. Zgubionych nikt nie zamówi, ale „⏩ Nadaj jeszcze raz” uzupełni u odbiorcy to, czego brakuje. Przycisk jest w programie nadawcy od wersji 0.19.0, odbiorcy wystarczy 0.9.0.
 

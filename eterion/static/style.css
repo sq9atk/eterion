@@ -654,9 +654,8 @@ header button { flex: none; }
 #beacons .send .ico, #composed .send .ico { display: block; margin: 0 auto; fill: currentColor; stroke: none; }
 #beacon-add { margin-top: calc(8px * var(--s)); }
 #photo-dialog .obrazek { position: relative; align-self: center; max-width: 100%; margin: 0 0 calc(8px * var(--s)); }
-#photo { display: block; max-width: 100%; max-height: calc(100vh - 130px * var(--m)); }
-#photo-download { padding: 10px; }  /* pod palec */
-#photo-download .ico { width: var(--i3); height: var(--i3); }
+#photo { display: block; cursor: default; max-width: 100%; max-height: calc(100vh - 130px * var(--m)); }
+#photo-dialog .row .ico { margin: 0 var(--po) 0 0; }
 .dialog .cols { display: flex; flex-wrap: wrap; margin: 0 calc(-8px * var(--s)); }
 .dialog .cols > div { flex: 1 1 calc(300px * var(--t)); min-width: 0; padding: 0 calc(8px * var(--s)); }
 #beacon-map, #paths-map, #compose-map { position: relative; z-index: 0; height: 190px; min-height: 190px; margin-bottom: calc(8px * var(--s)); border: 1px solid var(--line); border-radius: 3px; }
@@ -719,6 +718,7 @@ header button { flex: none; }
 .chat-head { display: flex; flex-wrap: wrap; align-items: center; padding: calc(10px * var(--s)) calc(12px * var(--s)); }
 .chat-head > * + * { margin-left: calc(12px * var(--s)); }
 .chat-head strong { font-size: calc(17px * var(--t)); }
+.chat-head button.skopiowane, #messages .kto button.skopiowane { color: var(--accent); }
 #chat-options { padding: 0 calc(12px * var(--s)) calc(8px * var(--s)); border-bottom: 1px solid var(--line); color: var(--dim); }
 summary { cursor: pointer; }
 #chat-path-form { display: grid; grid-gap: calc(8px * var(--s)); padding-top: calc(8px * var(--s)); }
@@ -726,18 +726,20 @@ summary { cursor: pointer; }
 #messages li + li { margin-top: calc(10px * var(--s)); }
 #messages li:first-child { margin-top: auto; }
 /* chmurka: moja po prawej w kolorze --mine, rozmówcy po lewej; u góry z lewej kto do kogo, z prawej droga i godzina, opis pod treścią */
-#messages li { max-width: 92%; min-width: 62%; padding: calc(8px * var(--s)) calc(12px * var(--s)); border-radius: 10px; background: var(--bg2, var(--soft)); color: var(--ink); overflow-wrap: anywhere; word-break: break-word; }
+#messages li { max-width: 92%; min-width: 85%; padding: calc(8px * var(--s)) calc(12px * var(--s)); border-radius: 10px; background: var(--bg2, var(--soft)); color: var(--ink); overflow-wrap: anywhere; word-break: break-word; }
 #messages .in { align-self: flex-start; border-bottom-left-radius: 2px; }
 #messages .out { align-self: flex-end; border-bottom-right-radius: 2px; background: var(--mine); }
 #messages .kto { display: flex; align-items: center; margin: 0 0 calc(3px * var(--s)); font: 700 calc(12.5px * var(--t)) "IBM Plex Mono", "DejaVu Sans Mono", monospace; opacity: .9; white-space: nowrap; }
-#messages .obrazek { position: relative; display: table; max-width: 100%; margin: 0 0 calc(6px * var(--s)); cursor: default; }
+#messages .obrazek { position: relative; display: table; max-width: 100%; margin: calc(7px * var(--s)) 0 calc(6px * var(--s)); cursor: default; }
 #messages canvas { display: block; max-width: 100%; height: auto; }
-.obrazek .pobierz { position: absolute; right: 4px; top: 4px; padding: 3px; border: 1px solid #0005; border-radius: 4px; background: #ffffffd9; color: #14262d; }
+.obrazek .pobierz, .obrazek .lupa { position: absolute; right: 4px; top: 4px; padding: 3px; border: 1px solid #0005; border-radius: 4px; background: #ffffffd9; color: #14262d; }
 .obrazek .pobierz:hover { background: #fff; }
-.obrazek .pobierz .ico { display: block; }
-.z-telefonu.ciasne #messages .obrazek { cursor: pointer; }
+.obrazek .pobierz .ico, .obrazek .lupa .ico { display: block; }
+.obrazek .lupa { display: none; }
 .z-telefonu.ciasne #messages canvas { max-width: 96px; max-height: 96px; width: auto; }
 .z-telefonu.ciasne #messages .pobierz { display: none; }  /* zapis jest przy powiększonym obrazku */
+.z-telefonu.ciasne #messages .lupa { display: block; }
+#messages small[hidden] { display: none; }
 #messages small { display: block; clear: both; margin-top: calc(3px * var(--s)); font-size: calc(12.5px * var(--t)); opacity: .75; }
 .do-stacji { color: inherit; text-decoration: none; }
 .do-stacji:hover { text-decoration: underline; }
@@ -745,16 +747,18 @@ summary { cursor: pointer; }
 #messages .karta { color: inherit; font-weight: 700; text-decoration: underline; }
 #send-picture:not([src]) { display: none; }
 #messages .kto button.usun.armed { color: var(--bad); }
-#messages .godzina { font-weight: 400; }
-#messages .od { margin-right: auto; padding-right: calc(8px * var(--s)); overflow: hidden; text-overflow: ellipsis; }  /* ustępuje miejsca pytaniu „Usunąć?” */
+#messages .godzina { margin: 0 calc(4px * var(--s)); white-space: nowrap; }
+#messages .od { display: flex; align-items: center; margin-right: auto; padding-right: calc(8px * var(--s)); overflow: hidden; }  /* ustępuje miejsca pytaniu „Usunąć?” */
+#messages .od .droga { margin: 0 0 0 calc(7px * var(--s)); }
 .adresat { color: #f44336; }  /* mój beacon: w depeszy, na liście rozmów i w nagłówku */
-#messages .droga, #messages .kto button { display: inline-block; margin: 0 calc(7px * var(--s)) 0 0; vertical-align: -3px; }
+#messages .droga, #messages .kto button { margin: 0 calc(9px * var(--s)) 0 0; }
 #messages .kto button { padding: 0; border: 0; background: none; color: inherit; }
-#messages .kto .pakiety { vertical-align: -2px; }
+#messages .kto button[aria-expanded=true] { color: var(--accent); }
 #messages .kto .usun { margin: -5px calc(-12px * var(--s)) -5px 0; padding: 5px 10px 5px 8px; }  /* w samym rogu chmurki; pole do trafienia sięga jej brzegu, a wiersz nie rośnie */
+html:not(.z-telefonu) #messages .kto .usun { position: relative; top: -1px; font-size: calc(18px * var(--t)); line-height: 1; }  /* znak ✕ siedzi w czcionce niżej niż ikonki */
 #messages .droga { cursor: default; }  /* w wierszu ze znakiem kursor jest tekstowy */
 #messages .droga.net { color: var(--net); }  /* globus w kolorze netu, jak w „Ramkach” */
-#messages .droga svg, #messages .pakiety .ico { display: block; width: var(--i1); height: var(--i1); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#messages .droga svg, #messages .pakiety .ico, #messages .kopiuj .ico, #messages .zip .ico, #messages .info .ico { display: block; width: var(--i2); height: var(--i2); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 #messages .kompresja { font-weight: 700; white-space: nowrap; }
 #messages .stan { opacity: 1; text-align: right; }  /* pełne kolory ptaszków */
 #messages .ptaszki { white-space: nowrap; }

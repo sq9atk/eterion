@@ -9,7 +9,7 @@ import json
 import os
 import re
 
-from . import VERSION, config
+from . import VERSION, config, png
 
 # Starsze WebKity znają tylko nazwę z przedrostkiem; bez tego przeciąganie mapy zaznacza napisy
 CSS = '.leaflet-container, header, [role=separator] { -webkit-user-select: none !important; }'
@@ -233,6 +233,7 @@ def run(url, port, fullscreen=False):
             data = WebKit2.WebsiteDataManager(base_cache_directory=directory,
                                               base_data_directory=os.path.join(directory, 'dane'))
             context = WebKit2.WebContext.new_with_website_data_manager(data)
+            context.connect('download-started', lambda _, download: download.connect('decide-destination', self.save_as))
             self.view = WebKit2.WebView.new_with_context(context)
             content = self.view.get_user_content_manager()
             content.add_style_sheet(WebKit2.UserStyleSheet(
@@ -332,6 +333,22 @@ def run(url, port, fullscreen=False):
                 GLib.source_remove(self.settling)
                 self.settling = 0
                 self.remember()
+
+        def save_as(self, download, name):
+            """Strona coś pobiera: pyta, gdzie to zapisać, zaczynając od „Pobranych”."""
+            box = Gtk.FileChooserDialog(title='Zapisz jako' if config.lang() == 'pl' else 'Save as',
+                                        transient_for=self, action=Gtk.FileChooserAction.SAVE)
+            box.add_buttons(Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, Gtk.STOCK_SAVE, Gtk.ResponseType.ACCEPT)
+            box.set_do_overwrite_confirmation(True)
+            box.set_current_folder(png.downloads())
+            box.set_current_name(name)
+            if box.run() == Gtk.ResponseType.ACCEPT:
+                download.set_allow_overwrite(True)  # o nadpisanie zapytało już okienko
+                download.set_destination(box.get_uri())
+            else:
+                download.cancel()
+            box.destroy()
+            return True
 
         def titled(self, *args):
             """Strona przez tytuł prosi o zamknięcie okna albo o przełączenie pełnego ekranu."""
@@ -469,6 +486,9 @@ def run(url, port, fullscreen=False):
             if kind == WebKit2.PolicyDecisionType.RESPONSE:
                 return False
             uri = decision.get_navigation_action().get_request().get_uri()
+            if uri.startswith('blob:'):  # plik złożony przez stronę: obrazek, ZIP, rozmowa
+                decision.download()
+                return True
             # link otwierający nową kartę idzie do przeglądarki, także gdy prowadzi do tego panelu
             if uri == 'about:blank' or uri.startswith(base) and kind != WebKit2.PolicyDecisionType.NEW_WINDOW_ACTION:
                 return False

@@ -1,9 +1,10 @@
-// Obrazek ze znaków Braille'a do wklejenia w zwykłym notatniku: jeden znak to 2×4 kropki, ciemne punkty to kropki
+// Obrazek jako tekst: znaki Braille'a do zwykłego notatnika (jeden znak to 2×4 kropki, ciemne punkty to kropki)
+// albo HTML, w którym punkt obrazka to dwie spacje na tle w jego odcieniu
 var Znaczki = (function () {
   'use strict';
   var GAMMA = 1.6;  // o ile rozjaśnić cienie
   var COLS = 64;  // najwyżej tyle znaków w wierszu; mniejszy obrazek nie jest powiększany wszerz
-  var TALL = 1.1;  // w notatniku kropki stoją w poziomie o 10% rzadziej niż w pionie, więc obrazek jest o tyle wyższy
+  var TALL = 1.21;  // w notatniku kropki stoją w poziomie rzadziej niż w pionie, więc obrazek jest o tyle wyższy
   // bit znaku U+2800 dla kropki w kolumnie x i wierszu y jego kratki
   var DOTS = [[1, 2, 4, 64], [8, 16, 32, 128]];
 
@@ -89,6 +90,45 @@ var Znaczki = (function () {
     return lines.join('\n');
   }
 
-  return { draw: draw };
+  // Wiersz `y` obrazka jako HTML, w pełnej rozdzielczości. Kawałek punktów w jednym odcieniu to sam znacznik
+  // otwierający, np. <ac>: pierwsza litera to odcień, druga długość (a = 1 … z = 26). Spacje, czyli szerokość,
+  // daje css(). Znaczników się nie zamyka: siedzą jeden w drugim, a następny <p> (wiersz) zamyka wszystkie.
+  // `used` zbiera dla css(): used.tones (odcień → litera) i used.tags (nazwa → true).
+  var LETTERS = 'acfgijkmnpqsv';  // z żadną z nich nie wychodzi prawdziwy znacznik HTML, jak br, em czy td
+
+  function row(w, y, shade, levels, used) {
+    var top = (levels || 2) - 1, out = '<p>', x, from, v, tone, name;
+    used.tones = used.tones || {};
+    used.tags = used.tags || {};
+    for (x = from = 0; x < w; x++) {
+      v = +shade(y * w + x);
+      if (x + 1 < w && x + 1 - from < 26 && +shade(y * w + x + 1) === v) continue;
+      tone = Math.round(255 - v * 255 / top);
+      if (!used.tones[tone]) used.tones[tone] = LETTERS[Object.keys(used.tones).length];
+      name = used.tones[tone] + String.fromCharCode(97 + x - from);
+      used.tags[name] = true;
+      out += '<' + name + '>';
+      from = x + 1;
+    }
+    return out;
+  }
+
+  // wysokość wiersza jak dwie spacje czcionki o stałej szerokości, więc punkt jest kwadratem
+  function css(used) {
+    var tags = Object.keys(used.tags || {}), out = 'pre{font:2px/1.15 "DejaVu Sans Mono",Consolas,monospace;color:#000}pre p{margin:0}';
+    function rule(list, ending, body) {
+      if (list.length) out += list.join(ending + ',') + ending + '{' + body + '}';
+    }
+    Object.keys(used.tones || {}).forEach(function (t) {
+      // 1 px pod spód zakrywa szparę między wierszami z zaokrągleń; następny wiersz rysuje się na nim
+      rule(tags.filter(function (n) { return n[0] === used.tones[t]; }), '', 'padding-bottom:1px;background:rgb(' + t + ',' + t + ',' + t + ')');
+    });
+    'abcdefghijklmnopqrstuvwxyz'.split('').forEach(function (letter, i) {
+      rule(tags.filter(function (n) { return n[1] === letter; }), '::before', 'content:"' + new Array(2 * i + 3).join(' ') + '"');
+    });
+    return out;
+  }
+
+  return { draw: draw, row: row, css: css };
 })();
 if (typeof module !== 'undefined') module.exports = Znaczki;

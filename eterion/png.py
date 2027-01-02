@@ -7,15 +7,12 @@ import subprocess
 import time
 import zlib
 
-SCALE = 4  # bok punktu w pliku; przeglądarki zdjęć rozmywają małe obrazki przy powiększaniu
-
-
 def _chunk(kind, data):
     return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data) & 0xffffffff)
 
 
 def encode(image):
-    """PNG w szarościach. Przy 2 stopniach (brak `levels`) bit na punkt, 1 = czarny; inaczej bajt, 0 = biały."""
+    """PNG w szarościach, punkt obrazka to jeden punkt pliku. Przy 2 stopniach (brak `levels`) bit na punkt, 1 = czarny; inaczej bajt, 0 = biały."""
     width, height, levels = image['w'], image['h'], image.get('levels', 2)
     data = bytearray(base64.b64decode(image['bits']))
     if levels == 2:
@@ -24,9 +21,9 @@ def encode(image):
     for y in range(height):
         row = bytearray([0])  # bez filtra
         for value in data[y * width:(y + 1) * width]:
-            row += bytearray([255 - value * 255 // (levels - 1)]) * SCALE
-        rows += row * SCALE
-    header = struct.pack('>IIBBBBB', width * SCALE, height * SCALE, 8, 0, 0, 0, 0)
+            row += bytearray([255 - value * 255 // (levels - 1)])
+        rows += row
+    header = struct.pack('>IIBBBBB', width, height, 8, 0, 0, 0, 0)
     return (b'\x89PNG\r\n\x1a\n' + _chunk(b'IHDR', header) + _chunk(b'IDAT', zlib.compress(bytes(rows))) +
             _chunk(b'IEND', b''))
 

@@ -211,6 +211,7 @@ window.Depesze = function (app) {
   function markRead() {
     if (app.tab() === 'chat' && !document.hidden && chats[chatPeer] && chats[chatPeer].unread) api('/api/chat', { action: 'read', peer: chatPeer });
   }
+  var informed = {};  // wypowiedzi z rozwiniętymi danymi obrazka albo liczbą ramek (ikonka „i”)
   var pictures = {};  // gotowe obrazki otwartej rozmowy, żeby nie malować ich przy każdej zmianie listy
   function picture(m) {
     if (!pictures[m.id]) {
@@ -225,10 +226,11 @@ window.Depesze = function (app) {
     b.title = Jezyk.t('Pobierz obrazek');
     b.setAttribute('aria-label', b.title);
     b.innerHTML = '<svg class="ico" aria-hidden="true"><use xlink:href="#i-pobierz"/></svg>';
-    b.onclick = function () { download(m); };
+    b.onclick = function (e) { e.stopPropagation(); download(m); };  // sam zapis, bez powiększania
     box.appendChild(b);
-    // w telefonie na liście jest miniatura (rozmiar daje CSS), a duży obrazek i zapis są w okienku
-    box.onclick = function () { if (document.documentElement.matches('.z-telefonu.ciasne')) showPhoto(m); };
+    box.appendChild(el('span', 'lupa')).innerHTML = '<svg class="ico" aria-hidden="true"><use xlink:href="#i-lupa"/></svg>';  // w telefonie: obrazek da się powiększyć
+    // powiększenie w okienku; w telefonie na liście jest tylko miniatura (rozmiar daje CSS) i zapis też jest w okienku
+    box.onclick = function () { showPhoto(m); };
     return box;
   }
   var photo = null;  // wiadomość, której obrazek jest powiększony
@@ -239,7 +241,8 @@ window.Depesze = function (app) {
     $('photo-close').focus();
   }
   function closePhoto() { photo = null; $('photo-dialog').hidden = true; }
-  $('photo-download').onclick = $('photo-save').onclick = function () { download(photo); };
+  $('photo-png').onclick = function () { download(photo); };
+  $('photo-zip').onclick = function () { packTalk([photo], fileName(photo.ts, sender(photo), '.zip'), this); };
   $('photo-close').onclick = closePhoto;
   Pomoc.onEscape(4, function () { return photo !== null; }, closePhoto);
   // odcień punktu i odebranego obrazka: 0 biały, odcienie - 1 czarny
@@ -250,24 +253,57 @@ window.Depesze = function (app) {
   function paintPicture(canvas, image, most) {
     paint(canvas, image.w, image.h, shades(image), image.levels || 2, most);
   }
-  // PNG 4×4 punkty na punkt obrazka. Przeglądarka pobiera go sama, a własne okno prosi o zapis program na tym komputerze
-  function download(m) {
-    var image = m.image, who = m.dir === 'out' ? m.mine || app.config().call : m.peer;
-    if (window.aprsOkno) {
-      api('/tryb/obrazek', { w: image.w, h: image.h, levels: image.levels || 2, bits: image.bits, peer: who, ts: m.ts }).then(function (r) {
-        chatError();
-        $('chat-info').textContent = Jezyk.t('Zapisano:') + ' ' + r.path;
-      }, function (e) { chatError(e.message); });
-      return;
+  function sender(m) { return m.dir === 'out' ? m.mine || app.config().call : peerOf(chatPeer); }
+  // Zapis pliku z pytaniem, gdzie: własne okno pyta samo przy każdym pobieraniu (okno.py), Chrome ma na to swoje okienko,
+  // a w reszcie przeglądarek decyduje ich ustawienie pobierania
+  function deliver(blob, name) {
+    function download() {
+      var link = el('a'), url = URL.createObjectURL(blob);
+      link.download = name;
+      link.href = url;
+      document.body.appendChild(link);  // Firefox klika tylko to, co jest na stronie
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 600000);  // okno pyta o miejsce, zanim przeczyta plik
     }
-    var canvas = el('canvas'), at = new Date(m.ts * 1000), link = el('a');
+    if (!window.showSaveFilePicker) return download();
+    window.showSaveFilePicker({ suggestedName: name }).then(function (file) {
+      return file.createWritable().then(function (out) { return out.write(blob).then(function () { return out.close(); }); });
+    }).catch(function (e) {
+      // odmowa bez pytania, np. gdy od kliknięcia minęło za dużo czasu; „Anuluj” to nie błąd
+      if (e.name !== 'AbortError') download();
+    });
+  }
+  function fileName(ts, call, ending) {
+    var at = new Date(ts * 1000);
     function two(n) { return ('0' + n).slice(-2); }
-    paintPicture(canvas, image, 4 * Math.max(image.w, image.h));
-    link.download = [at.getFullYear(), two(at.getMonth() + 1), two(at.getDate())].join('-') + '_' + [two(at.getHours()), two(at.getMinutes()), two(at.getSeconds())].join('-') + '_' + who + '.png';
-    link.href = canvas.toDataURL('image/png');
-    document.body.appendChild(link);  // Firefox klika tylko to, co jest na stronie
-    link.click();
-    document.body.removeChild(link);
+    return [at.getFullYear(), two(at.getMonth() + 1), two(at.getDate())].join('-') + '_' + [two(at.getHours()), two(at.getMinutes()), two(at.getSeconds())].join('-') + '_' + call.replace(/[^A-Za-z0-9-]/g, '_') + ending;
+  }
+  // PNG: punkt obrazka to jeden punkt pliku
+  function pngBytes(image) {
+    var canvas = el('canvas');
+    paintPicture(canvas, image, 1);
+    var raw = atob(canvas.toDataURL('image/png').split(',')[1]), bytes = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    return bytes;
+  }
+  function download(m) {
+    deliver(new Blob([pngBytes(m.image)], { type: 'image/png' }), fileName(m.ts, sender(m), '.png'));
+  }
+  // ZIP z wypowiedziami (całą rozmową albo jedną): tekst ze znaczkami, HTML i wszystkie obrazki jako PNG
+  function pack(list, name, done) {
+    var files = [['rozmowa.txt', asText(list) + '\n']], taken = {};
+    list.forEach(function (m) {
+      if (!m.image || !m.image.bits) return;
+      var png = fileName(m.ts, sender(m), '');
+      taken[png] = (taken[png] || 0) + 1;  // dwa obrazki z tej samej sekundy
+      files.push([png + (taken[png] > 1 ? '_' + taken[png] : '') + '.png', pngBytes(m.image)]);
+    });
+    htmlTalk(list, function (html) {
+      files.push(['rozmowa.html', html]);
+      deliver(Paczka.zip(files, new Date()), name);
+      done();
+    });
   }
   function about(image) {
     var line = el('small', '', image.w + '×' + image.h + ' · ' + Jezyk.t('{0} odc.').replace('{0}', image.levels) + ' · ');
@@ -310,6 +346,15 @@ window.Depesze = function (app) {
   // --- okienko ramek: depeszy, obrazka albo beacona ---
 
   var shown = null, came = false;  // adres ramek, które są w okienku
+  function iconButton(kind, icon, label, run) {
+    var b = el('button', kind);
+    b.type = 'button';
+    b.title = Jezyk.t(label);
+    b.setAttribute('aria-label', b.title);
+    b.innerHTML = '<svg class="ico" aria-hidden="true"><use xlink:href="#' + icon + '"/></svg>';
+    b.onclick = function () { run(b); };
+    return b;
+  }
   function packetsButton(id, received) {
     var b = el('button', 'pakiety');
     b.type = 'button';
@@ -462,7 +507,7 @@ window.Depesze = function (app) {
     box.textContent = '';
     bubbles().forEach(function (m) {
       var li = el('li', m.dir), state = '', parts = m.image || m.packed;
-      // z lewej kto napisał, z prawej droga, pakiety i godzina, a ✕ w samym rogu
+      // z lewej kto napisał i którą drogą, z prawej przyciski, a ✕ w samym rogu; godzina jest na dole chmurki
       var who = li.appendChild(el('div', 'kto')), from = who.appendChild(el('span', 'od'));
       var mine = m.mine || app.config().call, name = from.appendChild(el('b'));
       name.appendChild(m.dir === 'out' ? sign(mine) : sign(peerOf(chatPeer), stationLink(peerOf(chatPeer))));
@@ -474,8 +519,13 @@ window.Depesze = function (app) {
       var drawn = m.image && m.image.bits;
       if (!drawn) addText(li, m);  // przy obrazku mówi on sam, a opis jest pod nim
       if (m.image && m.image.bits) li.appendChild(picture(m));
-      if (m.image) li.appendChild(about(m.image));
-      else if (m.packed || m.several) li.appendChild(el('small', '', (m.packed ? Jezyk.t('z kompresją') + ' · ' : '') + Jezyk.t('ramki:') + ' ' + (m.packed || m.several).count));
+      var details = null;  // chowane pod ikonką „i”
+      if (m.image) details = about(m.image);
+      else if (m.packed || m.several) details = el('small', '', (m.packed ? Jezyk.t('z kompresją') + ' · ' : '') + Jezyk.t('ramki:') + ' ' + (m.packed || m.several).count);
+      if (details) {
+        details.hidden = !informed[m.id];
+        li.appendChild(details);
+      }
       if (m.dir === 'out' || parts) {
         // obrazek i długą wiadomość rozmówca potwierdza, gdy ma już wszystkie części
         state = (parts && m.state === 'potwierdzono' ? Jezyk.t('odebrał') : STATE[m.state]) + (!parts && m.tries && !/^(potwierdzono|wyslano)$/.test(m.state) ? Jezyk.t(', próba {0} z 5').replace('{0}', m.tries) : '');
@@ -489,16 +539,23 @@ window.Depesze = function (app) {
       var warning = unreadable(m);
       if (warning) li.appendChild(el('small', 'uwaga', warning));
       var small = el('small', 'stan');
-      small.appendChild(document.createTextNode(state + ' '));
+      small.appendChild(document.createTextNode((m.state === 'odebrano' ? '' : state) + ' '));  // że dotarło, mówią ptaszki
       var going = parts && /^(wysylanie|odbieranie|niepelny)$/.test(m.state) ? parts : m.several && /^(czeka|przekazano|nadano)$/.test(m.state) ? m.several : null;
       if (going && going.left) {
         if (m.state !== 'niepelny') small.appendChild(el('i', 'spin'));
         small.appendChild(bar(going));
       }
-      ways(who, routeOf(m), m.dir);
+      ways(from, routeOf(m), m.dir);  // droga przy samym znaku
+      if (details) {
+        var info = who.appendChild(iconButton('info', 'i-info', 'Szczegóły wiadomości', function (b) {
+          details.hidden = !(informed[m.id] = details.hidden);
+          b.setAttribute('aria-expanded', !details.hidden);
+        }));
+        info.setAttribute('aria-expanded', !details.hidden);
+      }
+      who.appendChild(iconButton('kopiuj', 'i-kopiuj', 'Kopiuj wypowiedź', function (b) { copyTalk([m], b); }));
+      who.appendChild(iconButton('zip', 'i-pobierz', 'Pobierz wypowiedź (ZIP)', function (b) { packTalk([m], fileName(m.ts, sender(m), '.zip'), b); }));
       who.appendChild(packetsButton(m.rows.map(function (r) { return r.id; }).join(','), m.dir === 'in'));
-      var hour = who.appendChild(el('span', 'godzina', clock(m.ts).slice(0, 5)));
-      hour.title = new Date(m.ts * 1000).toLocaleDateString('pl-PL') + ' ' + clock(m.ts);
       who.appendChild(remove);
       var action = { czeka: 'cancel', przekazano: 'cancel', nadano: 'cancel', brak: 'retry', anulowano: 'retry', odrzucono: 'retry' }[m.dir === 'out' ? m.state : ''] ||
         { zapowiedz: 'cancel', wysylanie: 'cancel', odbieranie: 'cancel', niepelny: 'retry' }[m.state];
@@ -518,30 +575,73 @@ window.Depesze = function (app) {
         push.onclick = function () { each(m, 'push'); };
         small.appendChild(push);
       }
+      var hour = small.appendChild(el('span', 'godzina', clock(m.ts).slice(0, 5)));
+      hour.title = new Date(m.ts * 1000).toLocaleDateString('pl-PL') + ' ' + clock(m.ts);
       if (state) ticks(small, m);  // przy samej prawej krawędzi
-      if (state || small.children.length) li.appendChild(small);
+      li.appendChild(small);
       box.appendChild(li);
     });
     if (bottom) box.scrollTop = box.scrollHeight;
   }
-  // --- rozmowa do schowka: dzień, a pod nim godzina, znak i treść każdej wypowiedzi; obrazek jako znaczki ---
+  // --- rozmowa do schowka i do ZIP-a: dzień, a pod nim godzina, znak i treść każdej wypowiedzi ---
 
-  function asText() {
+  function headOf(m, dated) {
+    return (dated ? new Date(m.ts * 1000).toLocaleDateString('pl-PL') + ' ' : '') + clock(m.ts).slice(0, 5) + '  ' + sender(m);
+  }
+  // Wypowiedzi po kolei; `line(dzień albo '', nagłówek, wypowiedź)` składa każdą z nich
+  function talk(list, line) {
     var day = '';
-    return bubbles().map(function (m) {
-      var on = new Date(m.ts * 1000).toLocaleDateString('pl-PL'), head = on === day ? '' : '— ' + on + ' —\n\n';
+    return list.map(function (m) {
+      var on = new Date(m.ts * 1000).toLocaleDateString('pl-PL'), fresh = on === day ? '' : on;
       day = on;
-      return head + clock(m.ts).slice(0, 5) + '  ' + (m.dir === 'out' ? m.mine || app.config().call : peerOf(chatPeer)) + '\n' +
+      return line(fresh, headOf(m), m);
+    });
+  }
+  function asText(list) {
+    return talk(list, function (day, head, m) {
+      return (day ? '— ' + day + ' —\n\n' : '') + head + '\n' +
         (m.image && m.image.bits ? Znaczki.draw(m.image.w, m.image.h, shades(m.image), m.image.levels) : m.text);
     }).join('\n\n');
   }
-  var copied = 0;
-  $('chat-text').onclick = function () {
-    var button = this;
-    button.textContent = Jezyk.t(Pomoc.copy(asText()) ? 'Skopiowano' : 'Nie udało się');
-    clearTimeout(copied);
-    copied = setTimeout(function () { button.textContent = Jezyk.t('Kopiuj rozmowę'); }, 2000);
-  };
+  // treść przyszła z eteru, więc w HTML idzie tylko jako zwykłe znaki
+  function plain(text) { return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  // Strona HTML z kawałków: napisów albo obrazków. Obrazki liczą się porcjami, żeby program w tym czasie działał
+  function htmlPage(parts, done) {
+    var used = {}, body = [], part = 0, y = 0, shade = null;
+    (function work() {
+      var until = Date.now() + 30, image;
+      for (; part < parts.length && Date.now() < until; ) {
+        image = parts[part];
+        if (typeof image === 'string') { body.push(image); part++; continue; }
+        if (!y) { shade = shades(image); body.push('<pre>'); }
+        body.push(Znaczki.row(image.w, y, shade, image.levels, used));
+        if (++y === image.h) { body.push('</pre>\n'); y = 0; part++; }
+      }
+      if (part < parts.length) return setTimeout(work, 0);
+      done('<!DOCTYPE html>\n<html lang="pl"><head><meta charset="utf-8"><title>Eterion APRS</title><style>' +
+        'p.w{white-space:pre-wrap}' + Znaczki.css(used) + '</style></head><body>\n' + body.join('') + '</body></html>\n');
+    })();
+  }
+  function htmlTalk(list, done) {
+    var parts = [];
+    talk(list, function (day, head, m) {
+      parts.push((day ? '<h3>' + plain(day) + '</h3>\n' : '') + '<p><b>' + plain(head) + '</b></p>\n');
+      parts.push(m.image && m.image.bits ? m.image : '<p class=w>' + plain(m.text) + '</p>\n');
+    });
+    htmlPage(parts, done);
+  }
+  function copyTalk(list, button) {
+    if (!Pomoc.copy(asText(list))) return chatError(Jezyk.t('Nie udało się'));
+    chatError();
+    button.classList.add('skopiowane');  // na chwilę świeci na znak, że się udało
+    setTimeout(function () { button.classList.remove('skopiowane'); }, 2000);
+  }
+  function packTalk(list, name, button) {
+    button.disabled = true;
+    pack(list, name, function () { button.disabled = false; });
+  }
+  $('chat-text').onclick = function () { copyTalk(bubbles(), this); };
+  $('chat-zip').onclick = function () { packTalk(bubbles(), fileName(Date.now() / 1000, peerOf(chatPeer), '.zip'), this); };
 
   // komunikat rozmowy: przy polu depeszy, a gdy go nie widać, przy przyciskach pod rozmową
   function chatError(text) {
