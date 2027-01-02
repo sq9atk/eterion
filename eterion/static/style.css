@@ -693,6 +693,8 @@ header button { flex: none; }
 #chats .cells .badge { justify-self: end; }
 #chats button { display: block; width: 100%; padding: var(--wy) var(--wx); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; text-align: left; }
 #chats small { color: var(--dim); }
+.jako { margin-left: 8px; opacity: .75; font-size: .85em; font-weight: normal; }
+.mini #chats .jako { margin-left: 18px; }
 #chats .note { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 #chats li { display: flex; border-bottom: 1px solid var(--line); }
 #chats li > button:first-child { flex: 1; min-width: 0; border-bottom: 0; }
@@ -842,6 +844,7 @@ summary { cursor: pointer; }
 button.paths { display: flex; flex: none; align-items: center; justify-content: center; }  /* ikonka za polem ścieżki albo zaraz za głównym przyciskiem */
 button.paths .ico { display: block; }
 button.paths:disabled { pointer-events: none; }  /* bez radia nie reaguje też na najechanie */
+#chat-path-form.wspolna .pair { opacity: .45; pointer-events: none; }  /* rozmowa bez własnej ścieżki */
 .pair button.paths, #beacon-symbol-now { height: calc(1.5em + 12px * var(--s) + 32px * (var(--u, 1) - 1) + 2px); margin-bottom: calc(8px * var(--s)); padding-top: 0; padding-bottom: 0; align-self: flex-end; }  /* równo z polem obok */
 #compose-form .pair button.paths, #chat-path-form .pair button.paths { margin-bottom: 0; }  /* tam pola nie mają odstępu pod sobą */
 #beacon-symbol-now { display: flex; flex: none; align-items: center; }
@@ -885,7 +888,7 @@ button.paths:disabled { pointer-events: none; }  /* bez radia nie reaguje też n
   .z-telefonu.zamienione #split::before { top: calc(-4px * var(--u)); bottom: calc(-22px * var(--u)); }
   aside { width: 100%; height: var(--side-h); }
   /* telefon: zakładki stoją przy dolnej krawędzi ekranu, pod mapą, panelem i paskiem statusu, także gdy panel jest schowany */
-  .z-telefonu.ciasne { --pas: calc(50px * var(--u)); }
+  .z-telefonu.ciasne { --pas: calc(55px * var(--u)); }
   .z-telefonu.ciasne body { padding-bottom: var(--pas); }
   .z-telefonu.ciasne nav { position: fixed; right: 0; bottom: 0; left: 0; height: var(--pas); border-top: 1px solid var(--line); border-bottom: 0; visibility: visible; }
   .z-telefonu.ciasne nav button { padding-top: 0; padding-bottom: 0; }
@@ -1123,9 +1126,8 @@ input[type=checkbox], input[type=radio] { width: calc(18px * var(--u, 1)); heigh
 .ciasne nav b:empty { display: none; }
 .ciasne header .link { min-height: calc(26px * var(--u)); padding-left: calc(5px * var(--s)); padding-right: calc(5px * var(--s)); font-size: calc(13px * var(--t)); }
 .ciasne header .link > * + * { margin-left: calc(6px * var(--s)); }
-.ciasne .link span { font-size: 0; }  /* w telefonie zamiast napisów ikonki, a przy poczcie „@” */
+.ciasne .link span { font-size: 0; }  /* w telefonie zamiast napisów ikonki */
 .ciasne .link .ico { display: block; }
-.ciasne #link-mail span::after { content: "@"; font-size: calc(14px * var(--t)); }
 .ciasne #beacon-setup { font-size: 0; }
 .ciasne #beacon-setup .ico { display: inline-block; }
 .ciasne { --by: calc(12px * var(--s) + 16px * (var(--u) - 1)); --bx: calc(24px * var(--s) + 10px * (var(--u) - 1)); }  /* tu --s jest o połowę mniejsze, a guziki zostają takie same */
@@ -1159,12 +1161,13 @@ input[type=checkbox], input[type=radio] { width: calc(18px * var(--u, 1)); heigh
 .mini #beacon-setup, .mini #beacon { padding-top: calc(3px * var(--s) + 3px); padding-bottom: calc(3px * var(--s) + 3px); }
 /* w telefonie zamiast diod świecą same ikonki: zielone przy łączności, czerwone, gdy coś tędy wychodzi, a zgaszone w kolorze belki */
 .mini .link i { display: none; }
-.mini header .link { justify-content: center; min-width: calc(32px * var(--u)); }
+.mini header .link { justify-content: center; min-width: 0; padding-left: 3px; padding-right: 3px; }
+.mini header .link + .link { margin-left: 0; }
 .mini header .link > span { margin-left: 0; opacity: .45; }
 .mini header .link span use { color: inherit; stroke: currentColor; }
-.mini header .link.polaczono span, .mini header #link-mail.laczenie span { color: #5fd68b; opacity: 1; }
-.jasny.mini header .link.polaczono span, .jasny.mini header #link-mail.laczenie span { color: #1f9d55; }
-:root.mini header .link.nadaje span, :root.mini header #link-mail.nadaje span { color: #ff3b30; opacity: 1; }
+.mini header .link.polaczono span, .mini header #link-mail.laczenie span { color: #5fd68b; opacity: 1; -webkit-filter: drop-shadow(0 0 5px #5fd68b); filter: drop-shadow(0 0 5px #5fd68b); }
+.jasny.mini header .link.polaczono span, .jasny.mini header #link-mail.laczenie span { color: #1f9d55; -webkit-filter: drop-shadow(0 0 4px #1f9d55a0); filter: drop-shadow(0 0 4px #1f9d55a0); }
+:root.mini header .link.nadaje span, :root.mini header #link-mail.nadaje span { color: #ff3b30; opacity: 1; -webkit-filter: drop-shadow(0 0 5px #ff3b30); filter: drop-shadow(0 0 5px #ff3b30); }
 /* okienka w telefonie: tytuł i przyciski nad kolorową linią. Przyciski są większe, pod palec, a ich środek wypada w połowie pierwszego wiersza tytułu (odstęp okienka + pół wiersza) */
 :root.mini .dialog { --rog: calc(34px * var(--u)); }
 :root.mini .belka > .rog { top: calc(16px * var(--s) + 9px * var(--t) * (1.19 + .26 * var(--s)) - var(--rog) / 2); right: calc(20px * var(--s) + 4px); width: var(--rog); height: var(--rog); padding: calc(6px * var(--u)); }
@@ -1415,12 +1418,12 @@ nav button[aria-selected=true], .aprsdroid nav button[aria-selected=true], .droi
 .sizes button:disabled { opacity: .35; }
 #set-zamulacze h3 { margin: calc(14px * var(--s)) 0 calc(8px * var(--s)); padding-bottom: 2px; border-bottom: 2px solid var(--head-line, var(--line)); color: var(--head, var(--accent)); font-size: inherit; }  /* druga część sekcji „Flood” */
 
-/* telefon: pola i listy trochę wyższe, guziki o 6% większe, ikonka pełnego ekranu o 30% (na komputerze bez zmian) */
+/* telefon: pola i listy trochę wyższe, guziki o 6% większe, ikonka pełnego ekranu o 40% (na komputerze bez zmian) */
 .z-telefonu.mini input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), .z-telefonu.mini select { min-height: calc(40px * var(--u)); }
 .z-telefonu.mini button { zoom: 1.06; }
 .z-telefonu.mini .pair button.paths, .z-telefonu.mini #beacon-symbol-now { min-width: calc(40px * var(--u)); min-height: calc(40px * var(--u)); }  /* jak pole obok */
-.z-telefonu.mini header #fullscreen { width: calc(36px * var(--u)); }
-.z-telefonu.mini header #fullscreen .ico { width: calc(var(--i2) * 1.3); height: calc(var(--i2) * 1.3); }
+.z-telefonu.mini header #fullscreen { width: calc(36px * var(--u)); margin-right: calc(-5px * var(--u)); }
+.z-telefonu.mini header #fullscreen .ico { width: calc(var(--i2) * 1.4); height: calc(var(--i2) * 1.4); }
 /* okienko zakładek pod palec: krzyżyk dalej od krawędzi, czterostrzałka dalej od krzyżyka */
 .z-telefonu.mini .bookmarks .head { margin-right: calc(4px * var(--u)); }
 .z-telefonu.mini .bookmarks .head .rog { width: calc(36px * var(--u)); height: calc(36px * var(--u)); }

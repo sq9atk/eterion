@@ -35,12 +35,11 @@ window.Depesze = function (app) {
     red.appendChild(text);
     return red;
   }
-  // rozmówca, a w nawiasie znak, którym w tej rozmowie piszę (beacona na czerwono)
+  // rozmówca, a za nim drobniej znak, którym w tej rozmowie piszę (beacona na czerwono)
   function title(box, chat, peer) {
     box.appendChild(sign(peerOf(chat), peer));
-    var as = box.appendChild(el('small', '', ' (' + Jezyk.t('ja jako') + ' '));
+    var as = box.appendChild(el('small', 'jako', Jezyk.t('ja jako') + ' '));
     as.appendChild(sign(mineOf(chat) || app.config().call));
-    as.appendChild(document.createTextNode(')'));
     return box;
   }
   function plainTitle(chat) {
@@ -192,6 +191,13 @@ window.Depesze = function (app) {
     var own = ownPath(chatPeer), form = $('chat-path-form').elements;
     form.own.checked = own !== null;
     form.path.value = own === null ? app.config().path : own;
+    showOwnPath();
+  }
+  function showOwnPath() {
+    var form = $('chat-path-form'), off = !form.elements.own.checked;
+    form.classList.toggle('wspolna', off);
+    form.elements.path.disabled = off;
+    if (off) chatPaths.close();
   }
   function loadChat() {
     var peer = chatPeer;
@@ -605,7 +611,7 @@ window.Depesze = function (app) {
     api('/api/chat', { action: 'path', peer: chatPeer, path: this.elements.own.checked ? this.elements.path.value : null, ways: checkedWays($('chat-send').elements) })
       .then(function () { $('chat-options').open = false; chatError(); }, function (e) { chatError(e.message); });
   };
-  $('chat-path-form').elements.path.oninput = function () { $('chat-path-form').elements.own.checked = true; };
+  $('chat-path-form').elements.own.onchange = showOwnPath;
   twice($('chat-delete'), Jezyk.t('Kliknij jeszcze raz, żeby usunąć'), function () {
     api('/api/chat', { action: 'delete', peer: chatPeer }).then(function () { chatPeer = null; app.openTab('chats'); });
   });
