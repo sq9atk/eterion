@@ -113,7 +113,7 @@ header .rog + .rog, header .rog + #window-buttons { margin-left: 0; }  /* na bel
 .bookmarks .head { margin-right: calc(-6px * var(--u)); }
 :root .leaflet-tooltip .rog { position: absolute; top: calc(5px * var(--s)); right: calc(5px * var(--s)); margin: 0; pointer-events: auto; cursor: pointer; }
 .dialog label { display: block; margin-bottom: calc(8px * var(--s)); color: var(--dim); }
-.dialog input:not([type=radio]):not([type=checkbox]), .dialog textarea:not([readonly]) { display: block; width: 100%; margin-top: 2px; padding: calc(6px * var(--s)) calc(8px * var(--s)); border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink); }
+.dialog input:not([type=radio]):not([type=checkbox]), .dialog textarea:not([readonly]), .formularz input:not([type=radio]):not([type=checkbox]) { display: block; width: 100%; margin-top: 2px; padding: calc(6px * var(--s)) calc(8px * var(--s)); border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink); }
 .dialog .caption { margin: calc(4px * var(--s)) 0 0; color: var(--dim); }
 .dialog .caption span { display: inline-block; vertical-align: middle; }
 .dialog select { display: block; width: 100%; margin-top: 2px; }
@@ -219,7 +219,7 @@ header .link:hover { background: #ffffff1c; }
 :root header .link.nadaje i, :root #link-mail.nadaje i { background: #ff3b30; box-shadow: 0 0 8px 2px #ff3b30; }  /* w każdym motywie: tędy właśnie wychodzi ramka */
 /* napis na środku ekranu, nad okienkami; nie zasłania strony i nie łapie kliknięć */
 #lost, #tab-name { position: fixed; z-index: 2100; top: 50%; left: 50%; display: flex; align-items: center; width: -webkit-max-content; width: -moz-max-content; width: max-content; max-width: 90%; padding: calc(12px * var(--s)) calc(18px * var(--s)); border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink); box-shadow: 0 2px 14px #0008; font-size: calc(16px * var(--t)); font-weight: 600; pointer-events: none; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); }
-#tab-name { -webkit-transform: translate(0, -100%); transform: translate(0, -100%); }  /* stoi nad paskiem zakładek, miejsce wpisuje showTabName */
+#tab-name { padding: calc(13px * var(--s)) calc(22px * var(--s)); border-color: var(--bg); background: var(--ink); color: var(--bg); font-size: calc(19px * var(--t)); -webkit-transform: translate(-50%, -100%); transform: translate(-50%, -100%); }  /* nad paskiem zakładek, wysokość wpisuje showTabName */
 #lost .spin { margin-right: calc(10px * var(--s)); }
 #nowy-serwer { flex: none; display: flex; align-items: center; justify-content: space-between; padding: calc(8px * var(--s)) calc(12px * var(--s)); border-bottom: 1px solid var(--line); background: var(--soft); }
 #nowy-serwer p { margin: 0 calc(14px * var(--s)) 0 0; }
@@ -431,7 +431,6 @@ select { min-width: 0; max-width: 100%; }
 .section[open] > summary { padding-bottom: calc(8px * var(--s)); }
 .section label { display: block; margin-bottom: calc(8px * var(--s)); color: var(--dim); }
 .section label.check { color: var(--ink); }
-#map-open { display: block; margin-bottom: calc(8px * var(--s)); }
 .tryb-teraz { display: flex; flex-wrap: wrap; align-items: center; }  /* przycisk obok trybu, w wąskim panelu pod nim */
 .tryb-teraz > * { margin: 0 calc(10px * var(--s)) calc(8px * var(--s)) 0; }
 .sounds { width: 100%; border-collapse: collapse; margin-bottom: calc(8px * var(--s)); }
@@ -439,6 +438,9 @@ select { min-width: 0; max-width: 100%; }
 .sounds td { padding: calc(4px * var(--s)) 0; }
 .sounds td:nth-child(2), .sounds td:nth-child(3) { text-align: center; }
 .sounds td:last-child { text-align: right; }
+.sounds button .ico { display: none; }
+.z-telefonu .sounds button .ico { display: block; }
+.z-telefonu .sounds button span { display: none; }
 .section input:not([type=checkbox]):not([type=radio]), select { display: block; width: 100%; margin-top: 2px; padding: calc(6px * var(--s) + 16px * (var(--u, 1) - 1)) calc(8px * var(--s) + 10px * (var(--u, 1) - 1)) calc(6px * var(--s) + 16px * (var(--u, 1) - 1)) calc(8px * var(--s) + 10px * (var(--u, 1) - 1)); border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink); }
 /* Listy rysujemy sami: systemowy wygląd listy w ciemnym motywie bywał nieczytelny */
 .section select, .dialog select, #compose-form select, .okres select, .szukanie select, #chat-send .pack select { -webkit-appearance: none; -moz-appearance: none; appearance: none; padding-right: calc(28px * var(--u, 1)); background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: right 14px center, right 9px center; background-size: 5px 5px; background-repeat: no-repeat; }
@@ -651,6 +653,24 @@ header button { flex: none; }
 #beacon-map.na-ekran, #compose-map.na-ekran { position: fixed !important; z-index: 1200; top: 0 !important; right: 0; bottom: 0; left: 0 !important; height: auto; margin: 0; border: 0; border-radius: 0; }  /* !important: wektor.js wpisuje mapie „relative”, a align w mapa.js przesunięcie */
 #paths-map { height: 50vh; min-height: 240px; }
 #beacon-map { height: 247px; min-height: 247px; }
+/* wykresy pogody i telemetrii: dwa obok siebie, w telefonie jeden pod drugim. Barwy serii stałe, osobne na jasne i ciemne tło */
+:root { --seria1: #2a78d6; --seria2: #eb6834; }
+:root:not(.jasny) { --seria1: #3987e5; --seria2: #d95926; }
+:root.stalowy { --seria1: #0b2f5c; --seria2: #6b1f00; }
+#charts-dialog .dialog { width: calc(900px * var(--m)); }
+#charts { display: flex; flex-wrap: wrap; margin: 0 calc(-8px * var(--s)); }
+#charts > * { flex: 1 1 320px; min-width: 0; padding: calc(6px * var(--s)) calc(8px * var(--s)); }
+#charts h3 { display: flex; align-items: baseline; margin: 0; font-size: calc(14px * var(--t)); }
+#charts h3 span { margin-left: auto; padding-left: 8px; font-weight: normal; white-space: nowrap; }
+#charts .legenda { color: var(--dim); font-size: calc(12px * var(--t)); }
+#charts .legenda span { margin-right: calc(12px * var(--s)); }
+#charts .legenda i { display: inline-block; width: 12px; height: 2px; margin-right: 5px; vertical-align: middle; }
+#charts svg { display: block; width: 100%; touch-action: pan-y; }
+#charts svg text { fill: var(--dim); font-size: 11px; }
+#charts svg .siatka { stroke: var(--line); stroke-width: 1; }
+#charts svg .linia { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#charts svg .punkt { stroke: var(--bg); stroke-width: 2; }
+#charts svg .celownik-czasu { stroke: var(--dim); stroke-width: 1; }
 #compose-map { height: 240px; }
 .path-mark span { position: absolute; transform: translate(-50%, -50%); padding: 0 calc(4px * var(--s)); border: 2px solid #e8590c; border-radius: 3px; background: #fff; color: #000; font: 600 calc(12px * var(--t)) 'IBM Plex Mono', monospace; white-space: nowrap; }
 #beacon-dialog input[name=call], #beacon-dialog input[name=path] { text-transform: uppercase; }
@@ -744,7 +764,8 @@ summary { cursor: pointer; }
 #chat-tools small.bad { color: var(--bad); }
 #chat-tools button { display: inline-flex; flex: none; align-items: center; margin: 2px 0 2px calc(8px * var(--s)); }
 #chat-tools #chat-more { margin-left: 0; }
-#chat-tools .ico { display: block; width: var(--i2); height: var(--i2); margin-right: calc(6px * var(--s)); }
+#chat-tools .ico { display: block; width: var(--i2); height: var(--i2); }
+#chat-write .ico { margin-right: calc(6px * var(--s)); }
 #chat-image .ico { margin-right: 0; }
 /* pole depeszy w rozmowie, na komputerze: bez ramki okienka, a wysyłają je przyciski pod nim */
 #tab-chat > #chat-send { flex: 0 1 auto; width: auto; max-width: none; max-height: 60%; padding: calc(8px * var(--s)) calc(12px * var(--s)) 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
@@ -770,6 +791,7 @@ summary { cursor: pointer; }
 #chat-count.bad, #chat-left.bad { color: var(--bad); }
 #chat-left { color: var(--dim); white-space: nowrap; }
 #compose-symbol-now { display: inline-block; vertical-align: middle; }
+#compose-symbol-now .sym, #beacon-symbol-now .sym { top: -2px; }  /* rysunki ikon APRS siedzą nisko w swoim polu */
 /* wybór ikony w wierszu z listami: tej samej wysokości co one */
 #compose-symbols { flex: none; height: calc(1.5em + 12px * var(--s) + 32px * (var(--u, 1) - 1) + 2px); padding-top: 0; padding-bottom: 0; white-space: nowrap; }
 .symbols { padding-top: calc(6px * var(--s)); }
@@ -793,7 +815,6 @@ summary { cursor: pointer; }
 .bar b { font-weight: normal; color: var(--dim); }
 #compose-form { padding: 0 calc(12px * var(--s)) calc(12px * var(--s)); border-bottom: 1px solid var(--line); }
 #compose-form label { display: block; margin-top: calc(8px * var(--s)); color: var(--dim); }
-#compose-form input:not([type=checkbox]), #compose-form textarea { display: block; width: 100%; margin-top: 2px; padding: calc(6px * var(--s) + 16px * (var(--u, 1) - 1)) calc(8px * var(--s) + 10px * (var(--u, 1) - 1)) calc(6px * var(--s) + 16px * (var(--u, 1) - 1)) calc(8px * var(--s) + 10px * (var(--u, 1) - 1)); border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink); font: inherit; resize: none; }
 #bulletin-state.bad { color: var(--bad); }
 #compose-form .hint { margin-bottom: 0; }
 #compose-form .ways { margin-top: calc(8px * var(--s)); }
@@ -1134,6 +1155,7 @@ input[type=checkbox], input[type=radio] { width: calc(18px * var(--u, 1)); heigh
 .mini #stations .note, .mini #weather .note, .mini #telemetry .note, .mini #pasek #p-mode { display: none; }
 .mini { --by: 4px; --bx: 6px; }  /* telefon: guziki wyższe, w które łatwiej trafić, i węższe, żeby mieściły się w jednym wierszu */
 .mini header #own { font-size: calc(14px * var(--t)); padding-left: 0; padding-right: 0; }
+.mini nav .ico { width: calc(var(--i3) * 1.05); height: calc(var(--i3) * 1.05); }  /* zakładki pod palec */
 .mini #beacon-setup, .mini #beacon { padding-top: calc(3px * var(--s) + 3px); padding-bottom: calc(3px * var(--s) + 3px); }
 /* w telefonie zamiast diod świecą same ikonki: zielone przy łączności, czerwone, gdy coś tędy wychodzi, a zgaszone w kolorze belki */
 .mini .link i { display: none; }
@@ -1249,6 +1271,9 @@ header { --u: var(--gu, 1); --t: calc(var(--gu, 1) * 1.1); --m: calc(var(--gu, 1
 
 /* zapytania APRS */
 .z-ikona[aria-expanded=true] { border-color: var(--accent); }
+/* sam rysunek: wysoki jak guzik z napisem (pusty ::before trzyma wysokość wiersza), rysunek na środku */
+.z-ikona { display: inline-flex; align-items: center; justify-content: center; }
+.z-ikona::before { content: "\200B"; }
 .ask-top { display: block; width: 100%; margin-top: calc(6px * var(--s)); }
 .z-ikona .ico { display: block; margin: 0 auto; width: var(--i2); height: var(--i2); fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
 /* guziki na górze karty stacji w jednym wierszu; bez miejsca schodzą niżej (bez „gap” dla starego WebKitu) */

@@ -186,5 +186,12 @@ Jezyk.add({
   "Interfejs": "Interface",
   "Direwolf, ostatni wpis": "Direwolf, last entry",
   "log bez kolorów": "log without colors",
-  "Nie ma Direwolfa.": "No Direwolf."
+  "Nie ma Direwolfa.": "No Direwolf.",
+  "Temperatura": "Temperature",
+  "Wilgotność": "Humidity",
+  "Ciśnienie": "Pressure",
+  "Wiatr": "Wind",
+  "Deszcz w ostatniej godzinie": "Rain in the last hour",
+  "Ostatnia doba. Dotknij wykresu albo wskaż go myszą, żeby odczytać wartość.": "The last 24 hours. Touch or point at a chart to read the value.",
+  "Brak danych z ostatniej doby.": "No data from the last 24 hours."
 });

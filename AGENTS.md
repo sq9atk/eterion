@@ -23,6 +23,7 @@ Użytkownik: Paweł, SQ9ATK (polecenia wydaje też Izera). Odpowiadaj i pisz tek
 - `eterion/images.py` przesyłanie obrazków (opis ramek na początku pliku) · `bitmap.py` ich kompresja · `png.py` zapis odebranych do `~/.eterion/obrazki` · `static/czcionka.js` litery na obrazkach
 - `eterion/tekst.py` kompresja długich wiadomości (słownik jest częścią protokołu, nie zmieniać); przesyła je `images.py`, a wiadomości bez kompresji skleja w jedną chmurkę `bubbles` w `static/depesze.js`
 - `eterion/query.py` zapytania APRS (?APRS?, ?APRSP…) i odstępy między nimi · `static/zapytania.js` ich okienko. Na zapytania od innych program sam nie odpowiada
+- `static/wykresy.js` okienko z wykresami ostatniej doby (pogoda, telemetria) z chmurki i karty stacji
 - `eterion/composer.py` zakładka „Kreator” (`static/kreator.js`): treść ramek APRS z pól, podgląd i zapisane ramki; tylko typy ze specyfikacji, bez depesz i biuletynów
 - `eterion/mail.py` wiadomości mailem przez SMTP. W testach tylko fałszywy serwer, nigdy prawdziwy
 - `static/wyglad.js` (motyw, dopisany przez `web.py`) i `static/wymiary.js` (wielkości, zwężenie, podział okna) działają w `<head>`, przed treścią: cokolwiek decyduje o pierwszym wyglądzie strony, ma być tam, nie w `app.js`

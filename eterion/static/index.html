@@ -27,6 +27,7 @@
   <symbol id="i-pinezka" viewBox="0 0 16 16"><path d="M8 15C8 15 3 9.500 3 6a5 5 0 0 1 10 0c0 3.500-5 9-5 9z"/><circle cx="8" cy="6" r="1.800"/></symbol>
   <symbol id="i-koperta" viewBox="0 0 16 16"><path d="M1.500 3.500h13v9h-13zM1.500 4l6.500 5 6.500-5"/></symbol>
   <symbol id="i-miotla" viewBox="0 0 16 16"><path d="M14 2L8.800 7.200M6.800 5.800l3.400 3.400-2.700 5.300-6-6zM4 10.800l1.800-1.800M5.800 12.600l1.800-1.800"/></symbol>
+  <symbol id="i-odsluchaj" viewBox="0 0 16 16"><path d="M4.500 3l8.500 5-8.500 5z"/></symbol>
   <symbol id="i-blokada" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M3.800 3.800l8.400 8.400"/></symbol>
   <symbol id="i-sciezki" viewBox="0 0 16 16"><path d="M4.500 13h6a2.500 2.500 0 0 0 0-5h-5a2.500 2.500 0 0 1 0-5h6"/><circle cx="3" cy="13" r="1.500"/><circle cx="13" cy="3" r="1.500"/></symbol>
   <symbol id="i-radio" viewBox="0 0 16 16"><path d="M8 7v8M5.5 15h5M5.2 8.8a4 4 0 0 1 0-5.6M10.8 3.2a4 4 0 0 1 0 5.6M2.9 11a7 7 0 0 1 0-10M13.1 1a7 7 0 0 1 0 10"/><circle cx="8" cy="6" r="1.3"/></symbol>
@@ -131,6 +132,14 @@
       <span><button type="button" id="image-none" data-name="" title="Bez zdjęcia: sam napis na tle" aria-label="Bez zdjęcia"></button></span>
     </div>
     <div class="row"><button type="button" id="picks-close">Zamknij</button></div>
+  </div>
+</div>
+<div id="charts-dialog" class="veil" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="charts-title" tabindex="-1">
+    <h2 id="charts-title"></h2>
+    <div id="charts"></div>
+    <p class="hint" id="charts-note"></p>
+    <div class="row"><button type="button" id="charts-close">Zamknij</button></div>
   </div>
 </div>
 <div id="send-dialog" class="veil" hidden>
@@ -354,7 +363,7 @@
         </form>
       </details>
       <ol id="messages" aria-live="polite"></ol>
-      <div id="chat-tools"><small id="chat-info" role="status"></small><button type="button" id="chat-more" class="z-ikona" title="Opcje" aria-label="Opcje" aria-expanded="false" hidden><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-settings"/></svg></button><button type="button" id="chat-write"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-compose"/></svg>Wyślij</button><button type="button" id="chat-image" title="Wyślij obrazek" aria-label="Wyślij obrazek"><svg class="ico" aria-hidden="true"><use xlink:href="#i-obrazek"/></svg></button></div>
+      <div id="chat-tools"><small id="chat-info" role="status"></small><button type="button" id="chat-more" class="z-ikona" title="Opcje" aria-label="Opcje" aria-expanded="false" hidden><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-settings"/></svg></button><button type="button" id="chat-write"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-compose"/></svg>Wyślij</button><button type="button" class="z-ikona" id="chat-image" title="Wyślij obrazek" aria-label="Wyślij obrazek"><svg class="ico" aria-hidden="true"><use xlink:href="#i-obrazek"/></svg></button></div>
     </div>
     <div class="tab" id="tab-beacons" hidden>
       <ul id="beacons"></ul>
@@ -391,7 +400,7 @@
       <p class="empty" id="frames-empty">Nie odebrano jeszcze żadnej ramki.</p>
     </div>
     <div class="tab" id="tab-compose" hidden>
-      <form id="compose-form" novalidate>
+      <form id="compose-form" class="formularz" novalidate>
         <div class="pair rowno">
           <label>Typ ramki <select name="kind"></select></label>
           <label>Nadaj jako <select name="src"></select></label>
@@ -531,7 +540,7 @@
         <label class="check" id="ramka-row" hidden><input type="checkbox" id="ramka"> Ukryj ramkę okna</label>
         <label id="ikona-row" hidden>Ikona w obszarze powiadomień <select id="ikona"><option value="samo" selected>sama wybierze obszar powiadomień</option><option value="pasek">nowy obszar powiadomień</option><option value="siec">nowy, tuż przy ikonie sieci</option><option value="zegar">stary obszar powiadomień</option><option value="brak">bez ikony</option></select></label>
         <p class="hint" id="ikona-info"></p>
-        <div class="zapisywanie"><button type="button" class="main z-lewej" id="interface-open" aria-expanded="false" aria-controls="interface-window">Ustawienia dodatkowe</button><span class="zapisano" role="status">✓ Zapisano</span><button type="button" class="main zapisz" disabled>Zapisz</button></div>
+        <div class="zapisywanie"><button type="button" class="z-ikona z-lewej" id="interface-open" title="Ustawienia dodatkowe" aria-label="Ustawienia dodatkowe" aria-expanded="false" aria-controls="interface-window"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-settings"/></svg></button><span class="zapisano" role="status">✓ Zapisano</span><button type="button" class="main zapisz" disabled>Zapisz</button></div>
       </details>
       <details class="section" id="set-mapa-wyglad">
         <summary>Mapa - wygląd</summary>
@@ -540,26 +549,25 @@
           <label>Motyw <select name="map_tone"><option value="jasna">jasna</option><option value="stalowa">stalowa</option><option value="ciemna" selected>ciemna</option><option value="morska">morska</option><option value="wojskowa">wojskowa</option></select></label>
           <label>Mapa <select name="map"><option value="wektor" selected>Wektorowa, wbudowana</option><option value="prosta">Prosta, wbudowana</option><option value="offline">Dokładna, z pliku</option><option value="online">OpenStreetMap (z internetu)</option></select></label>
         </div>
-        <button type="button" class="main" id="map-open" aria-expanded="false" aria-controls="map-window">Ustawienia dodatkowe</button>
         <label>Rzeźba terenu <select id="cieniowanie"><option value="0" selected>wyłączone</option><option value="">zwykłe</option><option value="2">mocne</option></select></label>
         <p class="hint" id="cieniowanie-blokada" hidden>Rzeźba terenu działa na mapie prostej i wektorowej: wybierz jedną z nich wyżej.</p>
         <div class="pair">
           <label>Siatka lokatorów <select id="siatka"><option value="1">1 poziom: JO</option><option value="2">2 poziomy: do JO90</option><option value="3">3 poziomy: do JO90mg</option><option value="4">4 poziomy: do JO90mg55</option><option value="5" selected>5 poziomów: do JO90mg55ab</option></select></label>
           <label>Napisy na siatce <select id="lokatory"><option value="0">bez napisów</option><option value="1" selected>lokatory QTH</option><option value="2">współrzędne dziesiętne</option><option value="3">stopnie i minuty</option></select></label>
         </div>
-        <div class="zapisywanie"><label class="check z-lewej"><input type="checkbox" id="siatka-widac"> Pokaż siatkę</label><span class="zapisano" role="status">✓ Zapisano</span><button type="button" class="main zapisz" disabled>Zapisz</button></div>
+        <div class="zapisywanie"><button type="button" class="z-ikona z-lewej" id="map-open" title="Ustawienia dodatkowe" aria-label="Ustawienia dodatkowe" aria-expanded="false" aria-controls="map-window"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-settings"/></svg></button><label class="check z-lewej"><input type="checkbox" id="siatka-widac"> Pokaż siatkę</label><span class="zapisano" role="status">✓ Zapisano</span><button type="button" class="main zapisz" disabled>Zapisz</button></div>
       </details>
       <details class="section" id="set-mapa-opcje">
         <summary>Mapa - opcje</summary>
         <output class="zapis"></output>
         <div role="group" aria-labelledby="stacje-opis">
           <p id="stacje-opis">Stacje na mapie</p>
-          <label class="check"><input type="checkbox" id="dymki" checked> Dymki przy stacjach na mapie (szczegóły są też w bocznym panelu)</label>
-          <label class="check"><input type="checkbox" id="rozsuwanie" checked> Rozsuwaj nakładające się stacje po kliknięciu</label>
-          <label class="check"><input type="checkbox" id="temperatury"> Pokazuj temperaturę przy stacjach meteo</label>
           <label class="check"><input type="checkbox" id="znaki-stale" checked> Znaki przy ikonach na stałe</label>
           <label class="check"><input type="checkbox" id="apla"> Tło pod znakiem stacji</label>
+          <label class="check"><input type="checkbox" id="temperatury"> Pokazuj temperaturę przy stacjach meteo</label>
+          <label class="check"><input type="checkbox" id="rozsuwanie" checked> Rozsuwaj nakładające się stacje po kliknięciu</label>
           <label class="check"><input type="checkbox" id="gestosc"> Agregacja punktów</label>
+          <label class="check"><input type="checkbox" id="dymki" checked> Dymki przy stacjach na mapie (szczegóły są też w bocznym panelu)</label>
           <label>Po najechaniu myszką na stację pokaż <select id="najazd"><option value="chmurka">chmurka z danymi</option><option value="znak">sam znak</option><option value="nic">nic</option></select></label>
         </div>
         <div role="group" aria-labelledby="slady-opis">
@@ -568,10 +576,12 @@
         </div>
         <div role="group" aria-labelledby="skala-opis">
           <p id="skala-opis">Skala i odczyty</p>
-          <label>Skala mapy <select id="skala-jednostka"><option value="km" selected>kilometry</option><option value="mile">mile</option><option value="">bez skali</option></select></label>
+          <div class="pair rowno">
+            <label>Skala mapy <select id="skala-jednostka"><option value="km" selected>kilometry</option><option value="mile">mile</option><option value="">bez skali</option></select></label>
+            <label>Współrzędne na górze mapy <select id="odczyt-co"><option value="0" selected>lokator QTH</option><option value="1">współrzędne dziesiętne</option><option value="2">stopnie i minuty</option></select></label>
+          </div>
           <label class="check"><input type="checkbox" id="skala-pion"> Podziałka pionowa</label>
           <label class="check"><input type="checkbox" id="odczyt-widac"> Pokazuj współrzędne na górze mapy</label>
-          <label>Współrzędne na górze mapy <select id="odczyt-co"><option value="0" selected>lokator QTH</option><option value="1">współrzędne dziesiętne</option><option value="2">stopnie i minuty</option></select></label>
         </div>
         <div class="zapisywanie"><span class="z-lewej"><button type="button" class="main" id="map-update">Pobierz</button> <small id="map-info" role="status"></small></span><span class="zapisano" role="status">✓ Zapisano</span><button type="button" class="main zapisz" disabled>Zapisz</button></div>
       </details>
@@ -580,10 +590,10 @@
         <output class="zapis"></output>
         <table class="sounds">
           <tr><th></th><th>Okno otwarte</th><th>W tle</th><th></th></tr>
-          <tr><td>Przychodząca depesza</td><td><input type="checkbox" id="dzwiek-wiadomosc" aria-label="Przychodząca depesza: przy otwartym oknie"></td><td><input type="checkbox" id="dzwiek-tlo-wiadomosc" aria-label="Przychodząca depesza: w tle"></td><td><button type="button" id="dzwiek-test-wiadomosc">Odsłuchaj</button></td></tr>
-          <tr><td>Przychodzący biuletyn</td><td><input type="checkbox" id="dzwiek-biuletyn" aria-label="Przychodzący biuletyn: przy otwartym oknie"></td><td><input type="checkbox" id="dzwiek-tlo-biuletyn" aria-label="Przychodzący biuletyn: w tle"></td><td><button type="button" id="dzwiek-test-biuletyn">Odsłuchaj</button></td></tr>
-          <tr><td>Odebrana ramka</td><td><input type="checkbox" id="dzwiek-pakiet" aria-label="Odebrana ramka: przy otwartym oknie"></td><td><input type="checkbox" id="dzwiek-tlo-pakiet" aria-label="Odebrana ramka: w tle"></td><td><button type="button" id="dzwiek-test-pakiet">Odsłuchaj</button></td></tr>
-          <tr><td>Nadana ramka</td><td><input type="checkbox" id="dzwiek-nadawanie" aria-label="Nadana ramka: przy otwartym oknie"></td><td><input type="checkbox" id="dzwiek-tlo-nadawanie" aria-label="Nadana ramka: w tle"></td><td><button type="button" id="dzwiek-test-nadawanie">Odsłuchaj</button></td></tr>
+          <tr><td>Depesza</td><td><input type="checkbox" id="dzwiek-wiadomosc" aria-label="Depesza: przy otwartym oknie"></td><td><input type="checkbox" id="dzwiek-tlo-wiadomosc" aria-label="Depesza: w tle"></td><td><button type="button" class="z-ikona" id="dzwiek-test-wiadomosc" title="Odsłuchaj" aria-label="Odsłuchaj"><svg class="ico" aria-hidden="true"><use xlink:href="#i-odsluchaj"/></svg><span>Odsłuchaj</span></button></td></tr>
+          <tr><td>Biuletyn</td><td><input type="checkbox" id="dzwiek-biuletyn" aria-label="Biuletyn: przy otwartym oknie"></td><td><input type="checkbox" id="dzwiek-tlo-biuletyn" aria-label="Biuletyn: w tle"></td><td><button type="button" class="z-ikona" id="dzwiek-test-biuletyn" title="Odsłuchaj" aria-label="Odsłuchaj"><svg class="ico" aria-hidden="true"><use xlink:href="#i-odsluchaj"/></svg><span>Odsłuchaj</span></button></td></tr>
+          <tr><td>Odebrana ramka</td><td><input type="checkbox" id="dzwiek-pakiet" aria-label="Odebrana ramka: przy otwartym oknie"></td><td><input type="checkbox" id="dzwiek-tlo-pakiet" aria-label="Odebrana ramka: w tle"></td><td><button type="button" class="z-ikona" id="dzwiek-test-pakiet" title="Odsłuchaj" aria-label="Odsłuchaj"><svg class="ico" aria-hidden="true"><use xlink:href="#i-odsluchaj"/></svg><span>Odsłuchaj</span></button></td></tr>
+          <tr><td>Nadana ramka</td><td><input type="checkbox" id="dzwiek-nadawanie" aria-label="Nadana ramka: przy otwartym oknie"></td><td><input type="checkbox" id="dzwiek-tlo-nadawanie" aria-label="Nadana ramka: w tle"></td><td><button type="button" class="z-ikona" id="dzwiek-test-nadawanie" title="Odsłuchaj" aria-label="Odsłuchaj"><svg class="ico" aria-hidden="true"><use xlink:href="#i-odsluchaj"/></svg><span>Odsłuchaj</span></button></td></tr>
         </table>
         <p class="hint tlo">„W tle”: okno jest zamknięte, a program działa dalej.</p>
         <label id="dzwiek-wyjscie-pole" hidden>Wyjście dźwięku <select id="dzwiek-wyjscie"><option value="karta">Karta dźwiękowa</option><option value="glosniczek">Głośniczek PC</option></select></label>
@@ -807,6 +817,7 @@
 <script src="/tryb/dostep.js"></script>
 <script src="/tryb/ikona.js"></script>
 <script src="/tryb/wybor.js"></script>
+<script src="wykresy.js"></script>
 <script src="zapytania.js"></script>
 <script src="lokalizacja.js"></script>
 <script src="beacony.js"></script>

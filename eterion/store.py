@@ -217,13 +217,13 @@ class Store(object):
                           (name, ts - 2, ts + 2, ts))
         return [dict(json.loads(data), id=i) for i, data in rows]
 
-    def weather(self, name, since, gap=300):
-        """Raporty pogodowe stacji od najnowszych, co najmniej `gap` sekund od siebie: ta sama ramka wraca z radia i z sieci."""
+    def reports(self, name, key, since, gap=300):
+        """Raporty stacji („weather” albo „telemetry”) od najnowszych, co najmniej `gap` sekund od siebie: ta sama ramka wraca z radia i z sieci."""
         out = []
-        for ts, data in self._rows("""SELECT ts, data FROM frames WHERE name=? AND ts>=? AND data LIKE '%"weather":%'
-                                      ORDER BY id DESC""", (name, since)):
+        for ts, data in self._rows("""SELECT ts, data FROM frames WHERE name=? AND ts>=? AND data LIKE ?
+                                      ORDER BY id DESC""", (name, since, '%"{}":%'.format(key))):
             if not out or out[-1][0] - ts >= gap:
-                out.append([ts, json.loads(data)['weather']])
+                out.append([ts, json.loads(data)[key]])
         return out
 
     def frames_between(self, since, until):

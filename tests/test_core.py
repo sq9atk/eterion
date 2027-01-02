@@ -48,10 +48,10 @@ class EngineTest(unittest.TestCase):
         for minute, warmth in ((0, 50), (20, 60), (21, 60), (40, 70)):  # po minucie ta sama ramka wraca z radia
             self.send(report.format(warmth), 1e9 + minute * 60)
         self.send('>"weather": bez pogody', 1e9 + 3000)
-        reports = self.engine.store.weather('SP3ABC', 1e9)
+        reports = self.engine.store.reports('SP3ABC', 'weather', 1e9)
         self.assertEqual([w['temperature'] for _, w in reports], [21.1, 15.6, 10.0])
-        self.assertEqual(len(self.engine.store.weather('SP3ABC', 1e9 + 1230)), 2)
-        self.assertEqual(self.engine.store.weather('SP3XYZ', 0), [])
+        self.assertEqual(len(self.engine.store.reports('SP3ABC', 'weather', 1e9 + 1230)), 2)
+        self.assertEqual(self.engine.store.reports('SP3XYZ', 'weather', 0), [])
 
     def test_usuniety_obiekt(self):
         self.send(')ITEM!5224.50N/01655.40E>', 1e9)
@@ -112,7 +112,7 @@ class BlockTest(unittest.TestCase):
     def test_wlasny_beacon_bez_echa(self):
         """Ikonę własnej stacji można kliknąć, zanim ktoś ją powtórzy: są dla niej ramki, choć nie ma jej na liście."""
         self.engine.config['call'] = 'SQ9ATK'
-        self.assertEqual(self.engine.station('SQ9ATK'), {'station': None, 'track': [], 'frames': [], 'weather': []})
+        self.assertEqual(self.engine.station('SQ9ATK'), {'station': None, 'track': [], 'frames': [], 'weather': [], 'telemetry': []})
         self.assertIsNone(self.engine.station('SP0BRAK'))
 
     def test_blokada_i_odblokowanie(self):

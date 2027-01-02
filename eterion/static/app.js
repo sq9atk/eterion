@@ -61,14 +61,19 @@
     return [air.join(', '), wind.join(', '), rain.length ? Jezyk.t('deszcz') + ': ' + rain.join(', ') : ''].filter(Boolean);
   }
   // nazwy, jednostki i przeliczniki przychodzą osobnymi ramkami; bez nich pokazujemy surowe liczby
-  function telemetryLines(s) {
-    var t = s.telemetry, def = s.tdef || {}, names = def.PARM || [], units = def.UNIT || [], lines = [];
+  function channels(t, def) {
+    var names = def.PARM || [], units = def.UNIT || [], out = [];
     t.vals.forEach(function (v, i) {
       if (v === null) return;
       var e = def.EQNS && def.EQNS[i];
       if (e) v = e[0] * v * v + e[1] * v + e[2];
-      lines.push((names[i] || Jezyk.t('Kanał {0}').replace('{0}', i + 1)) + ': ' + num(Math.round(v * 1000) / 1000) + (units[i] ? ' ' + units[i] : ''));
+      out.push({ key: i, name: names[i] || Jezyk.t('Kanał {0}').replace('{0}', i + 1), unit: units[i] || '', value: Math.round(v * 1000) / 1000 });
     });
+    return out;
+  }
+  function telemetryLines(s) {
+    var t = s.telemetry, def = s.tdef || {}, names = def.PARM || [], units = def.UNIT || [];
+    var lines = channels(t, def).map(function (c) { return c.name + ': ' + num(c.value) + (c.unit ? ' ' + c.unit : ''); });
     if (t.bits) {
       var named = [];
       for (var i = 0; i < 8; i++) {
@@ -236,6 +241,7 @@
 
   // --- mapa ---
 
+  var wykresy = window.Wykresy({ api: api, stamp: stamp, channels: channels });
   var mapa = window.Mapa({
     stations: function () { return stations; }, station: station, config: function () { return config; }, selected: function () { return selected; }, mapState: function () { return mapState; },
     look: function () { return { map: field('map').value, map_tone: field('map_tone').value, theme: field('theme').value }; },  // także wybrane, a niezapisane
@@ -243,6 +249,7 @@
     heardText: heardText, motionText: motionText, weatherText: weatherText, takesMessages: takesMessages, asks: asks,
     select: select, openSettings: openSettings,
     openChat: function (name) { depesze.write(name); }, ask: function (name) { zapytania.open(name); },
+    openCharts: wykresy.open, chartTitles: wykresy.titles,
     useKind: function (kind) {
       if (kind === mapKind) return;
       mapKind = kind;
@@ -295,6 +302,8 @@
     map.invalidateSize({ pan: false });
   }
   function sideSize() { var r = document.querySelector('aside').getBoundingClientRect(); return stacked() ? r.height : r.width; }
+  // W telefonie pionowo jaką część okna zajmuje panel; gdzie indziej nie wiadomo (NaN, więc żaden próg nie pasuje)
+  function panelShare() { return Pomoc.phone() && stacked() ? sideSize() / mainSize() : NaN; }
   ['--side', '--side-h'].forEach(function (name) {
     var saved = localStorage.getItem('podzial' + name);
     if (!saved || saved.slice(-1) === '%' || name !== sideName()) return;
@@ -621,8 +630,7 @@
     box.textContent = Array.prototype.filter.call(button.childNodes, function (n) { return n.nodeType === 3; })
       .map(function (n) { return n.data; }).join('').trim();
     box.hidden = false;
-    box.style.left = bar.left + 8 + 'px';
-    box.style.top = Math.max(box.offsetHeight + 4, bar.top - 8) + 'px';  // pasek przy samej górze: napis nie wychodzi za ekran
+    box.style.top = Math.max(box.offsetHeight + 4, bar.top - 18) + 'px';  // pasek przy samej górze: napis nie wychodzi za ekran
     clearTimeout(tabNameTimer);
     tabNameTimer = setTimeout(function () { box.hidden = true; }, 1200);
   }
@@ -669,6 +677,7 @@
   }
   function followFlag(b) {
     var s = stations[b.dataset.name];
+    if (panelShare() > 0.75) setSplit(0.75 * mainSize());  // spod wysokiego panelu mapy nie widać
     showOnMap(s && s.lat !== undefined ? s : b.at, 13);
   }
   function showOnMap(s, zoom) {
@@ -1244,7 +1253,7 @@
     addWays(title, s, isRadio(s) && !s.gate, !!s.heard.aprsis || !!s.gate);
     if (s.ts && document.documentElement.classList.contains('aprsdroid')) title.style.color = ageColor(now() - s.ts);
     farText(h.appendChild(el('small')), d, s.ts ? (d ? '\n' : '') + stamp(s.ts).slice(0, -3) : '');
-    if (s.lat !== undefined) h.appendChild(flag(s)).onclick = function () { showOnMap(s, 13); };
+    if (s.lat !== undefined) h.appendChild(flag(s)).onclick = function () { followFlag(this); };
     if (s.comment) head.appendChild(el('p', 'note', s.comment));
     if (s.status) head.appendChild(el('p', 'note status', s.status));  // u stacji pogodowych tu stoi prognoza
     head.appendChild(el('p', '', heardText(s)));
@@ -1261,6 +1270,9 @@
       ask.onclick = function () { zapytania.open(s.name); };
     }
     cardButton(top, s);
+    ['weather', 'telemetry'].forEach(function (kind) {
+      if (s[kind]) top.appendChild(el('button', 'ask-top', Jezyk.t(wykresy.titles[kind]))).onclick = function () { wykresy.open(s.name, kind); };
+    });
     if (!s.own && from !== config.call) blockButton(top, from);
     if (object) box.appendChild(el('p', 'object-note', Jezyk.t('{0} to obiekt nadawany przez {1}.').replace('{0}', s.name).replace('{1}', s.sender)));
     var dl = el('dl');
@@ -1375,12 +1387,12 @@
     });
     return out;
   }
-  // „Monitor” pokazuje dziennik Direwolfa tego komputera: bez programu, z wyłączonym radiem albo z Direwolfem gdzie indziej nie ma czego
-  var direwolfHere = false;
+  // „Monitor” pokazuje dziennik Direwolfa tego komputera: bez działającego Direwolfa, z wyłączonym radiem albo z Direwolfem gdzie indziej zakładki nie ma
+  var direwolfHere = false, radioUp = false;
   function monitorTab() { return document.querySelector('nav [data-tab=console]'); }
   function drawMonitorTab() {
     var radio = config.direwolf;
-    monitorTab().hidden = !(direwolfHere && radio.enabled && ['127.0.0.1', 'localhost', '::1'].indexOf(radio.host) >= 0);
+    monitorTab().hidden = !(direwolfHere && radioUp && radio.enabled && ['127.0.0.1', 'localhost', '::1'].indexOf(radio.host) >= 0);
     if (tab === 'console' && monitorTab().hidden) openTab('stations');
   }
   function useConfig(c) {
@@ -1571,7 +1583,9 @@
   });
   $('beacon-setup').onclick = function () { openTab('beacons'); };
   function openSettings(section) {
+    var low = /^set-mapa/.test(section) && panelShare() < 0.25;  // guzik na mapie przy zsuniętym panelu
     openTab('settings');
+    if (low) setSplit(0.75 * mainSize());
     $(section).open = true;
     $(section).scrollIntoView();
   }
@@ -1791,7 +1805,7 @@
     if (s) h.appendChild(symbol(s.symbol));
     addBulletinWays(h.appendChild(el('span', 'znak same-ikonki', b.sender + ', ' + Jezyk.t('nr') + ' ' + b.slot)), b);
     farText(h.appendChild(el('small')), d, (d ? '\n' : '') + stamp(b.ts).slice(0, -3));
-    if (s && s.lat !== undefined) h.appendChild(flag(s)).onclick = function () { showOnMap(s, 13); };
+    if (s && s.lat !== undefined) h.appendChild(flag(s)).onclick = function () { followFlag(this); };
     head.appendChild(el('p', 'note', b.text));
     head.appendChild(el('p', '', mine ? state : state + ', ' + howHeard({ heard: { radio: b.source === 'radio' }, direct: b.path.indexOf('*') < 0 })));
 
@@ -2220,6 +2234,10 @@
     b.setAttribute('aria-label', b.title);
     // bez łączności „eter” albo „net” jest wszędzie szary (style.css); wybór zostaje i czeka na jej powrót
     document.documentElement.classList.toggle('bez-' + source, state.state !== 'polaczono');
+    if (source === 'radio') {
+      radioUp = state.state === 'polaczono';
+      if (config) drawMonitorTab();
+    }
     if (source === 'radio') document.querySelectorAll('button.paths').forEach(function (b) { b.disabled = state.state !== 'polaczono'; });  // ścieżka dotyczy tylko radia
     if (source === 'mail') {
       // w Ustawieniach tylko to, na co trzeba zwrócić uwagę; pełny stan jest w dymku lampki na górnej belce

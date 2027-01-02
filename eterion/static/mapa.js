@@ -868,6 +868,9 @@ window.Mapa = function (app) {
       write.setAttribute('aria-label', write.title);
     }
     if (asks(s)) action('write-tip', Jezyk.t('Odpytaj'), app.ask);
+    ['weather', 'telemetry'].forEach(function (kind) {
+      if (s[kind]) action('write-tip', Jezyk.t(app.chartTitles[kind]), function (name) { app.openCharts(name, kind); });
+    });
     if (buttons.firstChild) box.appendChild(buttons);
     return box;
   }
