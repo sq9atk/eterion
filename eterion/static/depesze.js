@@ -669,8 +669,8 @@ window.Depesze = function (app) {
   }
   function write(peer) { openChat(peer); openWrite(); }
   if (!inline) $('chat-write').onclick = openWrite;
-  // na komputerze drogi, kompresja i ścieżka są pod „Opcjami”
-  $('chat-more').onclick = function () {
+  // drogi, kompresja i ścieżka są pod „Opcjami”: na komputerze przy polu w rozmowie, w telefonie w okienku
+  $('chat-more').onclick = $('write-more').onclick = function () {
     var on = $('chat-send').classList.toggle('opcje');
     this.setAttribute('aria-expanded', on);
     if (!on) writePaths.close();

@@ -292,6 +292,8 @@ window.Mapa = function (app) {
     if (own) map.onBusy = showBusy;
     else {
       map.on('zoomend resize', showTipped);
+      map.on('move', uncover);
+      map.on('tooltipclose', function () { setTimeout(uncover); });  // w chwili zdarzenia chmurka jeszcze stoi
       // Leaflet przy zbliżaniu palcami przesuwa kolorowe pola, ale ich nie skaluje; wracają przerysowane (drawCrowd)
       map.on('zoomstart', function () { gestosc.canvas.style.visibility = 'hidden'; });
       // Przy oddalaniu napisy siatki maleją razem z oczkami, żeby z nich nie wystawały; potem drawGrid stawia dopasowane
@@ -922,6 +924,15 @@ window.Mapa = function (app) {
     window.ogonekChmurki(node, spot, gap);
     t.options.offset = L.point(Math.round(spot[0] - point.x + node.offsetWidth / 2), Math.round(spot[1] - point.y + node.offsetHeight));
     t.setLatLng(tipped.getLatLng());  // przelicza położenie bez budowania treści od nowa
+    uncover();
+  }
+  // Leaflet trzyma chmurkę w warstwie mapy, pod guzikami i podziałką, więc te, na które zachodzi, na ten czas chowamy
+  function uncover() {
+    var t = tipped && tipped.isTooltipOpen && tipped.isTooltipOpen() && tipped.getTooltip().getElement(), box = t && t.getBoundingClientRect();
+    Array.prototype.forEach.call(map.getContainer().querySelectorAll('.leaflet-control-container .leaflet-control, .celownik, .odczyt'), function (c) {
+      var r = box && c.getBoundingClientRect();
+      c.classList.toggle('pod-chmurka', !!box && r.left < box.right && box.left < r.right && r.top < box.bottom && box.top < r.bottom);
+    });
   }
   function closeTip() {
     if (tipped) tipped.closeTooltip();

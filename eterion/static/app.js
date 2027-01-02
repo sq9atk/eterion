@@ -346,15 +346,15 @@
     function moved(e) { e.preventDefault(); move(point(e)); }
     function stopped() {
       ['mousemove', 'touchmove'].forEach(function (k) { document.removeEventListener(k, moved, { passive: false, capture: true }); });
-      ['mouseup', 'touchend', 'touchcancel'].forEach(function (k) { document.removeEventListener(k, stopped); });
+      ['mouseup', 'touchend', 'touchcancel'].forEach(function (k) { document.removeEventListener(k, stopped, true); });
       if (stop) stop();
     }
     handle.onmousedown = handle.ontouchstart = function (e) {
       if (e.button || start(point(e)) === false) return;  // false: to nie jest miejsce do chwytania
       e.preventDefault();
-      // capture: okienko zakładek zatrzymuje u siebie dotyk, żeby nie ruszać mapy
+      // capture: okienko zakładek zatrzymuje u siebie dotyk (także jego koniec), żeby nie ruszać mapy
       ['mousemove', 'touchmove'].forEach(function (k) { document.addEventListener(k, moved, { passive: false, capture: true }); });
-      ['mouseup', 'touchend', 'touchcancel'].forEach(function (k) { document.addEventListener(k, stopped); });
+      ['mouseup', 'touchend', 'touchcancel'].forEach(function (k) { document.addEventListener(k, stopped, true); });
     };
   }
   // Stuknięcia kreski liczymy sami, bo przeciąganie zabiera dotykowi zwykłe kliknięcia. Dwa chowają mapę, następne dwa
@@ -401,6 +401,7 @@
   // żeby „+” w „Oknie ustawień” nie uciekał spod kursora, gdy okienko rośnie. Zwraca funkcję, która ustawia je od nowa.
   // Który róg okienka jest pod kursorem albo palcem ('nw', 'ne', 'sw', 'se' albo '')
   function corner(box, p) {
+    if (Pomoc.phone()) return '';  // w telefonie rogi zachodziły na tytuł i przeciąganie rozciągało okienko
     if (p.target.closest && p.target.closest('.na-ekran')) return '';  // mapka rozciągnięta na cały ekran przykrywa rogi
     var r = box.getBoundingClientRect(), near = p.identifier !== undefined ? 28 : 14;
     var v = p.clientY - r.top < near ? 'n' : r.bottom - p.clientY < near ? 's' : '';

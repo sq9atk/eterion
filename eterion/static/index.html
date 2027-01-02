@@ -118,7 +118,7 @@
       </div>
     </div>
     <div class="radios levels" role="group" aria-label="Którędy"><span>Którędy</span><label class="droga-radio" title="Wyślij eterem"><input type="checkbox" name="radio"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg> eter</label><label class="droga-aprsis" title="Wyślij internetem"><input type="checkbox" name="aprsis"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg> net</label></div>
-    <div class="row"><button type="button" id="image-more" aria-expanded="false">Opcje</button><p id="image-info" role="status"></p><button class="main" id="image-ok" disabled>Wyślij</button><button type="button" id="image-close">Zamknij</button></div>
+    <div class="row"><p id="image-info" role="status"></p><button type="button" id="image-more" class="z-ikona" title="Opcje" aria-label="Opcje" aria-expanded="false"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-settings"/></svg></button><button class="main" id="image-ok" disabled>Wyślij</button><button type="button" id="image-close">Zamknij</button></div>
   </form>
 </div>
 <div id="picks-dialog" class="veil" hidden>
@@ -148,7 +148,7 @@
     <div class="pair pod-opcjami"><label>Ścieżka <input name="path" autocomplete="off" spellcheck="false"></label></div>
     <div class="ways pod-opcjami"><label class="droga-radio check"><input type="checkbox" name="radio"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg> eter</label><label class="droga-aprsis check"><input type="checkbox" name="aprsis"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg> net</label></div>
     <p class="caption bad" role="status"></p>
-    <div class="row"><button type="button" id="chat-dialog-more" aria-expanded="false">Opcje</button><button class="main">Rozpocznij</button><button type="button" id="chat-dialog-close">Anuluj</button></div>
+    <div class="row"><button type="button" id="chat-dialog-more" class="z-ikona" title="Opcje" aria-label="Opcje" aria-expanded="false"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-settings"/></svg></button><button class="main">Rozpocznij</button><button type="button" id="chat-dialog-close">Anuluj</button></div>
   </form>
 </div>
 <div id="bulletin-dialog" class="veil" hidden>
@@ -163,7 +163,7 @@
     <div class="ways pod-opcjami"><label class="droga-radio check"><input type="checkbox" checked name="radio"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg> eter</label><label class="droga-aprsis check"><input type="checkbox" checked name="aprsis"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg> net</label></div>
     <div class="pair pod-opcjami"><label>Ścieżka <input name="path" autocomplete="off"></label></div>
     <p class="caption" id="bulletin-state" role="status"></p>
-    <div class="row"><button type="button" id="bulletin-more" aria-expanded="false">Opcje</button><button class="main">Wyślij biuletyn</button><button type="button" id="bulletin-close">Anuluj</button></div>
+    <div class="row"><button type="button" id="bulletin-more" class="z-ikona" title="Opcje" aria-label="Opcje" aria-expanded="false"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-settings"/></svg></button><button class="main">Wyślij biuletyn</button><button type="button" id="bulletin-close">Anuluj</button></div>
   </form>
 </div>
 <div id="write-dialog" class="veil" hidden>
@@ -173,7 +173,7 @@
     <textarea name="text" rows="5" maxlength="5000" aria-label="Treść depeszy" placeholder="Treść depeszy"></textarea>
     <div class="pack"><label class="droga-radio check" title="Wyślij eterem"><input type="checkbox" name="radio" aria-label="eter"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg></label><label class="droga-aprsis check" title="Wyślij internetem"><input type="checkbox" name="aprsis" aria-label="net"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg></label><label class="check" title="Kompresja"><input type="checkbox" id="chat-pack" aria-label="Kompresja"> <svg aria-hidden="true"><use xlink:href="#i-kompresja"/></svg></label><label title="Długość ramki">Ramka <select name="long" id="chat-long"><option value="32">32 bajty</option><option value="64">64 bajty</option><option value="128">128 bajtów</option><option value="256" selected>256 bajtów</option></select></label></div>
     <p class="licznik-znakow"><small id="chat-count" role="status"></small><small id="chat-left"></small></p>
-    <div class="row"><button class="main">Wyślij</button><button type="button" id="write-close">Zamknij</button><small id="write-path"></small></div>
+    <div class="row"><button type="button" id="write-more" class="z-ikona" title="Opcje" aria-label="Opcje" aria-expanded="false"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-settings"/></svg></button><button class="main">Wyślij</button><button type="button" id="write-close">Zamknij</button><small id="write-path"></small></div>
   </form>
 </div>
 <div id="packets-dialog" class="veil" hidden>
@@ -226,7 +226,7 @@
     </div>
     </div>
     <p class="caption bad" role="status"></p>
-    <div class="row"><button type="button" id="beacon-more" aria-expanded="false">Opcje</button><button class="main">Zapisz</button><button type="button" id="beacon-close">Anuluj</button><button type="button" id="beacon-delete">Usuń</button></div>
+    <div class="row"><button type="button" id="beacon-more" class="z-ikona" title="Opcje" aria-label="Opcje" aria-expanded="false"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-settings"/></svg></button><button class="main">Zapisz</button><button type="button" id="beacon-close">Anuluj</button><button type="button" id="beacon-delete">Usuń</button></div>
   </form>
 </div>
 <div id="symbols-dialog" class="veil" hidden>
@@ -352,7 +352,7 @@
         </form>
       </details>
       <ol id="messages" aria-live="polite"></ol>
-      <div id="chat-tools"><button type="button" id="chat-more" aria-expanded="false" hidden>Opcje</button><small id="chat-info" role="status"></small><button type="button" id="chat-write"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-compose"/></svg>Wyślij</button><button type="button" id="chat-image" title="Wyślij obrazek" aria-label="Wyślij obrazek"><svg class="ico" aria-hidden="true"><use xlink:href="#i-obrazek"/></svg></button></div>
+      <div id="chat-tools"><small id="chat-info" role="status"></small><button type="button" id="chat-more" class="z-ikona" title="Opcje" aria-label="Opcje" aria-expanded="false" hidden><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-settings"/></svg></button><button type="button" id="chat-write"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-compose"/></svg>Wyślij</button><button type="button" id="chat-image" title="Wyślij obrazek" aria-label="Wyślij obrazek"><svg class="ico" aria-hidden="true"><use xlink:href="#i-obrazek"/></svg></button></div>
     </div>
     <div class="tab" id="tab-beacons" hidden>
       <ul id="beacons"></ul>
@@ -426,7 +426,7 @@
         <div class="ways pod-opcjami"><label class="droga-radio check"><input type="checkbox" name="radio"> <svg aria-hidden="true"><use xlink:href="#i-radio"/></svg> eter</label><label class="droga-aprsis check"><input type="checkbox" name="net"> <svg aria-hidden="true"><use xlink:href="#i-aprsis"/></svg> net</label></div>
         <p class="hint">Podgląd ramki</p>
         <div id="compose-preview" aria-live="polite"></div>
-        <div class="row"><button type="button" id="compose-more" aria-expanded="false">Opcje</button><button class="main">Wyślij</button><button type="button" id="compose-save">Zapisz</button><button type="button" id="compose-new">Nowa</button><button type="button" id="compose-example" title="Wypełnia pola przykładem do poprawienia">Wstaw wzór</button></div>
+        <div class="row"><button type="button" id="compose-more" class="z-ikona" title="Opcje" aria-label="Opcje" aria-expanded="false"><svg class="ico" aria-hidden="true"><use xlink:href="#i-z-settings"/></svg></button><button class="main">Wyślij</button><button type="button" id="compose-save">Zapisz</button><button type="button" id="compose-new">Nowa</button><button type="button" id="compose-example" title="Wypełnia pola przykładem do poprawienia">Wstaw wzór</button></div>
         <p class="hint" id="compose-state" role="status"></p>
       </form>
       <details id="composed-box" open hidden><summary>Wysłane ramki</summary><ul id="composed"></ul></details>
