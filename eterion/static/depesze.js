@@ -242,11 +242,13 @@ window.Depesze = function (app) {
   $('photo-download').onclick = $('photo-save').onclick = function () { download(photo); };
   $('photo-close').onclick = closePhoto;
   Pomoc.onEscape(4, function () { return photo !== null; }, closePhoto);
+  // odcień punktu i odebranego obrazka: 0 biały, odcienie - 1 czarny
+  function shades(image) {
+    var bytes = atob(image.bits), grey = image.levels > 2;
+    return function (i) { return grey ? bytes.charCodeAt(i) : bytes.charCodeAt(i >> 3) >> (7 - (i & 7)) & 1; };
+  }
   function paintPicture(canvas, image, most) {
-    var bytes = atob(image.bits), levels = image.levels || 2;
-    paint(canvas, image.w, image.h, function (i) {
-      return levels > 2 ? bytes.charCodeAt(i) : bytes.charCodeAt(i >> 3) >> (7 - (i & 7)) & 1;
-    }, levels, most);
+    paint(canvas, image.w, image.h, shades(image), image.levels || 2, most);
   }
   // PNG 4×4 punkty na punkt obrazka. Przeglądarka pobiera go sama, a własne okno prosi o zapis program na tym komputerze
   function download(m) {
@@ -522,14 +524,15 @@ window.Depesze = function (app) {
     });
     if (bottom) box.scrollTop = box.scrollHeight;
   }
-  // --- rozmowa do schowka: dzień, a pod nim godzina, znak i treść każdej wypowiedzi ---
+  // --- rozmowa do schowka: dzień, a pod nim godzina, znak i treść każdej wypowiedzi; obrazek jako znaczki ---
 
   function asText() {
     var day = '';
     return bubbles().map(function (m) {
       var on = new Date(m.ts * 1000).toLocaleDateString('pl-PL'), head = on === day ? '' : '— ' + on + ' —\n\n';
       day = on;
-      return head + clock(m.ts).slice(0, 5) + '  ' + (m.dir === 'out' ? m.mine || app.config().call : peerOf(chatPeer)) + '\n' + m.text;
+      return head + clock(m.ts).slice(0, 5) + '  ' + (m.dir === 'out' ? m.mine || app.config().call : peerOf(chatPeer)) + '\n' +
+        (m.image && m.image.bits ? Znaczki.draw(m.image.w, m.image.h, shades(m.image), m.image.levels) : m.text);
     }).join('\n\n');
   }
   var copied = 0;
