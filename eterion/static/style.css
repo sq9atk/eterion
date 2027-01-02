@@ -73,7 +73,7 @@ button.main { background: var(--bar); border-color: var(--bar); color: #fff; }
 
 header { display: flex; flex-wrap: wrap; align-items: center; padding: calc(6px * var(--s)) calc(12px * var(--s)) calc(6px * var(--s) + 3px); background: var(--bar); color: #fff; }
 header > * + * { margin-left: calc(8px * var(--s)); }
-header #own { padding: 1px calc(4px * var(--s)); border: 1px solid transparent; background: none; color: #fff; font-weight: 700; font-size: calc(17px * var(--t)); letter-spacing: .03em; }
+header #own { padding: 1px calc(4px * var(--s)); border: 1px solid transparent; background: none; color: #fff; font-weight: 700; font-size: calc(18.2px * var(--t)); letter-spacing: .03em; }
 header #own:hover { border-color: #ffffff40; background: #ffffff1c; }
 button.armed { border-color: #c0392b; background: #c0392b; color: #fff; }
 /* Przyciski w rogach (zamknij, powiększ, przesuń, pełny ekran): wszędzie ten sam rozmiar i kolor napisów z miejsca, w którym stoją.
@@ -219,7 +219,7 @@ header .link { display: flex; align-items: center; padding: calc(3px * var(--s))
 header .link > * + * { margin-left: calc(5px * var(--s)); }
 header .link + .link, .link + #beacon-split { margin-left: calc(4px * var(--s)); }
 header .link:hover { background: #ffffff1c; }
-.link i { width: calc(9px * var(--u)); height: calc(9px * var(--u)); border-radius: 50%; box-shadow: inset 0 0 0 1px #ffffff80; }  /* zgaszona: prześwituje tło */
+.link i { position: relative; top: 2px; width: calc(9px * var(--u)); height: calc(9px * var(--u)); border-radius: 50%; box-shadow: inset 0 0 0 1px #ffffff80; }  /* zgaszona: prześwituje tło */
 .link.polaczono i, #link-mail.laczenie i { background: #5fd68b; box-shadow: 0 0 8px 2px #5fd68b; }  /* poczta „laczenie” to zwykłe wysyłanie */
 :root #beacon.nadaje svg, :root #beacons li .send.nadaje .ico, :root #composed li .send.nadaje .ico { fill: #ff3b30; }
 :root header .link.nadaje i, :root #link-mail.nadaje i { background: #ff3b30; box-shadow: 0 0 8px 2px #ff3b30; }  /* w każdym motywie: tędy właśnie wychodzi ramka */
@@ -612,6 +612,7 @@ a.map-button svg { width: var(--i2); height: var(--i2); fill: none; stroke: curr
 #beacon-split { display: flex; flex: none; }
 #beacon-setup { padding: calc(3px * var(--s)) calc(12px * var(--s)); border: 0; border-radius: 3px 0 0 3px; background: #ffb454; color: #14262d; font-weight: 600; }
 #beacon-setup:hover { background: #ffc67d; }
+html:not(.z-telefonu) #beacon-setup span { position: relative; top: -1px; }
 #beacon { border-left: 2px solid #12303b; border-radius: 0 3px 3px 0; font-weight: 800; }
 #beacon-state { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #d5e0e2; }
 /* czasy beacona: co się nie mieści w całości, spada do niewidocznego wiersza; pusty ::before pozwala spaść i pierwszemu */
@@ -739,10 +740,10 @@ summary { cursor: pointer; }
 #messages canvas { display: block; max-width: 100%; height: auto; }
 .obrazek .lupa { position: absolute; right: 4px; top: 4px; padding: 3px; border: 1px solid #0005; border-radius: 4px; background: #ffffffd9; color: #14262d; display: none; }
 .obrazek .lupa .ico { display: block; }
-.z-telefonu.ciasne #messages canvas { max-width: 96px; max-height: 96px; width: auto; }
 #messages .obrazek .info { position: absolute; left: 4px; top: 4px; padding: 3px; border: 1px solid #0005; border-radius: 4px; background: #ffffffd9; color: #14262d; }
 #about-dialog .dialog { width: calc(320px * var(--m)); }
 #about-body { margin-bottom: calc(12px * var(--s)); }
+.z-telefonu.ciasne #messages canvas { max-width: 96px; max-height: 96px; width: auto; }
 .z-telefonu.ciasne #messages .lupa { display: block; }
 #messages small[hidden] { display: none; }
 #messages small { display: block; clear: both; margin-top: calc(3px * var(--s)); font-size: calc(12.5px * var(--t)); opacity: .75; }
@@ -753,8 +754,8 @@ summary { cursor: pointer; }
 #send-picture:not([src]) { display: none; }
 #messages .kto button.usun.armed { color: var(--bad); }
 #messages .godzina { margin: 0 calc(4px * var(--s)); white-space: nowrap; }
-#messages .od { display: flex; align-items: center; margin-right: auto; padding-right: calc(8px * var(--s)); overflow: hidden; }  /* ustępuje miejsca pytaniu „Usunąć?” */
 .z-telefonu #messages .godzina { margin-right: calc(4px * var(--s) + 2px); }
+#messages .od { display: flex; align-items: center; margin-right: auto; padding-right: calc(8px * var(--s)); overflow: hidden; }  /* ustępuje miejsca pytaniu „Usunąć?” */
 #messages .od .droga { margin: 0 0 0 calc(7px * var(--s)); }
 .adresat { color: #f44336; }  /* mój beacon: w depeszy, na liście rozmów i w nagłówku */
 #messages .droga, #messages .kto button { margin: 0 calc(9px * var(--s)) 0 0; }
@@ -1178,7 +1179,7 @@ input[type=checkbox], input[type=radio] { width: calc(18px * var(--u, 1)); heigh
 .ciasne #frames .path { display: none; }
 .mini #stations .note, .mini #weather .note, .mini #telemetry .note, .mini #pasek #p-mode { display: none; }
 .mini { --by: 5px; --bx: 6px; }  /* telefon: guziki wyższe, w które łatwiej trafić, i węższe, żeby mieściły się w jednym wierszu */
-.mini header #own { font-size: calc(14px * var(--t)); padding-left: 0; padding-right: 0; }
+.mini header #own { font-size: calc(15px * var(--t)); padding-left: 0; padding-right: 0; }
 .mini nav .ico { width: calc(var(--i3) * 1.05); height: calc(var(--i3) * 1.05); }  /* zakładki pod palec */
 .mini #beacon-setup, .mini #beacon { padding-top: calc(3px * var(--s) + 3px); padding-bottom: calc(3px * var(--s) + 3px); }
 /* w telefonie zamiast diod świecą same ikonki: zielone przy łączności, czerwone, gdy coś tędy wychodzi, a zgaszone w kolorze belki */
