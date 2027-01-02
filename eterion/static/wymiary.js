@@ -59,9 +59,9 @@ window.Wymiary = (function () {
   set('--side-base', Math.min(50, 37500 / screen.width) + '%');
   // W telefonie każda zakładka ma własną wysokość panelu. Nieustawiona: Ustawienia 90% okna, inne połowa (style.css)
   function tabHeight(tab) { return read('podzial--side-h-' + tab) || (tab === 'settings' ? '90%' : ''); }
-  var last = null;  // zakładka i przewinięcie, do których strona wróci po przeładowaniu (restorePlace w app.js)
+  var last = null;  // zakładka i przewinięcie, do których strona wróci po przeładowaniu albo włączeniu programu (restorePlace w app.js)
   try { last = JSON.parse(sessionStorage.getItem('miejsce')); } catch (e) { /* zły zapis */ }
-  last = last || { tab: 'stations' };
+  last = last || { tab: read('zakladka') || 'stations', top: 0 };
   var openSections = (read('sekcje') || 'set-stacja').split(',');  // rozwinięta sekcja ustawień, zapisuje ją app.js
   // Pokazuje je już w trakcie czytania strony, przed pierwszym rysowaniem, żeby nie mignęły „Stacje” ani zwinięta sekcja.
   // Resztę robi openTab w app.js

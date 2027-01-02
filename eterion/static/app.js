@@ -570,6 +570,7 @@
       if (picking) pick(false);
     }
     tab = name;
+    localStorage.setItem('zakladka', listTab());  // po włączeniu programu otworzy się ta sama
     if (name !== 'station') openBulletin = null;
     ['stations', 'station', 'weather', 'telemetry', 'chats', 'chat', 'beacons', 'bulletins', 'frames', 'compose', 'console', 'settings'].forEach(function (t) { $('tab-' + t).hidden = t !== name; });
     showHeight();
@@ -1532,6 +1533,7 @@
     if (done) saved(done);
     try { was = JSON.parse(sessionStorage.getItem('miejsce')); } catch (e) { /* zły zapis */ }
     placed = true;
+    was = was || { tab: localStorage.getItem('zakladka'), top: 0 };  // program włączony od nowa: sama zakładka
     // wymiary.js otworzył sekcję, zanim ktokolwiek słuchał: teraz dociągnie ona swoje dane
     sections().forEach(function (d) { if (d.open) d.dispatchEvent(new Event('toggle')); });
     if (!was || !$('tab-' + was.tab)) { showHeight(); return; }
