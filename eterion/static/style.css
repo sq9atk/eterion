@@ -31,6 +31,12 @@ use[*|href="#i-slad"] { color: var(--slad); stroke: var(--slad); }
 :root .via.eter, :root #frame-filter .radio, :root:root label.droga-radio { color: var(--eter); }
 :root .via.net, :root #frame-filter .aprsis, :root:root label.droga-aprsis { color: var(--siec); }
 * { box-sizing: border-box; }
+/* wszędzie ten sam pasek przewijania: szeroki suwak bez marginesów i strzałek, w kolorach motywu; Firefox umie tylko same kolory */
+::-webkit-scrollbar { width: calc(18px * var(--u, 1)); height: calc(18px * var(--u, 1)); }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: #80808026; }
+::-webkit-scrollbar-thumb { min-height: 56px; border: 2px solid transparent; border-radius: 9px; background: var(--dim); background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink); background-clip: padding-box; }
+@supports (-moz-appearance: none) { * { scrollbar-color: var(--dim) transparent; } }
 [hidden] { display: none !important; }
 /* kursor: łapka tam, gdzie się klika, tekstowy tylko tam, gdzie się pisze albo kopiuje treść; i tylko tam da się zaznaczać,
    więc klikanie po interfejsie nie podświetla napisów ani pustych miejsc */
@@ -102,12 +108,6 @@ header .rog + .rog, header .rog + #window-buttons { margin-left: 0; }  /* na bel
 .dialog > .belka { position: relative; margin: calc(-16px * var(--s)) calc(-20px * var(--s)) 0; padding: calc(16px * var(--s)) calc(20px * var(--s)) 0; }
 .dialog > .wnetrze { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; overflow-y: auto; margin: 0 calc(-20px * var(--s)) calc(-20px * var(--s)); padding: 0 calc(20px * var(--s)) calc(20px * var(--s)); }
 .wnetrze > * { flex: none; }
-/* w okienkach szeroki suwak bez marginesów i strzałek, w kolorach motywu; Firefox umie tylko same kolory */
-.dialog::-webkit-scrollbar, .dialog ::-webkit-scrollbar { width: calc(18px * var(--u)); height: calc(18px * var(--u)); }
-.dialog::-webkit-scrollbar-track, .dialog ::-webkit-scrollbar-track { background: #80808026; }
-.dialog::-webkit-scrollbar-thumb, .dialog ::-webkit-scrollbar-thumb { min-height: 56px; border: 2px solid transparent; border-radius: 9px; background: var(--dim); background-clip: padding-box; }
-.dialog::-webkit-scrollbar-thumb:hover, .dialog ::-webkit-scrollbar-thumb:hover { background: var(--ink); background-clip: padding-box; }
-@supports (-moz-appearance: none) { .dialog, .dialog * { scrollbar-color: var(--dim) transparent; } }
 .belka > .rog { position: absolute; top: calc(10px * var(--u)); right: calc(10px * var(--u)); }
 .belka > .zamyka + .rog { right: calc(38px * var(--u)); }
 .bookmarks .head { margin-right: calc(-6px * var(--u)); }
@@ -411,6 +411,8 @@ dt { color: var(--dim); }
 dd { margin: 0; overflow-wrap: anywhere; word-break: break-word; }
 #tab-station .object-note { padding: calc(6px * var(--s)); background: var(--bad); color: var(--bg); font-size: calc(18px * var(--t)); font-weight: 700; text-align: center; }
 #tab-station h3 { margin: calc(18px * var(--s)) 0 calc(4px * var(--s)); font-size: calc(14px * var(--t)); }
+#tab-station .naglowek { display: flex; align-items: center; margin: calc(18px * var(--s)) 0 calc(4px * var(--s)); }
+#tab-station .naglowek h3 { flex: 1; margin: 0; }
 .raw, .historia > div { padding: calc(5px * var(--s)) 0; border-top: 1px solid var(--line); }
 .historia { max-height: calc(240px * var(--u)); overflow-y: auto; }  /* doba raportów nie spycha ramek w dół */
 
@@ -534,6 +536,8 @@ option { background-color: var(--bg); color: var(--ink); }
   background: #0b5f5bea; color: #fff; }
 .mark.net .call { background: #573d9fea; }
 .mark.old { opacity: 1; }
+/* pod rozsuniętą ikoną ciemna poświata, żeby to, co leży pod spodem, nie mieszało się z jej rysunkiem */
+.mark.rozsuniety::before { content: ""; position: absolute; z-index: -1; top: -35%; right: -35%; bottom: -35%; left: -35%; border-radius: 50%; background: radial-gradient(closest-side, #0008 40%, #0003 70%, #0000); }
 .mark.rozsuniety, .kreska-rozsuniecia { filter: drop-shadow(0 0 6px #000000e0); -webkit-filter: drop-shadow(0 0 6px #000000e0); }  /* cień zamiast tła: przyciemnia to, co pod spodem */
 .far .mark .call { display: none; }
 /* Znaki nie na stałe: widać je przy rozsuniętych stacjach, które wymagają czytelnych napisów, a pod kursorem, gdy wybrano „sam znak” */
@@ -549,7 +553,7 @@ option { background-color: var(--bg); color: var(--ink); }
 .leaflet-container .leaflet-control-attribution a { color: inherit; }
 .leaflet-bar a, .leaflet-touch .leaflet-bar a { width: calc(30px * var(--u)); height: calc(30px * var(--u)); line-height: calc(30px * var(--u)); }
 .leaflet-control-zoom-in, .leaflet-control-zoom-out, .leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out { font-size: calc(22px * var(--u)); }
-.leaflet-tooltip { font-size: calc(14px * var(--t)); max-width: calc(300px * var(--t)); padding: calc(8px * var(--s)) calc(11px * var(--s)); border: 0; border-radius: 3px; white-space: normal; overflow-wrap: anywhere; width: max-content; opacity: 1; background: var(--bg); color: var(--ink); box-shadow: 0 3px 16px #0004; }
+.leaflet-tooltip { font-size: calc(14px * var(--t)); max-width: calc(300px * var(--t)); padding: calc(8px * var(--s)) calc(11px * var(--s)); border: 0; border-radius: 3px; white-space: normal; overflow-wrap: anywhere; width: max-content; opacity: 1; background: var(--bg); color: var(--ink); box-shadow: 0 4px 22px #0008, 0 1px 5px #0006; }
 .leaflet-tooltip:before { display: none; }
 /* ogonek-klin jak w komiksie: podstawa przylega do chmurki (1 px w niej), wierzchołek sięga brzegu ikony.
    --len i --half liczy ogonekChmurki() z odstępu, więc proporcje są takie same przy każdym przybliżeniu */
@@ -1234,9 +1238,11 @@ header { --u: var(--gu, 1); --t: calc(var(--gu, 1) * 1.1); --m: calc(var(--gu, 1
 
 /* zapytania APRS */
 .ask-top { display: block; width: 100%; margin-top: calc(6px * var(--s)); }
+.z-ikona .ico { display: block; margin: 0 auto; width: var(--i2); height: var(--i2); fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
 /* guziki na górze karty stacji w jednym wierszu; bez miejsca schodzą niżej (bez „gap” dla starego WebKitu) */
-.akcje { display: flex; flex-wrap: wrap; margin-right: -4px; }
+.akcje { display: flex; flex-wrap: wrap; margin: 0 -4px calc(6px * var(--s)) 0; }
 .akcje > button { flex: 1 0 auto; width: auto; margin: 6px 4px 0 0; }
+.akcje > .z-ikona { flex-grow: 0; }  /* sam rysunek: nie ma czego rozciągać */
 #query-buttons button { display: block; width: 100%; margin-bottom: calc(5px * var(--s)); text-align: left; }
 #query-buttons small { display: block; color: var(--dim); }
 #query-buttons button.armed b { color: var(--accent); }
@@ -1306,6 +1312,8 @@ header { --u: var(--gu, 1); --t: calc(var(--gu, 1) * 1.1); --m: calc(var(--gu, 1
 .plaski .via { background: none; color: var(--radio); }
 .plaski .via.net { color: var(--net); }
 .plaski #tab-station h3 { border-bottom: 2px solid var(--head-line); color: var(--head); }
+.plaski #tab-station .naglowek { padding-bottom: calc(3px * var(--s)); border-bottom: 2px solid var(--head-line); }
+.plaski #tab-station .naglowek h3 { border: 0; }
 .plaski #tab-station .head h2, .plaski #tab-station .head small, .plaski .ssid .name { color: var(--call); }
 .plaski #tab-station .head p { margin-bottom: 0; }
 .plaski #tab-station .head .note { color: var(--net); font-family: "IBM Plex Mono", "DejaVu Sans Mono", monospace; overflow-wrap: anywhere; }

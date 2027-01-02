@@ -427,7 +427,7 @@ window.JEZYK_EN = {
   "Tryb pracy i dostęp zdalny": "Operating mode and remote access",
   "Zmień tryb pracy": "Change operating mode",
   "Uruchamiaj Eteriona przy starcie systemu": "Start Eterion when the system starts",
-  "Direwolf włączy się automatycznie w razie potrzeby.": "Direwolf will start automatically when needed.",
+  "Direwolf włączy się automatycznie.": "Direwolf will start automatically.",
   "Komputer z radiem": "Computer with radio",
   "Przyciski dotyczą tego komputera.": "The buttons apply to this computer.",
   "Zrestartuj Direwolfa": "Restart Direwolf",

@@ -2,8 +2,8 @@
 // „Dokładna, z pliku”: biblioteka rysuje wszystkie drogi jednym kolorem, prawie takim jak ląd, i cienko aż do bliska,
 // więc z daleka widać było mniej niż na mapie prostej. Tu drogi dostają własne kolory i grubości, a napisy kontrast.
 var wyraznaMapa = (function () {
-  var LIGHT = { text: '#26343a', halo: '#f3f1ec', highway: '#d8612c', major_road: '#c98a12', minor_road: '#8d877a', path: '#a49d8f' };
-  var DARK = { text: '#d3dde0', halo: '#1f1f1f', highway: '#c8784a', major_road: '#b59645', minor_road: '#848d93', path: '#626a70' };
+  var LIGHT = { text: '#26343a', halo: '#f3f1ec', highway: '#d3977a', major_road: '#cdae6b', minor_road: '#aaa497', path: '#bab4a6' };
+  var DARK = { text: '#d3dde0', halo: '#1f1f1f', highway: '#6e584c', major_road: '#665d45', minor_road: '#4a5055', path: '#3c4246' };  // drogi przygaszone: mają być tłem dla stacji
   // [przybliżenie, grubość w pikselach]; poniżej pierwszego progu drogi nie ma
   var ROADS = [
     ['path', [[14, 0.6], [18, 3]]],
